@@ -112,7 +112,10 @@ const unb = (s: string) => { const b = atob(s), u = new Uint8Array(b.length); fo
 const meshCache = new WeakMap<MeshAsset, { pos: Float32Array; idx: Uint32Array }>();
 export const decodeMesh = (a: MeshAsset) => { let r = meshCache.get(a); if (!r) meshCache.set(a, (r = { pos: new Float32Array(unb(a.pos).buffer), idx: new Uint32Array(unb(a.idx).buffer) })); return r; };
 const cache = new Map<string, PartGeo>();
-export const geoKey = (def: PartDef, p: Record<string, number>, q = 1) => `${def.id}@${def.rev}|${q}|${(def as { _h?: string })._h ?? ''}|${Object.values(p).join(',')}`;
+const shapes = new WeakMap<object, string>();
+/** A short fingerprint of the drawing itself, so an edited part can never show the solid of an earlier edit. */
+const shapeOf = (def: PartDef): string => { let h = shapes.get(def.geo); if (!h) { const s = JSON.stringify(def.geo); let a = 0x811c9dc5, b = 0x1b873593; for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); a = Math.imul(a ^ c, 0x01000193); b = Math.imul(b + c, 0x85ebca6b) ^ (b >>> 13); } shapes.set(def.geo, (h = (a >>> 0).toString(36) + (b >>> 0).toString(36))); } return h; };
+export const geoKey = (def: PartDef, p: Record<string, number>, q = 1) => `${def.id}@${def.rev}|${q}|${shapeOf(def)}|${Object.values(p).join(',')}`;
 /** Build a part once per definition revision, parameter set and detail level. */
 export function buildPart(def: PartDef, p: Record<string, number>, assets: Record<string, MeshAsset> = {}, q = 1): PartGeo {
   const key = geoKey(def, p, q), hit = cache.get(key); if (hit) return hit;

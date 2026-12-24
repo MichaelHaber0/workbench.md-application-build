@@ -63,3 +63,7 @@ div.lk:not(:has(>.btn)){grid-template-columns:minmax(0,1fr)}div.lk>button:not(.b
 .chkl{display:flex;gap:7px;align-items:center;min-height:30px;color:var(--t2)}
 .row{grid-template-columns:minmax(min-content,1fr) minmax(0,auto)}.row>label{overflow-wrap:break-word}.row>div{min-width:0}.row select{min-width:0;max-width:100%}.secb .btn{max-width:100%;white-space:normal;text-align:left}
 .btn.main.on,.btn.main.on:hover:not(:disabled){background:var(--ac);color:var(--act)}
+.ticks{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:0 12px;max-height:240px;overflow:auto}
+.bhit{fill:transparent;cursor:pointer}.bn g[role=button]:hover .bp{stroke-width:3}
+.beh{grid-template:auto minmax(0,1fr)/minmax(0,1fr) 300px}.beh>.ftools{grid-column:1/-1}.beh>svg{grid-area:2/1;width:100%;height:100%;min-height:0}.beh>.skside{grid-area:2/2;border-left:1px solid var(--ln);overflow:auto;max-height:none;height:auto;min-height:0}.ftools label{display:inline-flex;align-items:center;gap:6px}
+@media(max-width:900px){.beh{grid-template:auto minmax(220px,1fr) minmax(120px,38%)/minmax(0,1fr)}.beh>svg{grid-area:2/1}.beh>.skside{grid-area:3/1;border-left:0;border-top:1px solid var(--ln)}}

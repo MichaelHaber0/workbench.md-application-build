@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { BGraph, El, Feature, Frame, Num, ParamDef, PartDef, PortDef, PortKind, SimSpec, V3 } from '../core/types';
 import { app, useS, nameOf, fmt } from './store';
 import { Btn, Empty, Icon, Pick, Qty, Row, Section, Tabs, Text } from './kit';
@@ -38,7 +38,9 @@ export function Studio() {
   const set = (x: PartDef, merge = false) => setH(h => ({ l: [...h.l.slice(0, h.i + (merge && h.i > 0 ? 0 : 1)), x], i: merge && h.i > 0 ? h.i : h.i + 1 })), up = (x: Partial<PartDef>) => d && set({ ...d, ...x }), assets = P0.assets;
   const res = useMemo(() => { if (!d) return null; try { const g = d.geo.length ? buildPart(d, params(d), assets) : null, bad = validateDef(d, P0.defs, assets); return { g, errs: g?.errors ?? [], bad }; } catch (e) { return { g: null, errs: [], bad: [(e as Error).message] }; } }, [d, assets]); // eslint-disable-line
   const ok = !!res?.g && !res.errs.length && res.g.meshes.length > 0; useEffect(() => { if (d && ok) setGood(d); }, [d, ok]); const show = ok ? d : good ? { ...good, ports: d?.ports, frames: d?.frames } : res?.g?.meshes.length ? d : null; useEffect(() => { app.set({ studio: show }); }, [show && defKey(show), show, ok]); // eslint-disable-line
-  const first = !!show; useEffect(() => { if (first) setTimeout(() => app.view?.frame(['@draft'], 1.6), 60); }, [first]); useEffect(() => () => { app.onPlace = null; app.set({ studio: null, place: null, marks: [] }); }, []);
+  const first = !!show, bx = ok ? res!.g!.box : null, big = bx ? Math.hypot(...bx.max.map((v, i) => v - bx.min[i])) : 0, fit = useRef(0); useEffect(() => { if (first) setTimeout(() => app.view?.frame(['@draft'], 1.6), 60); }, [first]);
+  // When a size change makes the part much larger or smaller, bring it back into view.
+  useEffect(() => { if (!big) return; if (fit.current && (big > fit.current * 1.6 || big < fit.current / 2.5)) { setTimeout(() => app.view?.frame(['@draft'], 1.6), 60); fit.current = big; } else if (!fit.current) fit.current = big; }, [big]); useEffect(() => () => { app.onPlace = null; app.set({ studio: null, place: null, marks: [] }); }, []);
   const undo = () => setH(h => ({ ...h, i: Math.max(0, h.i - 1) })), redo = () => setH(h => ({ ...h, i: Math.min(h.l.length - 1, h.i + 1) })); useEffect(() => { const k = (e: KeyboardEvent) => { if (/INPUT|TEXTAREA|SELECT/.test((e.target as Element).tagName)) return; const z = e.key.toLowerCase(); if ((e.ctrlKey || e.metaKey) && (z === 'z' || z === 'y')) { e.preventDefault(); e.stopPropagation(); if (z === 'y' || e.shiftKey) redo(); else undo(); } else if (e.key === 'Escape' && app.s.place) { app.onPlace = null; app.set({ place: null }); e.stopPropagation(); } }; window.addEventListener('keydown', k, true); return () => window.removeEventListener('keydown', k, true); }, []);
   const leave = () => { const go = () => app.set({ space: 'bench', editDef: null, ctx: [], dialog: null }); if (H.i > 0) app.set({ dialog: { k: 'confirm', title: 'Leave without saving?', msg: 'Your changes to this part have not been added to the project.', ok: 'Discard the changes', go } }); else go(); };
   if (gInst) return <GraphEd id={gInst} />; const back = <Btn icon="left" onClick={leave}>Back to the bench</Btn>;
