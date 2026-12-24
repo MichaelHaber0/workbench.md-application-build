@@ -1,0 +1,1401 @@
+{
+ "format": "workbench-pack",
+ "version": 1,
+ "id": "shape-memory",
+ "name": "Shape-memory actuators",
+ "rev": 1,
+ "author": "Workbench example",
+ "license": "CC0-1.0",
+ "description": "Adds a wire that pulls when it is heated. Shows every feature of the pack format.",
+ "parts": [
+  {
+   "id": "sma-wire",
+   "rev": 1,
+   "name": "Shape-memory wire",
+   "cat": "Actuation",
+   "fam": "Actuation",
+   "syn": [
+    "nitinol",
+    "muscle wire",
+    "memory alloy"
+   ],
+   "what": "A wire that gets shorter when it is warm and relaxes when it cools.",
+   "how": "Current heats the wire. Between 70 °C and 90 °C its crystal structure changes and it contracts by up to 4%.",
+   "cap": "functional",
+   "lic": "CC0-1.0",
+   "author": "Workbench example",
+   "params": [
+    {
+     "k": "L",
+     "label": "Length",
+     "dim": "length",
+     "unit": "mm",
+     "v": 0.08,
+     "min": 0.02,
+     "max": 0.3
+    },
+    {
+     "k": "R",
+     "label": "Resistance",
+     "dim": "resistance",
+     "unit": "Ω",
+     "v": 5,
+     "min": 0.5,
+     "max": 100
+    },
+    {
+     "k": "Ta",
+     "label": "Warm limit",
+     "dim": "temperature",
+     "unit": "°C",
+     "v": 343.15,
+     "min": 313.15,
+     "max": 393.15
+    }
+   ],
+   "geo": [
+    {
+     "mat": "shape-memory.nitinol",
+     "name": "wire",
+     "f": [
+      {
+       "t": "cyl",
+       "d": 1,
+       "h": "L-8",
+       "ax": "x",
+       "at": [
+        0,
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "mat": "brass",
+     "name": "fixed end",
+     "f": [
+      {
+       "t": "cyl",
+       "d": 4,
+       "h": 8,
+       "ax": "x",
+       "at": [
+        "-L/2",
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "mat": "brass",
+     "name": "moving end",
+     "vis": {
+      "slide": {
+       "ax": "x",
+       "by": "-L*1000*0.04*c"
+      }
+     },
+     "f": [
+      {
+       "t": "cyl",
+       "d": 4,
+       "h": 8,
+       "ax": "x",
+       "at": [
+        "L/2",
+        0,
+        0
+       ]
+      }
+     ]
+    }
+   ],
+   "ports": [
+    {
+     "id": "a",
+     "kind": "elec",
+     "role": "pas",
+     "at": [
+      "-L/2-4",
+      0,
+      0
+     ],
+     "name": "fixed end"
+    },
+    {
+     "id": "b",
+     "kind": "elec",
+     "role": "pas",
+     "at": [
+      "L/2+4",
+      0,
+      0
+     ],
+     "name": "moving end"
+    },
+    {
+     "id": "pull",
+     "kind": "data",
+     "io": "out",
+     "dim": "ratio",
+     "at": [
+      "L/2",
+      0,
+      2
+     ],
+     "name": "contraction"
+    }
+   ],
+   "sim": {
+    "el": [
+     {
+      "k": "R",
+      "id": "r",
+      "a": "a",
+      "b": "b",
+      "R": "R"
+     }
+    ],
+    "th": {
+     "C": 0.35,
+     "P": "pw(r)",
+     "Ra": 45
+    },
+    "st": {
+     "c": {
+      "i": 0,
+      "n": "clamp((T-Ta)/20,0,1)"
+     }
+    },
+    "out": {
+     "pull": "c"
+    },
+    "read": {
+     "T": {
+      "e": "T",
+      "dim": "temperature",
+      "unit": "°C",
+      "label": "Wire temperature"
+     },
+     "c": {
+      "e": "c",
+      "dim": "ratio",
+      "unit": "%",
+      "label": "Contraction, share of full"
+     },
+     "I": {
+      "e": "i(r)",
+      "dim": "current",
+      "label": "Current"
+     }
+    },
+    "warn": [
+     {
+      "if": "T>433.15",
+      "msg": "is above 160 °C and would lose its memory.",
+      "level": "error"
+     }
+    ]
+   },
+   "faults": [
+    {
+     "id": "open",
+     "label": "Wire broken",
+     "open": [
+      "r"
+     ]
+    }
+   ],
+   "sym": "SMA",
+   "ratings": {
+    "Usable contraction": "4%"
+   },
+   "ev": [
+    {
+     "f": "behavior",
+     "k": "teaching",
+     "note": "One temperature, a straight-line contraction between two limits. Real wires follow a loop with different warm and cool limits."
+    },
+    {
+     "f": "geometry",
+     "k": "teaching",
+     "note": "Round, believable sizes. Not a product."
+    }
+   ]
+  }
+ ],
+ "presets": [
+  {
+   "assets": {},
+   "connections": {
+    "src.p-sw.a": {
+     "a": [
+      "src",
+      "p"
+     ],
+     "b": [
+      "sw",
+      "a"
+     ],
+     "color": "#b8412f",
+     "id": "src.p-sw.a",
+     "kind": "elec",
+     "name": "Supply wire",
+     "on": true,
+     "style": "wire"
+    },
+    "sw.b-wire.a": {
+     "a": [
+      "sw",
+      "b"
+     ],
+     "b": [
+      "wire",
+      "a"
+     ],
+     "color": "#3b6ea5",
+     "id": "sw.b-wire.a",
+     "kind": "elec",
+     "name": "Switched wire",
+     "on": true,
+     "style": "wire"
+    },
+    "wire.b-src.n": {
+     "a": [
+      "wire",
+      "b"
+     ],
+     "b": [
+      "src",
+      "n"
+     ],
+     "color": "#3b6ea5",
+     "id": "wire.b-src.n",
+     "kind": "elec",
+     "name": "Return wire",
+     "on": true,
+     "style": "wire"
+    }
+   },
+   "defs": {
+    "bench-supply@1": {
+     "author": "Workbench",
+     "cap": "functional",
+     "cat": "Energy",
+     "ev": [
+      {
+       "f": "geometry",
+       "k": "teaching",
+       "note": "Original generic shape with typical proportions. It is not a copy of a named product."
+      },
+      {
+       "f": "behavior",
+       "k": "teaching",
+       "note": "Simplified model. Open “How it is modelled” for equations and limits."
+      }
+     ],
+     "fam": "Energy",
+     "faults": [
+      {
+       "id": "off",
+       "label": "No output",
+       "set": {
+        "Vs": 0
+       }
+      }
+     ],
+     "frames": [
+      {
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "dir": [
+        0,
+        0,
+        -1
+       ],
+       "id": "bottom",
+       "kind": "face"
+      }
+     ],
+     "geo": [
+      {
+       "f": [
+        {
+         "at": [
+          0,
+          0,
+          22.5
+         ],
+         "e": 1,
+         "r": 3,
+         "s": [
+          80,
+          60,
+          45
+         ],
+         "t": "box"
+        }
+       ],
+       "mat": "polyGrey"
+      },
+      {
+       "f": [
+        {
+         "at": [
+          -14,
+          -30.2,
+          31
+         ],
+         "s": [
+          34,
+          0.6,
+          14
+         ],
+         "t": "box"
+        }
+       ],
+       "mat": "screen"
+      },
+      {
+       "f": [
+        {
+         "at": [
+          22,
+          -33,
+          31
+         ],
+         "ax": "y",
+         "d": 9,
+         "e": 0.6,
+         "h": 7,
+         "t": "cyl"
+        }
+       ],
+       "mat": "absOrange"
+      },
+      {
+       "f": [
+        {
+         "at": [
+          -14,
+          -34,
+          12
+         ],
+         "ax": "y",
+         "d": 8,
+         "h": 9,
+         "t": "cyl"
+        }
+       ],
+       "mat": "steelDark"
+      },
+      {
+       "f": [
+        {
+         "at": [
+          10,
+          -34,
+          12
+         ],
+         "ax": "y",
+         "d": 8,
+         "h": 9,
+         "t": "cyl"
+        }
+       ],
+       "mat": "absRed"
+      }
+     ],
+     "id": "bench-supply",
+     "lic": "Original Workbench content, CC0-1.0",
+     "name": "Bench power supply",
+     "params": [
+      {
+       "dim": "voltage",
+       "k": "Vs",
+       "label": "Voltage",
+       "max": 60,
+       "min": 0,
+       "unit": "V",
+       "v": 5
+      },
+      {
+       "dim": "resistance",
+       "k": "Rs",
+       "label": "Source resistance",
+       "max": 1000,
+       "min": 0,
+       "unit": "Ω",
+       "v": 0
+      },
+      {
+       "dim": "current",
+       "k": "Ilim",
+       "label": "Current limit",
+       "max": 100,
+       "min": 0.0001,
+       "unit": "A",
+       "v": 3
+      },
+      {
+       "dim": "bool",
+       "k": "lim",
+       "label": "Limiter",
+       "opts": [
+        [
+         1,
+         "On"
+        ],
+        [
+         0,
+         "Ideal, no limit"
+        ]
+       ],
+       "v": 1
+      }
+     ],
+     "ports": [
+      {
+       "at": [
+        10,
+        -38.5,
+        12
+       ],
+       "id": "p",
+       "io": "out",
+       "kind": "elec",
+       "name": "output +",
+       "role": "pos",
+       "vmax": "Vs",
+       "vmin": "Vs"
+      },
+      {
+       "at": [
+        -14,
+        -38.5,
+        12
+       ],
+       "id": "n",
+       "io": "out",
+       "kind": "elec",
+       "name": "return −",
+       "role": "gnd"
+      }
+     ],
+     "rev": 1,
+     "screen": {
+      "h": 64,
+      "w": 160,
+      "widgets": [
+       {
+        "color": "#9fe3c0",
+        "dim": "voltage",
+        "e": "v(p,n)",
+        "size": 24,
+        "t": "text",
+        "x": 8,
+        "y": 26
+       },
+       {
+        "color": "#e9c98a",
+        "dim": "current",
+        "e": "-i(src)",
+        "size": 20,
+        "t": "text",
+        "x": 8,
+        "y": 54
+       }
+      ]
+     },
+     "sim": {
+      "el": [
+       {
+        "I": "lim ? Ilim : 1e30",
+        "R": "Rs",
+        "V": "Vs*supply",
+        "a": "p",
+        "b": "n",
+        "id": "src",
+        "k": "V"
+       }
+      ],
+      "read": {
+       "I": {
+        "dim": "current",
+        "e": "-i(src)",
+        "label": "Current out"
+       },
+       "P": {
+        "dim": "power",
+        "e": "-i(src)*v(p,n)",
+        "label": "Power out"
+       },
+       "V": {
+        "dim": "voltage",
+        "e": "v(p,n)",
+        "label": "Voltage"
+       }
+      },
+      "warn": [
+       {
+        "if": "mode(src)==3",
+        "msg": "current limit reached. The voltage has dropped below the setting."
+       }
+      ]
+     },
+     "sym": "V",
+     "syn": [
+      "source",
+      "power supply",
+      "charger source",
+      "PSU"
+     ],
+     "what": "An adjustable source with a current limit. Safe for experiments."
+    },
+    "panel@1": {
+     "author": "Workbench",
+     "cap": "mechanical",
+     "cat": "Structure and materials",
+     "ev": [
+      {
+       "f": "geometry",
+       "k": "teaching",
+       "note": "Original generic shape with typical proportions. It is not a copy of a named product."
+      },
+      {
+       "f": "behavior",
+       "k": "teaching",
+       "note": "Simplified model. Open “How it is modelled” for equations and limits."
+      }
+     ],
+     "fam": "Structure and materials",
+     "frames": [
+      {
+       "at": [
+        0,
+        0,
+        "H/2"
+       ],
+       "dir": [
+        0,
+        0,
+        1
+       ],
+       "id": "top",
+       "kind": "face"
+      },
+      {
+       "at": [
+        0,
+        0,
+        "-H/2"
+       ],
+       "dir": [
+        0,
+        0,
+        -1
+       ],
+       "id": "bottom",
+       "kind": "face"
+      },
+      {
+       "at": [
+        "-(L/2-I)",
+        "-(W/2-I)",
+        "H/2"
+       ],
+       "d": "D",
+       "dir": [
+        0,
+        0,
+        1
+       ],
+       "id": "h1",
+       "kind": "hole"
+      },
+      {
+       "at": [
+        "L/2-I",
+        "-(W/2-I)",
+        "H/2"
+       ],
+       "d": "D",
+       "dir": [
+        0,
+        0,
+        1
+       ],
+       "id": "h2",
+       "kind": "hole"
+      }
+     ],
+     "geo": [
+      {
+       "f": [
+        {
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "e": 0.3,
+         "r": "R",
+         "s": [
+          "L",
+          "W",
+          "H"
+         ],
+         "t": "box"
+        },
+        {
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "d": "D",
+         "h": 40,
+         "if": "D>0",
+         "op": "cut",
+         "rep": {
+          "d": [
+           "L-2*I",
+           0,
+           0
+          ],
+          "d2": [
+           0,
+           "W-2*I",
+           0
+          ],
+          "n": 2,
+          "n2": 2
+         },
+         "t": "cyl"
+        }
+       ],
+       "mat": "alu"
+      }
+     ],
+     "id": "panel",
+     "lic": "Original Workbench content, CC0-1.0",
+     "name": "Flat panel",
+     "params": [
+      {
+       "dim": "length",
+       "k": "L",
+       "label": "Length",
+       "max": 0.6,
+       "min": 0.002,
+       "unit": "mm",
+       "v": 0.08
+      },
+      {
+       "dim": "length",
+       "k": "W",
+       "label": "Width",
+       "max": 0.6,
+       "min": 0.002,
+       "unit": "mm",
+       "v": 0.05
+      },
+      {
+       "dim": "length",
+       "k": "H",
+       "label": "Thickness",
+       "max": 0.1,
+       "min": 0.0002,
+       "unit": "mm",
+       "v": 0.002
+      },
+      {
+       "dim": "length",
+       "k": "R",
+       "label": "Corner radius",
+       "max": 0.06,
+       "min": 0,
+       "unit": "mm",
+       "v": 0.003
+      },
+      {
+       "dim": "length",
+       "k": "D",
+       "label": "Hole diameter",
+       "max": 0.02,
+       "min": 0,
+       "unit": "mm",
+       "v": 0.0032
+      },
+      {
+       "dim": "length",
+       "k": "I",
+       "label": "Hole inset",
+       "max": 0.06,
+       "min": 0.001,
+       "unit": "mm",
+       "v": 0.006
+      }
+     ],
+     "rev": 1,
+     "syn": [
+      "plate",
+      "sheet",
+      "base"
+     ],
+     "what": "A flat sheet to mount things on."
+    },
+    "sma-wire@1": {
+     "author": "Workbench example",
+     "cap": "functional",
+     "cat": "Actuation",
+     "ev": [
+      {
+       "f": "behavior",
+       "k": "teaching",
+       "note": "One temperature, a straight-line contraction between two limits. Real wires follow a loop with different warm and cool limits."
+      },
+      {
+       "f": "geometry",
+       "k": "teaching",
+       "note": "Round, believable sizes. Not a product."
+      }
+     ],
+     "fam": "Actuation",
+     "faults": [
+      {
+       "id": "open",
+       "label": "Wire broken",
+       "open": [
+        "r"
+       ]
+      }
+     ],
+     "geo": [
+      {
+       "f": [
+        {
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "ax": "x",
+         "d": 1,
+         "h": "L-8",
+         "t": "cyl"
+        }
+       ],
+       "mat": "shape-memory.nitinol",
+       "name": "wire"
+      },
+      {
+       "f": [
+        {
+         "at": [
+          "-L/2",
+          0,
+          0
+         ],
+         "ax": "x",
+         "d": 4,
+         "h": 8,
+         "t": "cyl"
+        }
+       ],
+       "mat": "brass",
+       "name": "fixed end"
+      },
+      {
+       "f": [
+        {
+         "at": [
+          "L/2",
+          0,
+          0
+         ],
+         "ax": "x",
+         "d": 4,
+         "h": 8,
+         "t": "cyl"
+        }
+       ],
+       "mat": "brass",
+       "name": "moving end",
+       "vis": {
+        "slide": {
+         "ax": "x",
+         "by": "-L*1000*0.04*c"
+        }
+       }
+      }
+     ],
+     "how": "Current heats the wire. Between 70 °C and 90 °C its crystal structure changes and it contracts by up to 4%.",
+     "id": "sma-wire",
+     "lic": "CC0-1.0",
+     "name": "Shape-memory wire",
+     "params": [
+      {
+       "dim": "length",
+       "k": "L",
+       "label": "Length",
+       "max": 0.3,
+       "min": 0.02,
+       "unit": "mm",
+       "v": 0.08
+      },
+      {
+       "dim": "resistance",
+       "k": "R",
+       "label": "Resistance",
+       "max": 100,
+       "min": 0.5,
+       "unit": "Ω",
+       "v": 5
+      },
+      {
+       "dim": "temperature",
+       "k": "Ta",
+       "label": "Warm limit",
+       "max": 393.15,
+       "min": 313.15,
+       "unit": "°C",
+       "v": 343.15
+      }
+     ],
+     "ports": [
+      {
+       "at": [
+        "-L/2-4",
+        0,
+        0
+       ],
+       "id": "a",
+       "kind": "elec",
+       "name": "fixed end",
+       "role": "pas"
+      },
+      {
+       "at": [
+        "L/2+4",
+        0,
+        0
+       ],
+       "id": "b",
+       "kind": "elec",
+       "name": "moving end",
+       "role": "pas"
+      },
+      {
+       "at": [
+        "L/2",
+        0,
+        2
+       ],
+       "dim": "ratio",
+       "id": "pull",
+       "io": "out",
+       "kind": "data",
+       "name": "contraction"
+      }
+     ],
+     "ratings": {
+      "Usable contraction": "4%"
+     },
+     "rev": 1,
+     "sim": {
+      "el": [
+       {
+        "R": "R",
+        "a": "a",
+        "b": "b",
+        "id": "r",
+        "k": "R"
+       }
+      ],
+      "out": {
+       "pull": "c"
+      },
+      "read": {
+       "I": {
+        "dim": "current",
+        "e": "i(r)",
+        "label": "Current"
+       },
+       "T": {
+        "dim": "temperature",
+        "e": "T",
+        "label": "Wire temperature",
+        "unit": "°C"
+       },
+       "c": {
+        "dim": "ratio",
+        "e": "c",
+        "label": "Contraction, share of full",
+        "unit": "%"
+       }
+      },
+      "st": {
+       "c": {
+        "i": 0,
+        "n": "clamp((T-Ta)/20,0,1)"
+       }
+      },
+      "th": {
+       "C": 0.35,
+       "P": "pw(r)",
+       "Ra": 45
+      },
+      "warn": [
+       {
+        "if": "T>433.15",
+        "level": "error",
+        "msg": "is above 160 °C and would lose its memory."
+       }
+      ]
+     },
+     "sym": "SMA",
+     "syn": [
+      "nitinol",
+      "muscle wire",
+      "memory alloy"
+     ],
+     "what": "A wire that gets shorter when it is warm and relaxes when it cools."
+    },
+    "switch@1": {
+     "author": "Workbench",
+     "cap": "functional",
+     "cat": "Energy",
+     "ev": [
+      {
+       "f": "geometry",
+       "k": "teaching",
+       "note": "Original generic shape with typical proportions. It is not a copy of a named product."
+      },
+      {
+       "f": "behavior",
+       "k": "teaching",
+       "note": "Simplified model. Open “How it is modelled” for equations and limits."
+      }
+     ],
+     "fam": "Energy",
+     "faults": [
+      {
+       "id": "stuck-open",
+       "label": "Contacts never close",
+       "set": {
+        "on": 0
+       }
+      },
+      {
+       "id": "stuck-closed",
+       "label": "Contacts welded shut",
+       "set": {
+        "on": 1
+       }
+      }
+     ],
+     "frames": [
+      {
+       "at": [
+        0,
+        0,
+        4.5
+       ],
+       "d": 6,
+       "dir": [
+        0,
+        0,
+        1
+       ],
+       "id": "panel",
+       "kind": "axis"
+      }
+     ],
+     "geo": [
+      {
+       "f": [
+        {
+         "at": [
+          0,
+          0,
+          0
+         ],
+         "e": 0.4,
+         "s": [
+          13,
+          8,
+          9
+         ],
+         "t": "box"
+        }
+       ],
+       "mat": "poly"
+      },
+      {
+       "f": [
+        {
+         "at": [
+          0,
+          0,
+          7
+         ],
+         "d": 6,
+         "h": 5,
+         "t": "cyl"
+        }
+       ],
+       "mat": "nickel"
+      },
+      {
+       "f": [
+        {
+         "at": [
+          "on*3-1.5",
+          0,
+          13
+         ],
+         "d": 2.6,
+         "h": 11,
+         "rot": [
+          0,
+          "on*30-15",
+          0
+         ],
+         "t": "cyl"
+        }
+       ],
+       "mat": "steel"
+      },
+      {
+       "f": [
+        {
+         "at": [
+          0,
+          0,
+          -6.9
+         ],
+         "rep": {
+          "d": [
+           6,
+           0,
+           0
+          ],
+          "n": 2
+         },
+         "s": [
+          0.8,
+          2,
+          5
+         ],
+         "t": "box"
+        }
+       ],
+       "mat": "brass"
+      }
+     ],
+     "id": "switch",
+     "lic": "Original Workbench content, CC0-1.0",
+     "name": "Toggle switch",
+     "params": [
+      {
+       "dim": "bool",
+       "k": "on",
+       "label": "Position",
+       "opts": [
+        [
+         1,
+         "Closed (on)"
+        ],
+        [
+         0,
+         "Open (off)"
+        ]
+       ],
+       "v": 1
+      },
+      {
+       "dim": "resistance",
+       "k": "Rc",
+       "label": "Contact resistance",
+       "max": 100,
+       "min": 0,
+       "unit": "mΩ",
+       "v": 0.01
+      },
+      {
+       "dim": "current",
+       "k": "Imax",
+       "label": "Rated current",
+       "max": 100,
+       "min": 0.001,
+       "unit": "A",
+       "v": 3
+      }
+     ],
+     "ports": [
+      {
+       "at": [
+        -3,
+        0,
+        -9
+       ],
+       "id": "a",
+       "kind": "elec",
+       "role": "pas"
+      },
+      {
+       "at": [
+        3,
+        0,
+        -9
+       ],
+       "id": "b",
+       "kind": "elec",
+       "role": "pas"
+      }
+     ],
+     "rev": 1,
+     "sim": {
+      "el": [
+       {
+        "R": "Rc",
+        "a": "a",
+        "b": "b",
+        "id": "sw",
+        "k": "S",
+        "on": "on"
+       }
+      ],
+      "read": {
+       "I": {
+        "dim": "current",
+        "e": "i(sw)",
+        "label": "Current"
+       }
+      },
+      "warn": [
+       {
+        "if": "abs(i(sw))>Imax",
+        "msg": "more current than the contacts are rated for."
+       }
+      ]
+     },
+     "sym": "SW",
+     "syn": [
+      "on off",
+      "toggle"
+     ],
+     "what": "Opens or closes a circuit by hand."
+    }
+   },
+   "desc": "A supply heats a wire. The wire pulls, and a small lamp shows how far.",
+   "env": {
+    "amb": 298.15,
+    "light": 300,
+    "signal": 1,
+    "supply": 1
+   },
+   "experiments": [
+    {
+     "ans": 1,
+     "ask": "You lower the supply from 3 V to 1.5 V. Does the wire still pull after a minute?",
+     "expect": "down",
+     "id": "volt",
+     "name": "Lower the voltage",
+     "opts": [
+      "Yes, half as far",
+      "No, it stays too cool",
+      "Yes, just as far"
+     ],
+     "read": {
+      "inst": "wire",
+      "r": "c"
+     },
+     "set": [
+      {
+       "c": "setParam",
+       "id": "src",
+       "k": "Vs",
+       "v": 1.5
+      }
+     ],
+     "t": 60,
+     "why": "Half the voltage gives a quarter of the power. The wire warms by only about 20 K and never reaches its limit."
+    }
+   ],
+   "faults": {},
+   "format": "workbench-project",
+   "goals": [],
+   "id": "shape-memory-latch",
+   "instances": {
+    "base": {
+     "def": "panel@1",
+     "id": "base",
+     "name": "Base plate",
+     "place": "installed",
+     "pos": [
+      0,
+      0,
+      -4
+     ],
+     "rot": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "src": {
+     "def": "bench-supply@1",
+     "id": "src",
+     "name": "Bench supply",
+     "p": {
+      "Vs": 3
+     },
+     "place": "installed",
+     "pos": [
+      -70,
+      40,
+      0
+     ],
+     "rot": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "sw": {
+     "def": "switch@1",
+     "id": "sw",
+     "name": "Switch",
+     "place": "installed",
+     "pos": [
+      -20,
+      40,
+      9
+     ],
+     "rot": [
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "wire": {
+     "def": "sma-wire@1",
+     "id": "wire",
+     "name": "Memory wire",
+     "place": "installed",
+     "pos": [
+      0,
+      0,
+      8
+     ],
+     "rot": [
+      0,
+      0,
+      0,
+      1
+     ]
+    }
+   },
+   "joints": {},
+   "kind": "preset",
+   "lengthUnit": "mm",
+   "mates": {},
+   "name": "Shape-memory puller",
+   "notes": "Final rise = power × 45 K/W. At 3 V and 5 Ω that is 1.8 W, about 81 K above the room.",
+   "plugs": {},
+   "prov": {
+    "author": "Workbench",
+    "created": "2026-12-22",
+    "lic": "CC0-1.0",
+    "origin": "Original Workbench example"
+   },
+   "rev": 8,
+   "scope": "One lumped temperature and a straight-line contraction. No force model.",
+   "seq": [
+    "wire",
+    "sw"
+   ],
+   "service": {},
+   "settings": {
+    "grid": 1,
+    "guided": false,
+    "sweep": true,
+    "units": "mm"
+   },
+   "sim": {
+    "dt": 0.005,
+    "speed": 1
+   },
+   "tests": [
+    {
+     "id": "pulls",
+     "name": "The wire contracts within a minute",
+     "op": ">",
+     "read": {
+      "inst": "wire",
+      "r": "c"
+     },
+     "t": 60,
+     "v": 0.9
+    }
+   ],
+   "version": 3,
+   "views": [
+    {
+     "id": "hero",
+     "name": "Overview",
+     "pos": [
+      -90,
+      -180,
+      150
+     ],
+     "target": [
+      0,
+      10,
+      0
+     ]
+    }
+   ]
+  }
+ ],
+ "tests": [
+  {
+   "preset": "shape-memory-latch",
+   "tests": [
+    {
+     "id": "pulls",
+     "name": "The wire contracts within a minute",
+     "read": {
+      "inst": "wire",
+      "r": "c"
+     },
+     "t": 60,
+     "op": ">",
+     "v": 0.9
+    }
+   ]
+  }
+ ],
+ "materials": {
+  "nitinol": {
+   "name": "Nickel-titanium alloy",
+   "density": 6450,
+   "color": "#a7a39b",
+   "roughness": 0.35,
+   "metalness": 1,
+   "note": "Typical density for a nickel-titanium alloy."
+  }
+ },
+ "symbols": {
+  "SMA": "M-30 0H-18L-14 -7L-8 7L-2 -7L4 7L10 -7L14 0H30M-20 12H20m-4 -3l4 3l-4 3"
+ }
+}

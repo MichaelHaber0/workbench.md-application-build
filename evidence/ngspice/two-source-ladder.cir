@@ -1,0 +1,13 @@
+* Workbench comparison: two-source-ladder
+v1 a 0 12
+r1 a b 470
+r2 b 0 1k
+r3 b c 220
+r4 c 0 680
+v2 d 0 5
+r5 d c 330
+.control
+op
+print v(b) v(c) i(v1) i(v2)
+.endc
+.end

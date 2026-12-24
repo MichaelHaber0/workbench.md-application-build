@@ -1,0 +1,10 @@
+* Workbench comparison: rl-rise
+v1 a 0 5
+r1 a b 9.5
+r2 b c 0.5
+l1 c 0 0.1 ic=0
+.control
+tran 10u 20m 0 10u uic
+meas tran iend find i(l1) at=9.999m
+.endc
+.end

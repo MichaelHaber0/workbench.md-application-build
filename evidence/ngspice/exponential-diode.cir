@@ -1,0 +1,11 @@
+* Workbench comparison: exponential-diode
+v1 a 0 5
+r1 a b 1k
+d1 b 0 dm
+.model dm d(is=2.52n n=1.752 rs=0 tnom=26.85)
+.options temp=26.85
+.control
+op
+print v(b) i(v1)
+.endc
+.end

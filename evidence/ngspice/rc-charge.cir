@@ -1,0 +1,9 @@
+* Workbench comparison: rc-charge
+v1 a 0 5
+r1 a b 10k
+c1 b 0 100u ic=0
+.control
+tran 1m 1 0 1m uic
+meas tran vend find v(b) at=0.9999
+.endc
+.end

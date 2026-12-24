@@ -1,0 +1,9 @@
+import { useEffect, useRef, type ReactNode } from 'react';
+import { app } from './store';
+import { Btn } from './kit';
+/** One dialog frame. Focus stays inside, Escape closes it, and focus returns to where it was. A docked one leaves the bench usable. */
+export function Dlg({ title, children, foot, wide, dock, close }: { title: string; children: ReactNode; foot?: ReactNode; wide?: boolean; dock?: boolean; close?: () => void }) {
+  const ref = useRef<HTMLDivElement>(null), end = close ?? (() => app.set({ dialog: null }));
+  useEffect(() => { const was = document.activeElement as HTMLElement | null, f = () => [...(ref.current?.querySelectorAll<HTMLElement>('button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea,a[href],summary,[tabindex="0"]') ?? [])]; (f()[1] ?? f()[0])?.focus({ preventScroll: true }); const k = (e: KeyboardEvent) => { if (e.key !== 'Tab' || dock) return; const l = f(); if (!l.length) return; const a = document.activeElement; if (e.shiftKey && (a === l[0] || !ref.current?.contains(a))) { e.preventDefault(); l[l.length - 1].focus(); } else if (!e.shiftKey && (a === l[l.length - 1] || !ref.current?.contains(a))) { e.preventDefault(); l[0].focus(); } }; window.addEventListener('keydown', k); return () => { window.removeEventListener('keydown', k); if (was?.isConnected) was.focus({ preventScroll: true }); }; }, []); // eslint-disable-line
+  const box = <div ref={ref} className={`dlg ${wide ? 'wide' : ''} ${dock ? 'dock' : ''}`} role="dialog" aria-modal={!dock} aria-label={title}><header><h2>{title}</h2><Btn icon="close" label="Close" onClick={end} /></header><div className="dbody">{children}</div>{foot && <footer>{foot}</footer>}</div>; return dock ? box : <div className="veil" onPointerDown={e => { if (e.target === e.currentTarget) end(); }}>{box}</div>;
+}

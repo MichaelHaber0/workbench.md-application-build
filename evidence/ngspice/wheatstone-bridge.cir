@@ -1,0 +1,12 @@
+* Workbench comparison: wheatstone-bridge
+v1 a 0 10
+r1 a b 100
+r2 b 0 150
+r3 a c 220
+r4 c 0 180
+r5 b c 47
+.control
+op
+print v(b) v(c) i(v1)
+.endc
+.end

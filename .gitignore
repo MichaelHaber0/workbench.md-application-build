@@ -1,0 +1,13 @@
+node_modules/
+dist/
+release/
+.wbtools/
+test-results/
+*.log
+evidence/tmp/
+evidence/gates/
+evidence/visual/tmp/
+.env
+.env.*
+*.pem
+*.key

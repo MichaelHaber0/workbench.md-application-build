@@ -1,0 +1,41 @@
+import type { Body, El, Evidence, FaultDef, Feature, N3, Num, ParamDef, PartDef, PortDef, V3 } from '../core/types';
+import type { Dim } from '../core/units';
+type FX = Partial<Feature>;
+const at = (x: Num, y: Num, z: Num): N3 => [x, y, z];
+export const bx = (w: Num, d: Num, h: Num, x: Num = 0, y: Num = 0, z: Num = 0, o: FX = {}): Feature => ({ t: 'box', s: [w, d, h], at: at(x, y, z), ...o });
+export const cy = (d: Num, h: Num, x: Num = 0, y: Num = 0, z: Num = 0, o: FX = {}): Feature => ({ t: 'cyl', d, h, at: at(x, y, z), ...o });
+export const cx = (d: Num, h: Num, x: Num = 0, y: Num = 0, z: Num = 0, o: FX = {}) => cy(d, h, x, y, z, { ax: 'x', ...o });
+export const cv = (d: Num, h: Num, x: Num = 0, y: Num = 0, z: Num = 0, o: FX = {}) => cy(d, h, x, y, z, { ax: 'y', ...o });
+export const tb = (d: Num, d2: Num, h: Num, x: Num = 0, y: Num = 0, z: Num = 0, o: FX = {}): Feature => ({ t: 'tube', d, d2, h, at: at(x, y, z), ...o });
+export const sp = (d: Num, x: Num = 0, y: Num = 0, z: Num = 0, o: FX = {}): Feature => ({ t: 'sph', d, at: at(x, y, z), ...o });
+export const tr = (d: Num, w: Num, x: Num = 0, y: Num = 0, z: Num = 0, o: FX = {}): Feature => ({ t: 'tor', d, w, at: at(x, y, z), ...o });
+export const ex = (p: [Num, Num][], h: Num, x: Num = 0, y: Num = 0, z: Num = 0, o: FX = {}): Feature => ({ t: 'ext', p, h, at: at(x, y, z), ...o });
+export const rv = (p: [Num, Num][], x: Num = 0, y: Num = 0, z: Num = 0, o: FX = {}): Feature => ({ t: 'rev', p, at: at(x, y, z), ...o });
+export const cut = (f: Feature): Feature => ({ ...f, op: 'cut' });
+export const B = (mat: string, ...f: Feature[]): Body => ({ mat, f });
+export const V = (vis: Body['vis'], b: Body): Body => ({ ...b, vis });
+export const q = (k: string, label: string, dim: Dim, v: number, unit?: string, o: Partial<ParamDef> = {}): ParamDef => ({ k, label, dim, v, ...(unit ? { unit } : {}), ...o });
+export const mm = (k: string, label: string, v: number, min: number, max: number, o: Partial<ParamDef> = {}): ParamDef => ({ k, label, dim: 'length', unit: 'mm', v: v / 1000, min: min / 1000, max: max / 1000, ...o });
+const pt = (kind: PortDef['kind'], id: string, a?: N3, o: Partial<PortDef> = {}): PortDef => ({ id, kind, ...(a ? { at: a } : {}), ...o });
+export const vp = (id = 'p', a?: N3, vmin: Num = 0, vmax: Num = 30, o: Partial<PortDef> = {}) => pt('elec', id, a, { role: 'pos', io: 'in', vmin, vmax, name: 'supply +', ...o });
+export const vn = (id = 'n', a?: N3, o: Partial<PortDef> = {}) => pt('elec', id, a, { role: 'gnd', io: 'in', name: 'return −', ...o });
+export const vo = (id: string, a: N3 | undefined, vmin: Num, vmax: Num, o: Partial<PortDef> = {}) => pt('elec', id, a, { role: 'pos', io: 'out', vmin, vmax, name: 'output +', ...o });
+export const el = (id: string, a?: N3, o: Partial<PortDef> = {}) => pt('elec', id, a, { role: 'pas', ...o });
+export const di = (id: string, dim: Dim, a?: N3, o: Partial<PortDef> = {}) => pt('data', id, a, { io: 'in', dim, ...o });
+export const dout = (id: string, dim: Dim, a?: N3, o: Partial<PortDef> = {}) => pt('data', id, a, { io: 'out', dim, ...o });
+export const sh = (id: string, a?: N3, o: Partial<PortDef> = {}) => pt('shaft', id, a, o);
+export const pp = pt;
+export const EV = (f: Evidence['f'], k: Evidence['k'], note: string, src?: string): Evidence => ({ f, k, note, ...(src ? { src } : {}) });
+const TEACH = [EV('geometry', 'teaching', 'Original generic shape with typical proportions. It is not a copy of a named product.'), EV('behavior', 'teaching', 'Simplified model. Open “How it is modelled” for equations and limits.')];
+export const LIB = new Map<string, PartDef>();
+type Opt = Partial<Omit<PartDef, 'id' | 'name' | 'fam' | 'what' | 'geo'>>;
+export function part(id: string, name: string, fam: string, what: string, geo: Body[], o: Opt = {}): PartDef {
+  if (LIB.has(`${id}@${o.rev ?? 1}`)) throw new Error(`Duplicate part ${id}`); const cap = o.cap ?? (o.sim ? 'functional' : 'mechanical');
+  const d: PartDef = { id, rev: 1, name, cat: o.cat ?? fam, fam, what, cap, geo, ev: cap === 'visual' ? [EV('geometry', 'visual', 'Shape only. This app does not model how it behaves.')] : TEACH, lic: 'Original Workbench content, CC0-1.0', author: 'Workbench', ...o }; LIB.set(`${id}@${d.rev}`, d); return d;
+}
+export const load = (P: Num, vmin: Num = 1, id = 'ld'): El => ({ k: 'P', id, a: 'p', b: 'n', P, vmin });
+export const flt = (id: string, label: string, o: Omit<FaultDef, 'id' | 'label'>): FaultDef => ({ id, label, ...o });
+export const RI = (e: Num, label = 'Current') => ({ e, dim: 'current' as const, label }); export const RP = (e: Num, label = 'Power') => ({ e, dim: 'power' as const, label }); export const RV = (e: Num, label = 'Voltage') => ({ e, dim: 'voltage' as const, label });
+export const UP: V3 = [0, 0, 1];
+/** Small surface-mount details, placed by hand where a board needs them. Decoration only and labelled as such. */
+export const chips = (l: [number, number, number, number, number][], z: number): Feature[] => l.map(([x, y, w, d, h]) => bx(w, d, h, x, y, z + h / 2, { e: 0.1 }));

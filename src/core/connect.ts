@@ -1,0 +1,37 @@
+import { flatten, portsOf } from './flat';
+import { fmt } from './units';
+import type { End, PortDef, Project } from './types';
+import { evalExpr } from './expr';
+import { params } from './geom';
+export interface Compat { fit: boolean; level: 'ok' | 'warn' | 'bad'; reasons: string[] }
+type RP = PortDef & { vmin?: number; vmax?: number };
+export const port = (p: Project, e: End): RP => { const x = portsOf(p, e[0])?.find(q => q.id === e[1]); if (!x) throw new Error(`${p.instances[e[0]]?.name ?? e[0]} has no port "${e[1]}".`); const i = p.instances[e[0]], q = params(p.defs[i.def], i.p), n = (v?: number | string) => (v === undefined ? undefined : evalExpr(v, q) ?? undefined); return { ...x, vmin: n(x.vmin), vmax: n(x.vmax) } as RP; };
+const rng = (p: RP) => (p.vmin !== undefined && p.vmax !== undefined && p.vmin === p.vmax ? fmt(p.vmin, 'voltage') : `${p.vmin ?? 0}–${p.vmax ?? '?'} V`);
+/** Two separate questions: does it physically mate, and will it work electrically or as a signal? */
+export function compat(p: Project, a: End, b: End): Compat {
+  let A = port(p, a), B = port(p, b); const nm = (e: End, q: PortDef) => `${p.instances[e[0]].name} ${q.name ?? q.id}`, r: string[] = []; let fit = true, level: Compat['level'] = 'ok'; const bad = (s: string) => { level = 'bad'; r.push(s); }, warn = (s: string) => { if (level === 'ok') level = 'warn'; r.push(s); };
+  if (a[0] === b[0] && a[1] === b[1]) return { fit: false, level: 'bad', reasons: ['A port cannot connect to itself.'] };
+  const mech = new Set(['shaft', 'gear', 'belt']);
+  if (A.kind !== B.kind && !(mech.has(A.kind) && mech.has(B.kind) && A.kind === B.kind)) return { fit: false, level: 'bad', reasons: [`${nm(a, A)} is a ${KIND[A.kind]} port and ${nm(b, B)} is a ${KIND[B.kind]} port. They do not mate.`] };
+  if (A.conn && B.conn) {
+    if (A.conn.fam !== B.conn.fam) { fit = false; bad(`${nm(a, A)} uses the ${A.conn.fam} connector family. ${nm(b, B)} uses ${B.conn.fam}.`); }
+    else { if (A.conn.g && A.conn.g === B.conn.g) { fit = false; bad(`Both sides are ${A.conn.g === 'm' ? 'plugs' : 'sockets'}. One plug and one socket are needed.`); } if ((A.conn.key ?? '') !== (B.conn.key ?? '')) { fit = false; bad(`The keys differ: ${A.conn.key ?? 'none'} on ${nm(a, A)}, ${B.conn.key ?? 'none'} on ${nm(b, B)}. The plug will not seat.`); } }
+  }
+  if (A.kind === 'elec') {
+    if ((A.role === 'pos' && B.role === 'gnd') || (A.role === 'gnd' && B.role === 'pos')) warn(`Polarity: this joins a positive terminal to a return terminal. Right for cells in series, a short circuit otherwise.`);
+    if (B.io === 'out' && A.io !== 'out') [A, B, a, b] = [B, A, b, a];
+    if (A.io === 'out' && B.io === 'out' && A.role === 'pos' && B.role === 'pos' && A.vmin !== undefined && B.vmin !== undefined && Math.abs(A.vmin - B.vmin) > 0.05) bad(`Two sources with different voltages (${rng(A)} and ${rng(B)}) would fight each other.`);
+    if (A.io === 'out' && B.io === 'in' && A.role === 'pos' && B.role === 'pos') { if (B.vmax !== undefined && (A.vmax ?? A.vmin ?? 0) > B.vmax * 1.0001) bad(`${nm(a, A)} supplies ${rng(A)}. ${nm(b, B)} accepts ${rng(B)}. The part would be over its voltage limit.`); else if (B.vmin !== undefined && (A.vmax ?? Infinity) < B.vmin) bad(`${nm(a, A)} supplies only ${rng(A)}. ${nm(b, B)} needs ${rng(B)}.`); }
+  }
+  if (A.kind === 'data') {
+    if (A.io === 'out' && B.io === 'out') bad('Both ports are outputs. An output must feed an input.'); if (A.io === 'in' && B.io === 'in') bad('Both ports are inputs. Something must drive this signal.');
+    if (A.proto && B.proto && A.proto !== B.proto) bad(`Different protocols: ${A.proto} and ${B.proto}. The plug may fit, but the signal means nothing to the receiver.`); if (A.dim && B.dim && A.dim !== B.dim && ![A.dim, B.dim].includes('none')) bad(`This connects ${A.dim} data to a ${B.dim} input. Add a converter or a controller.`);
+    const inp = A.io === 'in' ? a : B.io === 'in' ? b : null; if (inp && Object.values(p.connections).some(c => c.on && c.kind === 'data' && [c.a, c.b].some(e => e[0] === inp[0] && e[1] === inp[1]) && ![c.a, c.b].some(e => e[0] === (inp === a ? b : a)[0] && e[1] === (inp === a ? b : a)[1]))) warn('Another output already drives this input. Two drivers can conflict.');
+  }
+  if (A.kind === 'fluid' && A.io && A.io === B.io && A.io !== 'bi') bad(`Both fluid ports are ${A.io === 'in' ? 'inlets' : 'outlets'}.`); if (A.kind === 'optical' && A.io && A.io === B.io && A.io !== 'bi') warn('Light would travel the wrong way through one of these parts.');
+  if (Object.values(p.connections).some(c => (same(c.a, a) && same(c.b, b)) || (same(c.a, b) && same(c.b, a)))) { fit = false; bad('These two ports are already connected.'); }
+  if (!r.length) r.push(A.kind === 'elec' ? 'Terminals can be joined.' : 'These ports are compatible.'); return { fit, level, reasons: r };
+}
+const same = (a: End, b: End) => a[0] === b[0] && a[1] === b[1];
+export const KIND: Record<string, string> = { elec: 'electrical', data: 'data', shaft: 'shaft', gear: 'gear mesh', belt: 'belt', thermal: 'thermal', fluid: 'fluid', optical: 'light path', rf: 'radio', net: 'network', air: 'air path', mount: 'mounting' };
+void flatten;
