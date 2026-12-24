@@ -8,7 +8,7 @@ export interface Source { id: string; rank: Rank; /** Publisher. Two sources fro
 export interface Claim { v: number | string; src: string; /** Page, table or field. */ where: string; /** The words that were read. */ quote: string; how?: 'stated' | 'calculated' | 'typical'; rule?: string }
 export interface Fact { k: string; claims: Claim[]; /** A source the person chose in a conflict. */ pick?: string }
 export type Level = 1 | 2 | 3 | 4 | 5 | 6;
-export const LEVEL: Record<Level, string> = { 1: 'Official CAD', 2: 'From documented drawings', 3: 'Supported by pictures', 4: 'Built from known sizes', 5: 'Approximate shape', 6: 'Placeholder. The shape is unknown' };
+export const LEVEL: Record<Level, string> = { 1: 'Official CAD', 2: 'From documented drawings', 3: 'From an added file or pictures', 4: 'Built from known sizes', 5: 'Approximate shape', 6: 'Placeholder. The shape is unknown' };
 export interface Comp { id: string; name: string; role: string; qty: number; parent: string | null; exist: Claim[]; facts: Record<string, Fact>; hazard?: string; /** From a removal step or a parts list, so it is a thing you can hold. */ solid?: boolean }
 export type Rel = 'contains' | 'connects to' | 'powers' | 'controls' | 'communicates with' | 'converts' | 'supports' | 'mounts to' | 'transfers heat to' | 'depends on' | 'replaces' | 'compatible with' | 'made by' | 'documented by';
 export interface Link { a: string; b: string; rel: Rel; claims: Claim[] }

@@ -10,7 +10,7 @@ import { center } from '../core/math3';
 import { uid } from '../core/doc';
 import { MATERIALS } from '../content/materials';
 interface Res { meshes: RawMesh[]; notes: string[]; unit: string; up?: 'y' | 'z' }
-export async function pickMesh() { const f = await host.open('mesh'); if (f) await readMesh(f.name, f.data); }
+export async function pickMesh() { const f = await host.open('mesh').catch(e => { app.toast((e as Error).message, 'error'); return null; }); if (f) await readMesh(f.name, f.data); }
 export async function readMesh(name: string, data: ArrayBuffer) { try { const res = await app.job<Res>({ k: 'mesh', name, data }, `Reading ${name}`); app.set({ dialog: { k: 'import', name, res } }); } catch (e) { if ((e as Error).message !== 'Stopped.') app.toast((e as Error).message, 'error'); } }
 /** Shows size, scale and faults of a file before anything enters the project. */
 export function ImportDlg({ name, res }: { name: string; res: Res }) {
