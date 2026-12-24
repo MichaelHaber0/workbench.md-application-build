@@ -26,8 +26,8 @@ export interface Tech {
 }
 export const TECH_VERSION = 2;
 
-const eq = (a: number | string, b: number | string, k: string) => { if (typeof a === 'number' && typeof b === 'number') return Math.abs(a - b) <= Math.max(Math.abs(a), Math.abs(b)) * tolOf(k) + 1e-12; const n = (x: number | string) => String(x).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ''), x = n(a), y = n(b); return x === y || (x.length > 2 && y.length > 2 && (x.includes(y) || y.includes(x))); };
-/** Published values are rounded differently. Counts must match exactly. */
+const eq = (a: number | string, b: number | string, k: string) => { if (typeof a === 'number' && typeof b === 'number') return Math.abs(a - b) <= Math.max(Math.abs(a), Math.abs(b)) * tolOf(k) + 1e-12; if (k === 'vin' || k === 'fin') { const R = (x: number | string) => { const l = (String(x).match(/\d+(?:\.\d+)?/g) ?? []).map(Number); return l.length ? [Math.min(...l), Math.max(...l)] : null; }, p = R(a), q = R(b); if (p && q) return (p[0] >= q[0] && p[1] <= q[1]) || (q[0] >= p[0] && q[1] <= p[1]); } const n = (x: number | string) => String(x).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ''), x = n(a), y = n(b); return x === y || (x.length > 2 && y.length > 2 && (x.includes(y) || y.includes(x))); };
+/** Published values are rounded differently. Counts must match exactly. A supply range that lies inside another one does not contradict it. */
 const tolOf = (k: string) => (/^n_|^px|cores|threads/.test(k) ? 0 : 0.012);
 export interface View { v: number | string | null; status: Status; why: string; by: Claim[]; odd: Claim[] }
 const STRONG = (s?: Source) => !!s && s.exact && (s.rank === 'maker' || s.rank === 'registry');
@@ -50,7 +50,7 @@ export const see = (t: Tech, k: string, c?: Comp) => look((c ? c.facts : t.facts
 export const val = (t: Tech, k: string): number | null => { const x = see(t, k).v; return typeof x === 'number' ? x : null; };
 export const str = (t: Tech, k: string): string => { const x = see(t, k).v; return x === null ? '' : String(x); };
 export const exists = (c: Comp, S: Record<string, Source>): View => look({ k: 'exists', claims: c.exist.map(x => ({ ...x, v: 'yes' })) }, S);
-export const show = (v: number | string | null, dim?: Dim, unit?: string) => (v === null ? 'unknown' : typeof v === 'number' ? (dim && dim !== 'count' && dim !== 'none' ? fmt(v, dim, unit) : String(+v.toPrecision(6))) : v);
+export const show = (v: number | string | null, dim?: Dim, unit?: string) => (v === null ? 'unknown' : typeof v === 'number' ? (dim && dim !== 'count' && dim !== 'none' ? fmt(v, dim, unit) : `${+v.toPrecision(6)}${unit ? ` ${unit}` : ''}`) : v);
 
 const rec = (x: unknown): x is Record<string, unknown> => !!x && typeof x === 'object' && !Array.isArray(x), S0 = (x: unknown, n = 300) => typeof x === 'string' && x.length <= n, HTTPS = (x: unknown) => x === undefined || (typeof x === 'string' && /^https:\/\//.test(x) && x.length <= 2000);
 /** Older files are lifted step by step. A file from a newer program is refused, not guessed at. */

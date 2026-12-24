@@ -1,0 +1,6 @@
+Position,Part,Quantity,Mass,Material,Width (mm),Height (mm),Depth (mm)
+1,Top cover,1,0.21 kg,Steel,115,28,215
+2,Main board,1,0.42 kg,FR4,105,25,190
+3,Fan,1,45 g,PBT,60,15,60
+4,Terminal block,1,38 g,PBT,80,18,16
+5,Bottom case,1,0.19 kg,Aluminium,115,30,215
