@@ -5,9 +5,10 @@ export interface Host {
   desktop: boolean; info(): Promise<Record<string, string>>; get(key: string): Promise<string | null>; put(key: string, text: string): Promise<void>;
   list(): Promise<Entry[]>; load(id: string): Promise<{ text: string; tag: string; recovered?: string } | null>; save(id: string, text: string, tag: string | null): Promise<{ tag: string } | { conflict: true }>; remove(id: string): Promise<void>; backups(id: string): Promise<{ n: number; at: number }[]>; backup(id: string, n: number): Promise<string | null>;
   open(kind: keyof typeof KINDS): Promise<Picked | null>; saveAs(name: string, data: string | Uint8Array, kind: keyof typeof KINDS): Promise<string | null>;
+  /** Reads one public page. Only the desktop program can. */ read?(url: string, as?: 'text' | 'bytes'): Promise<import('../import/providers').Got>; stopReading?(): Promise<void>;
   /** The desktop shell waits for this before it closes the window. */ onClose?(f: () => Promise<void>): void;
 }
-export const KINDS = { project: ['workbench.json', 'json'], pack: ['json'], mesh: ['glb', 'stl', 'step', 'stp'], glb: ['glb'], stl: ['stl'], csv: ['csv'], png: ['png'], html: ['html'], svg: ['svg'], cir: ['cir', 'txt'] };
+export const KINDS = { project: ['workbench.json', 'json'], pack: ['json'], mesh: ['glb', 'stl', 'step', 'stp'], evidence: ['pdf', 'png', 'jpg', 'jpeg', 'webp', 'csv', 'tsv', 'txt', 'html', 'htm'], tech: ['json'], glb: ['glb'], stl: ['stl'], csv: ['csv'], png: ['png'], html: ['html'], svg: ['svg'], cir: ['cir', 'txt'] };
 declare global { interface Window { workbench?: Host } }
 const hash = (s: string) => { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return (h >>> 0).toString(36) + s.length.toString(36); };
 const nameOf = (t: string) => { try { const j = JSON.parse(t); return { name: String(j.name ?? 'Untitled'), source: j.prov?.source as string | undefined, kind: j.kind as string | undefined }; } catch { return { name: 'Damaged project', source: undefined, kind: undefined }; } };

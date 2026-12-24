@@ -28,7 +28,8 @@ export interface PortDef {
   id: string; name?: string; kind: PortKind; at?: N3; dir?: V3;
   role?: 'pos' | 'gnd' | 'sig' | 'pas'; io?: 'in' | 'out' | 'bi'; dim?: Dim; proto?: string; req?: boolean;
   /** Mechanical connector: family + gender + key. Ports without one accept bare wire. */
-  conn?: { fam: string; g?: 'm' | 'f'; key?: string }; vmin?: Num; vmax?: Num; imax?: number;
+  /** Connector family, plug or socket, and key. With keyOf, the key is the first word of that setting's chosen option. */
+  conn?: { fam: string; g?: 'm' | 'f'; key?: string; keyOf?: string }; vmin?: Num; vmax?: Num; imax?: number;
   z?: Num; m?: Num; d?: Num; bore?: Num; dia?: Num; rail?: string;
 }
 export type El =

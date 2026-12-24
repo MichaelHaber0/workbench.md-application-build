@@ -8,10 +8,14 @@
   "license": "UNLICENSED",
   "main": "electron/main.cjs",
   "dependencies": {
+    "@tesseract.js-data/eng": "1.0.0",
+    "@zxing/library": "0.23.0",
     "manifold-3d": "4.0.0",
     "occt-import-js": "0.0.23",
+    "pdfjs-dist": "6.5.438",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "tesseract.js": "7.0.0",
     "three": "0.188.0"
   },
   "devDependencies": {
@@ -32,6 +36,8 @@
   "scripts": {
     "check": "tsc -p . && vitest run",
     "dev": "vite --host 127.0.0.1",
-    "build": "vite build"
+    "build": "vite build",
+    "package": "node scripts/package.mjs win",
+    "verify:release": "node scripts/verify-release.mjs"
   }
 }

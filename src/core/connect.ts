@@ -5,7 +5,7 @@ import { evalExpr } from './expr';
 import { params } from './geom';
 export interface Compat { fit: boolean; level: 'ok' | 'warn' | 'bad'; reasons: string[] }
 type RP = PortDef & { vmin?: number; vmax?: number };
-export const port = (p: Project, e: End): RP => { const x = portsOf(p, e[0])?.find(q => q.id === e[1]); if (!x) throw new Error(`${p.instances[e[0]]?.name ?? e[0]} has no port "${e[1]}".`); const i = p.instances[e[0]], q = params(p.defs[i.def], i.p), n = (v?: number | string) => (v === undefined ? undefined : evalExpr(v, q) ?? undefined); return { ...x, vmin: n(x.vmin), vmax: n(x.vmax) } as RP; };
+export const port = (p: Project, e: End): RP => { const x = portsOf(p, e[0])?.find(q => q.id === e[1]); if (!x) throw new Error(`${p.instances[e[0]]?.name ?? e[0]} has no port "${e[1]}".`); const i = p.instances[e[0]], q = params(p.defs[i.def], i.p), n = (v?: number | string) => (v === undefined ? undefined : evalExpr(v, q) ?? undefined); const o = x.conn?.keyOf ? p.defs[i.def].params?.find(z => z.k === x.conn!.keyOf)?.opts?.find(z => z[0] === q[x.conn!.keyOf!]) : undefined; return { ...x, vmin: n(x.vmin), vmax: n(x.vmax), ...(o ? { conn: { ...x.conn, key: o[1].split(' ')[0] } } : {}) } as RP; };
 const rng = (p: RP) => (p.vmin !== undefined && p.vmax !== undefined && p.vmin === p.vmax ? fmt(p.vmin, 'voltage') : `${+(p.vmin ?? 0).toPrecision(4)}–${p.vmax === undefined ? '?' : +p.vmax.toPrecision(4)} V`);
 /** Voltage already added by the sources wired in series below this one: its return joined to another output, and so on down. */
 function under(p: Project, a: End, seen = new Set<string>()): { lo: number; hi: number; n: number } {
@@ -21,7 +21,9 @@ export function compat(p: Project, a: End, b: End): Compat {
   if (A.kind !== B.kind && !(mech.has(A.kind) && mech.has(B.kind) && A.kind === B.kind)) return { fit: false, level: 'bad', reasons: [`${nm(a, A)} is a ${KIND[A.kind]} port and ${nm(b, B)} is a ${KIND[B.kind]} port. They do not mate.`] };
   if (A.conn && B.conn) {
     if (A.conn.fam !== B.conn.fam) { fit = false; bad(`${nm(a, A)} uses the ${A.conn.fam} connector family. ${nm(b, B)} uses ${B.conn.fam}.`); }
-    else { if (A.conn.g && A.conn.g === B.conn.g) { fit = false; bad(`Both sides are ${A.conn.g === 'm' ? 'plugs' : 'sockets'}. One plug and one socket are needed.`); } if ((A.conn.key ?? '') !== (B.conn.key ?? '')) { fit = false; bad(`The keys differ: ${A.conn.key ?? 'none'} on ${nm(a, A)}, ${B.conn.key ?? 'none'} on ${nm(b, B)}. The plug will not seat.`); } }
+    else { if (A.conn.g && A.conn.g === B.conn.g) { fit = false; bad(`Both sides are ${A.conn.g === 'm' ? 'plugs' : 'sockets'}. One plug and one socket are needed.`); } if ((A.conn.key ?? '') !== (B.conn.key ?? '')) { fit = false; bad(`The keys differ: ${A.conn.key ?? 'none'} on ${nm(a, A)}, ${B.conn.key ?? 'none'} on ${nm(b, B)}. The plug will not seat.`); }
+      // A keyed connector goes in one way round, so its + contact can only meet the other + contact.
+      else if (A.conn.key && A.conn.g && B.conn.g && A.conn.g !== B.conn.g && ((A.role === 'pos' && B.role === 'gnd') || (A.role === 'gnd' && B.role === 'pos'))) { fit = false; bad(`Polarity: ${nm(a, A)} and ${nm(b, B)} would meet only with the plug the wrong way round. Its key stops that. Join + to +.`); } }
   }
   if (A.kind === 'elec') {
     if ((A.role === 'pos' && B.role === 'gnd') || (A.role === 'gnd' && B.role === 'pos')) warn(`Polarity: this joins a positive terminal to a return terminal. Right for cells in series, a short circuit otherwise.`);

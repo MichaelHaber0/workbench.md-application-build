@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import type { End, Quat, V3 } from '../core/types';
+import type { End, Project, Quat, V3 } from '../core/types';
 import { add, dot, len, mul, norm, qmul, sub, rot } from '../core/math3';
 import { View3D, type Axis, type Quality } from './view3d';
 import { app, useS, ramp, nameOf, toolName, type Overlay, type CenterView } from './store';
@@ -8,7 +8,7 @@ import { Btn, Icon, Pick, Tabs } from './kit';
 import { fmt } from '../core/units';
 import { removalDir, liftClamp, blockersOf } from '../core/assembly';
 import { PRESETS } from '../content/presets';
-import { apply } from '../core/doc';
+import { apply } from '../core/doc'; import { compat } from '../core/connect';
 const auto = (): Quality => ((navigator.hardwareConcurrency ?? 4) >= 12 ? 'high' : 'medium');
 export function Viewport() {
   const cv = useRef<HTMLCanvasElement>(null), svg = useRef<SVGSVGElement>(null), cube = useRef<SVGSVGElement>(null), quality = useS(s => s.prefs.quality), lost = useS(s => s.lost), tool = useS(s => s.tool), [down, setDown] = useState<Quality | null>(null), q: Quality = down ?? (quality === 'auto' ? auto() : quality);
@@ -44,7 +44,9 @@ export function Viewport() {
   </div>;
 }
 let hv = 0; const hoverAt = (x: number, y: number) => { if (app.s.space === 'studio') return; const n = performance.now(); if (n - hv < 45) return; hv = n; const s = app.s; if (s.run === 'run' && Object.keys(s.p.instances).length > 120) return; const h = app.view?.pick(x, y); if ((h?.inst ?? null) !== s.hover) app.set({ hover: h?.inst ?? null }); };
-export function pickPort(e: End) { const s = app.s; if (s.probe) { app.set(s.probe === 'red' ? { red: e, probe: s.black ? null : 'black' } : { black: e, probe: s.red ? null : 'red' }); return; } if (!s.from) { app.set({ from: e, status: `From ${nameOf(e[0])}, ${e[1]}. Choose where it goes. Escape cancels.` }); return; } if (s.from[0] === e[0] && s.from[1] === e[1]) { app.set({ from: null }); return; } const a = s.from; app.set({ from: null }); const n = new Set(Object.keys(s.p.connections)); if (app.run({ c: 'connect', a, b: e }, `Connected ${nameOf(a[0])} to ${nameOf(e[0])}`)) { const id = Object.keys(app.s.p.connections).find(k => !n.has(k)); if (id) app.set({ conn: id, sel: [] }); } }
+/** Joins that are allowed but deserve a word, such as + to −. */
+const caution = (p: Project, a: End, b: End) => { try { const c = compat(p, a, b); return c.fit && c.level === 'warn' ? c.reasons.join(' ') : ''; } catch { return ''; } };
+export function pickPort(e: End) { const s = app.s; if (s.probe) { app.set(s.probe === 'red' ? { red: e, probe: s.black ? null : 'black' } : { black: e, probe: s.red ? null : 'red' }); return; } if (!s.from) { app.set({ from: e, status: `From ${nameOf(e[0])}, ${e[1]}. Choose where it goes. Escape cancels.` }); return; } if (s.from[0] === e[0] && s.from[1] === e[1]) { app.set({ from: null }); return; } const a = s.from; app.set({ from: null }); const n = new Set(Object.keys(s.p.connections)), say = caution(s.p, a, e); if (app.run({ c: 'connect', a, b: e }, `Connected ${nameOf(a[0])} to ${nameOf(e[0])}`)) { const id = Object.keys(app.s.p.connections).find(k => !n.has(k)); if (id) app.set({ conn: id, sel: [] }); if (say) app.toast(say, 'warn'); } }
 export function measureAt(inst: string, at: V3, surf = false) { const f = app.s.mfrom; if (!f) { app.set({ mfrom: { inst, at }, marks: [{ a: at, text: 'From here' }], status: 'Click a second point. Hold Shift to measure the smallest gap between the two parts.' }); return; } if (surf && f.inst !== inst) { void app.job<number | null>({ k: 'gap', p: app.s.p, a: f.inst, b: inst }, 'Measuring the gap').then(g => app.set({ marks: [{ a: f.at, b: at, text: g === null ? 'No exact gap: one part is an open mesh' : `Smallest gap ${fmt(g / 1000, 'length', app.s.p.settings.units, 4)}` }], status: g === null ? 'One part has no closed surface, so only its bounding box is known.' : 'Smallest gap between the exact surfaces of both parts.' })).catch(() => {}); app.set({ mfrom: null }); return; } const d = sub(at, f.at), u = app.s.p.settings.units, L = (x: number) => fmt(Math.abs(x) / 1000, 'length', u, 4); app.set({ mfrom: null, marks: [{ a: f.at, b: at, text: L(len(d)) }], status: `Distance ${L(len(d))}. Along x ${L(d[0])}, y ${L(d[1])}, z ${L(d[2])}. Points are on the drawn surface.` }); }
 const OV: [Overlay, string][] = [['solid', 'Solid'], ['wiring', 'Wiring'], ['power', 'Power'], ['signal', 'Signals'], ['motion', 'Motion'], ['heat', 'Heat']];
 export const CV: [CenterView, string][] = [['3d', '3D'], ['schematic', 'Schematic'], ['blocks', 'Blocks'], ['bread', 'Breadboard'], ['board', 'Board'], ['2d', 'Flat']];

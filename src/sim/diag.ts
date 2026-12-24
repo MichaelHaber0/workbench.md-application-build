@@ -73,11 +73,13 @@ const run = (p: Project, t: number) => { const s = new Sim(p); s.advance(t, Math
 const hyp = new WeakMap<Project, { t: number; H: Fault[]; sims: { f: Fault; s: Sim }[]; healthy: Sim }>();
 /** One finished run for the healthy device and one for every possible single fault. Kept until the project changes. */
 export function hypotheses(p: Project, t: number) { let h = hyp.get(p); if (!h || h.t !== t) { const clean = { ...p, faults: {} }, H = candidates(clean); hyp.set(p, (h = { t, H, sims: H.map(f => ({ f, s: run({ ...clean, faults: { [f.id]: f } }, t) })), healthy: run(clean, t) })); } return h; }
+/** Could a meter, a thermometer or your eyes tell you this? Remaining runtime and stored energy cannot be seen from outside. */
+const metered = (p: Project, t: Test) => t.k !== 'read' || !['time', 'energy', 'ratio', 'power', 'charge', 'heatRes', 'none'].includes(p.defs[p.instances[t.inst]?.def]?.sim?.read?.[t.r]?.dim ?? 'none');
 export interface Diagnosis { fits: Fault[]; total: number; healthyFits: boolean; next?: { test: Test; splits: number; of: number; groups: { v: Val; n: number }[] } }
 /** Compare what was actually measured with what each possible single fault would produce, then pick the measurement that separates the survivors best. */
 export function diagnose(p: Project, obs: Obs[], tests: Test[], t = 1): Diagnosis {
-  const { H, sims, healthy } = hypotheses(p, t); const ok = sims.filter(x => obs.every(o => same(measure(x.s, o.test), o.v))), healthyFits = obs.every(o => same(measure(healthy, o.test), o.v)); const did = new Set(obs.map(o => tkey(o.test))); let best: Diagnosis['next'];
-  if (ok.length > 1) for (const q of tests) { if (did.has(tkey(q))) continue; const g: { v: Val; n: number }[] = []; for (const x of ok) { const v = measure(x.s, q), h = g.find(y => same(y.v, v)); if (h) h.n++; else g.push({ v, n: 1 }); } const ent = -g.reduce((a, y) => a + (y.n / ok.length) * Math.log2(y.n / ok.length), 0); if (g.length > 1 && ent > (best?.splits ?? 0.01)) best = { test: q, splits: ent, of: ok.length, groups: g }; }
+  const { H, sims, healthy } = hypotheses(p, t); const ok = sims.filter(x => obs.every(o => same(measure(x.s, o.test), o.v))), healthyFits = obs.every(o => same(measure(healthy, o.test), o.v)); const did = new Set(obs.map(o => tkey(o.test))); let best: Diagnosis['next'], top = 0.01;
+  if (ok.length > 1) for (const q of tests) { if (did.has(tkey(q))) continue; const g: { v: Val; n: number }[] = []; for (const x of ok) { const v = measure(x.s, q), h = g.find(y => same(y.v, v)); if (h) h.n++; else g.push({ v, n: 1 }); } const ent = -g.reduce((a, y) => a + (y.n / ok.length) * Math.log2(y.n / ok.length), 0); const w = ent * (metered(p, q) ? 1 : 0.4); if (g.length > 1 && w > top) { top = w; best = { test: q, splits: ent, of: ok.length, groups: g }; } }
   return { fits: ok.map(x => x.f), total: H.length, healthyFits, next: best };
 }
 /** Tests a learner can reasonably make: part readings, supply voltage at each part, and wire currents. */

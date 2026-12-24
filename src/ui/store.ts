@@ -19,7 +19,7 @@ import { LIB } from '../content/dsl';
 import { latest } from '../content/build';
 import { MYSTERIES, emptyProgress, type Progress } from '../content/learn';
 import { install as installPack, readPack, uninstall, type Pack } from '../io/pack';
-import type { Axis, Quality, Section, View3D, ViewState } from './view3d';
+import type { Axis, Quality, Section, Speed, View3D, ViewState } from './view3d';
 import type { Job, GeoOut } from './job.worker';
 import type { Msg, Pin, Query, Req } from './sim.worker';
 import { host, type Entry } from './host';
@@ -35,7 +35,7 @@ export interface Trace { key: string; inst: string; r: string; label: string; di
 export interface SavedRun { id: string; name: string; at: number; traces: Trace[]; dur: number }
 export interface Guide { steps: Step[]; i: number; playing: boolean; from: number; title: string; done: boolean }
 export interface MysteryRun { id: string; seed: number; obs: Obs[]; hints: number; done: boolean; t: number }
-export type Dialog = { k: 'choice'; msg: string; key: string; opts: [string, string][]; items: string[]; go: (v: string) => void } | { k: 'confirm'; title: string; msg: string; items?: string[]; ok: string; go: () => void } | { k: 'export' } | { k: 'import'; name: string; res: unknown } | { k: 'packs' } | { k: 'settings' } | { k: 'help'; tab?: string } | { k: 'saveas' } | { k: 'patterns' } | { k: 'mate' } | { k: 'fasten' } | { k: 'sources'; id?: string } | { k: 'packasm' } | { k: 'diff'; from: string; to: string } | { k: 'backups'; id: string };
+export type Dialog = { k: 'speed'; r: Speed } | { k: 'choice'; msg: string; key: string; opts: [string, string][]; items: string[]; go: (v: string) => void } | { k: 'confirm'; title: string; msg: string; items?: string[]; ok: string; go: () => void } | { k: 'export' } | { k: 'import'; name: string; res: unknown } | { k: 'packs' } | { k: 'settings' } | { k: 'help'; tab?: string } | { k: 'saveas' } | { k: 'patterns' } | { k: 'mate' } | { k: 'fasten' } | { k: 'sources'; id?: string } | { k: 'packasm' } | { k: 'diff'; from: string; to: string } | { k: 'backups'; id: string };
 export interface S {
   p: Project; boot: boolean; loading: { text: string; f: number } | null; save: 'saved' | 'saving' | 'unsaved' | 'error'; savedAt: number; home: boolean; resume: { id: string; name: string } | null; files: Entry[];
   space: 'bench' | 'studio'; center: CenterView; overlay: Overlay; left: LeftTab | null; right: boolean; bottom: BottomTab | null; webgl: boolean; lost: boolean;
@@ -112,7 +112,7 @@ export class App {
   // ---------- selection and seeing ----------
   select(ids: string[], o: { add?: boolean; focus?: boolean } = {}) { const p = this.s.p; let l = ids.filter(i => p.instances[i]); if (o.add) { const s = new Set(this.s.sel); for (const i of l) if (s.has(i)) s.delete(i); else s.add(i); l = [...s]; } this.set({ sel: l, conn: null, ref: null, blocked: this.s.blocked && l[0] === this.s.blocked.ref.inst ? this.s.blocked : null, right: l.length ? true : this.s.right, seat: null, trace: this.s.trace && this.s.trace.inst === l[0] ? this.s.trace : null }); if (o.focus && l.length) this.focus(l); }
   selectConn(id: string | null) { this.set({ conn: id, sel: [], ref: null, right: true }); }
-  selectRef(r: Ref) { if (r.inst) { this.select([r.inst], { focus: true }); return; } const e = r.plug ? this.s.p.plugs[r.plug] : r.joint ? this.s.p.joints[r.joint] : null; const l = e ? ('a' in e ? [e.a, e.b] : [e.part, e.base]).filter(i => this.s.p.instances[i]) : []; this.set({ ref: r, sel: l.slice(0, 1), conn: null, right: true }); if (l.length) this.focus(l); }
+  selectRef(r: Ref) { if (r.inst) { this.select([r.inst], { focus: true }); return; } const w = r.plug?.startsWith('#') ? this.s.p.connections[r.plug.slice(1)] : null, e = r.plug ? this.s.p.plugs[r.plug] : r.joint ? this.s.p.joints[r.joint] : null; const l = w ? [w.a[0], w.b[0]] : e ? ('a' in e ? [e.a, e.b] : [e.part, e.base]).filter(i => this.s.p.instances[i]) : []; this.set({ ref: r, sel: l.slice(0, 1), conn: null, right: true }); if (l.length) this.focus(l); }
   focus(ids: string[]) { this.view?.frame(ids, ids.length > 1 ? 1.5 : 2.2); }
   /** Move the camera to a part and make what is in front of it translucent. Nothing in the assembly changes. */
   reveal(id: string) {
@@ -120,7 +120,13 @@ export class App {
   }
   clearSeeing() { this.set({ hidden: new Set(), ghost: new Set(), isolate: null, section: null, amount: 0, exScope: null }); }
   setExplode(amount: number, scope: string[] | null = this.s.exScope) { this.set({ amount, exScope: scope }); }
-  toggleExplode() { const on = this.s.amount > 0.01, to = on ? 0 : 1, a = this.s.amount, t0 = performance.now(); if (this.s.prefs.reduced) { this.setExplode(to); if (to) this.view?.frame(undefined, 1.1); return; } const go = () => { const k = Math.min(1, (performance.now() - t0) / 650), e = k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2; this.setExplode(a + (to - a) * e); if (k < 1) requestAnimationFrame(go); else this.view?.frame(undefined, 1.1); }; go(); }
+  private aim: { th: number; ph: number } | null = null;
+  /** Parts mostly lift off upwards. From above they would hide each other, so the eye goes lower while they are apart and returns afterwards. */
+  toggleExplode() {
+    const on = this.s.amount > 0.01, to = on ? 0 : 1, a = this.s.amount, t0 = performance.now(), v = this.view, size = () => { const b = v?.bounds(); return b ? sub(b.max, b.min) : ([1, 1, 1] as V3); }, was = size(); if (!on) this.aim = v?.aim() ?? null;
+    const look = () => { if (!v) return; if (!to) { v.frame(undefined, 1.15, this.aim ?? false); return; } const n = size(), g = n.map((x, k) => x - was[k]), m = v.aim(); v.frame(undefined, 1.12, g[2] >= g[0] && g[2] >= g[1] && g[2] > Math.max(n[0], n[1]) * 0.25 ? { ph: m.ph > Math.PI / 2 ? Math.max(m.ph, Math.PI - 1.2) : Math.max(m.ph, 1.2), th: m.th } : false); };
+    if (this.s.prefs.reduced) { this.setExplode(to); look(); return; } const go = () => { const k = Math.min(1, (performance.now() - t0) / 650), e = k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2; this.setExplode(a + (to - a) * e); if (k < 1) requestAnimationFrame(go); else look(); }; go();
+  }
   // ---------- taking apart and putting back ----------
   takeOut(id: string) { const p = this.s.p, i = p.instances[id]; if (!i) return false; if (i.place === 'tray') { this.toast(`${i.name} is already in the tray.`); return false; } const dir = removalDir(p, id), v = this.view, b = v?.bounds([id]), d = b ? Math.max(25, len(sub(b.max, b.min)) * 0.9) : 30; if (blockersOf(p, { inst: id }).length === 0) v?.animate(id, dir, d, true); if (!this.run({ c: 'remove', id, tool: this.s.driver ?? undefined }, `Took out ${i.name}`)) return false; this.set({ bottom: this.s.bottom ?? 'tray', blocked: null, amount: 0 }); ding(this.s.prefs, 'out'); return true; }
   putBack(id: string, seat?: string) { const p = this.s.p, i = p.instances[id]; if (!i) return false; const ok = seat && seat !== id ? this.run({ c: 'installAt', id, seat }, `Installed ${i.name}`) : this.run({ c: 'install', id }, `Put back ${i.name}`); if (ok) { const v = this.view, b = v?.bounds([id]); if (v && b) v.animate(id, removalDir(this.s.p, id), Math.max(25, len(sub(b.max, b.min)) * 0.9), false); this.set({ seat: null, hover: null, blocked: null }); ding(this.s.prefs, 'in'); } return ok; }
@@ -140,7 +146,7 @@ export class App {
   private onSim(m: Msg) {
     if (m.t === 'a') { const f = this.asks.get(m.id); this.asks.delete(m.id); f?.(m.r as never); return; } if (m.t === 'err') { if (m.rev === this.s.p.rev) this.set({ simErr: m.msg, snap: null }); return; } if (m.rev !== this.s.p.rev) return;
     if (m.rec.length && this.s.pins.length) for (const [t, v] of m.rec) this.s.pins.forEach((q, i) => { if (v.length !== this.s.pins.length) return; const l = q.t.length; if (l && t <= q.t[l - 1] && t > 0) return; q.t.push(t); q.v.push(v[i]); if (q.t.length > 12000) { q.t = q.t.filter((_, k) => k % 2 === 0); q.v = q.v.filter((_, k) => k % 2 === 0); } });
-    this.set({ snap: m.snap, amps: m.amps, run: m.state, runId: m.run, stale: false, slow: m.slow, simErr: null, tick: this.s.tick + 1 });
+    const my = this.s.mystery; this.set({ snap: my && !my.done && m.snap ? { ...m.snap, warns: [] } : m.snap, amps: m.amps, run: m.state, runId: m.run, stale: false, slow: m.slow, simErr: null, tick: this.s.tick + 1 });
   }
   ask<T>(q: Query): Promise<T> { const id = ++this.n; return new Promise<T>((ok, no) => { this.asks.set(id, ((r: T & { error?: string }) => { if (r && typeof r === 'object' && 'error' in r && r.error) no(new Error(r.error)); else ok(r); }) as never); this.post({ t: 'q', id, q }); }); }
   play() { if (this.s.run === 'run') { this.post({ t: 'pause' }); return; } if (this.s.run === 'edit') this.clearTraces(); this.post({ t: 'until', at: null }); this.post({ t: 'run', speed: this.s.speed }); }
