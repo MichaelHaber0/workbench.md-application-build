@@ -4,7 +4,7 @@ import { fmt } from '../core/units';
 type Scr = NonNullable<PartDef['screen']>;
 /** Draws a part's own little interface from its widget list. Pictures are original line drawings. */
 export function drawScreen(cv: HTMLCanvasElement, s: Scr, v: { e: Val; on: Val }[] | null, p: Record<string, number>, on: boolean) {
-  const x = cv.getContext('2d')!, k = cv.width / s.w; x.setTransform(k, 0, 0, k, 0, 0); x.clearRect(0, 0, s.w, s.h); x.fillStyle = on ? s.bg ?? '#0d1417' : '#060708'; x.fillRect(0, 0, s.w, s.h); if (!on || !v) return;
+  const x = cv.getContext('2d', { willReadFrequently: true })!, k = cv.width / s.w; x.setTransform(k, 0, 0, k, 0, 0); x.clearRect(0, 0, s.w, s.h); x.fillStyle = on ? s.bg ?? '#0d1417' : '#060708'; x.fillRect(0, 0, s.w, s.h); if (!on || !v) return;
   s.widgets.forEach((w, i) => { const q = v[i]; if (!q || (w.on && !q.on)) return; const W = w.w ?? 40, H = w.h ?? 12, c = w.color ?? '#dfe9ea', e = q.e; x.fillStyle = c; x.strokeStyle = c; x.lineWidth = 1.5; x.textBaseline = 'top'; x.textAlign = w.mid ? 'center' : 'left'; const T = (t: string, X: number, Y: number, z: number, b = false) => { x.font = `${b ? 600 : 400} ${z}px "Segoe UI", "Noto Sans", sans-serif`; x.fillText(t, X, Y); };
     switch (w.t) {
       case 'text': T(w.e ? `${w.label ? w.label + ' ' : ''}${e === null ? '?' : w.dim ? fmt(e, w.dim, undefined, 3) : String(+(+e).toPrecision(3))}` : w.label ?? '', w.x, w.y, w.size ?? 11, !!w.tap); if (w.tap) { x.globalAlpha = 0.35; x.beginPath(); x.roundRect(w.x - 6, w.y - 5, (w.w ?? x.measureText(w.label ?? '').width) + 12, (w.size ?? 11) + 11, 5); x.stroke(); x.globalAlpha = 1; } break;

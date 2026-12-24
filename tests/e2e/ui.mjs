@@ -17,7 +17,7 @@ export function ui(page, user) {
     async connect(a, pa, b, pb) { await U.key('Escape'); await U.pick(a); await U.key('c'); await wait(150); await U.port(U.right, pa); await U.right.getByLabel('Part to connect to').selectOption({ label: b }); await wait(150); await U.port(U.right, pb); await wait(250); },
     async open(title, scope = U.right) { const h = scope.locator('.sec > h3 > button', { hasText: title }).first(); await h.scrollIntoViewIfNeeded(); if ((await h.getAttribute('aria-expanded')) !== 'true') await h.click(); await wait(200); },
     async key(k, n = 1) { await page.evaluate(() => { if (document.activeElement instanceof HTMLElement && document.activeElement !== document.body) document.activeElement.blur(); }); for (let i = 0; i < n; i++) { await page.keyboard.press(k); await wait(70); } },
-    async field(label, value, scope = U.right) { const f = scope.getByLabel(label, { exact: false }).first(); await f.scrollIntoViewIfNeeded(); await f.fill(String(value)); await f.press('Enter'); await wait(300); },
+    async field(label, value, scope = U.right) { const f = scope.locator('input:not([type=range]):not([type=checkbox]), textarea').and(page.getByLabel(new RegExp('^' + label.replace(/[()]/g, '\\$&') + '(,|$)'))).first(); await f.scrollIntoViewIfNeeded(); await f.fill(String(value)); await f.press('Enter'); await wait(300); },
     async reading(label, scope = U.right) { const r = scope.locator('.reads li', { has: page.locator('span', { hasText: rx(label) }) }).first(); return (await r.locator('b').innerText({ timeout: 6000 })).replace(/\s+/g, ' ').trim(); },
     async pickOption(label, option, scope = U.right) { const f = scope.getByLabel(label, { exact: true }).first(); await f.scrollIntoViewIfNeeded(); await f.selectOption({ label: option }); await wait(300); },
     toast: async () => (await page.locator('.toast').allInnerTexts()).join(' | ').replace(/\s+/g, ' '),
@@ -26,6 +26,6 @@ export function ui(page, user) {
     /** The project as it was written to disk by the app itself. */
     file(name) { const d = path.join(user, 'projects'); if (!existsSync(d)) return null; for (const f of readdirSync(d)) { if (!f.endsWith('.workbench.json')) continue; const j = JSON.parse(readFileSync(path.join(d, f), 'utf8')); if (j.name === name) return { ...j, path: path.join(d, f) }; } return null; },
     async saved(name, ms = 8000) { await page.waitForFunction(() => /Saved/.test(document.querySelector('.proj')?.textContent ?? ''), null, { timeout: ms }).catch(() => {}); await wait(200); return U.file(name); },
-    async shot(file) { await page.screenshot({ path: file }); },
+    async shot(file) { await page.screenshot({ path: file, timeout: 40000 }); },
   }; return U;
 }
