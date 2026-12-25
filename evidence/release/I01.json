@@ -2,7 +2,7 @@
  "gate": "I01",
  "target": "linux",
  "build": "0b92b3557697",
- "at": "2026-12-25T21:16:06.866Z",
+ "at": "2026-12-25T22:31:58.667Z",
  "checks": [
   {
    "name": "Ctrl+I opens Import Technology, ready to type",
@@ -256,6 +256,6 @@
   "evidence/gates/linux/shots/I01-calculate.png"
  ],
  "notes": [],
- "seconds": 71.7,
+ "seconds": 76.3,
  "pass": true
 }

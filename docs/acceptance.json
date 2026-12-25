@@ -1,11 +1,11 @@
 {
  "build": "0b92b3557697",
- "at": "2026-12-25T21:25:56.319Z",
+ "at": "2026-12-25T22:43:05.017Z",
  "updates": {
   "check": "U01",
   "evidence": "evidence/release/U01.json",
   "command": "node tests/gates/run.mjs --target linux --only U01",
-  "result": "fail",
+  "result": "pass",
   "checks": 26,
   "note": "Runs against a played GitHub with a certificate made for the run."
  },
@@ -23,7 +23,7 @@
   "cores": 4,
   "memoryGB": 16
  },
- "result": "fail",
+ "result": "pass",
  "steps": [
   {
    "name": "Types",
@@ -99,97 +99,97 @@
   {
    "name": "G01",
    "ok": true,
-   "seen": "15 checks in 48.9 s"
+   "seen": "15 checks in 45.7 s"
   },
   {
    "name": "G02",
    "ok": true,
-   "seen": "10 checks in 44.8 s"
+   "seen": "10 checks in 46 s"
   },
   {
    "name": "G03",
    "ok": true,
-   "seen": "18 checks in 91.8 s"
+   "seen": "18 checks in 95.1 s"
   },
   {
    "name": "G04",
    "ok": true,
-   "seen": "11 checks in 96.8 s"
+   "seen": "11 checks in 100.7 s"
   },
   {
    "name": "G05",
    "ok": true,
-   "seen": "14 checks in 131.4 s"
+   "seen": "14 checks in 144 s"
   },
   {
    "name": "G06",
    "ok": true,
-   "seen": "19 checks in 335.9 s"
+   "seen": "19 checks in 347.2 s"
   },
   {
    "name": "G07",
    "ok": true,
-   "seen": "17 checks in 102.4 s"
+   "seen": "17 checks in 107.1 s"
   },
   {
    "name": "G08",
    "ok": true,
-   "seen": "20 checks in 38 s"
+   "seen": "20 checks in 49.2 s"
   },
   {
    "name": "G09",
    "ok": true,
-   "seen": "96 checks in 667.7 s"
+   "seen": "96 checks in 741.9 s"
   },
   {
    "name": "G10",
    "ok": true,
-   "seen": "16 checks in 106.5 s"
+   "seen": "16 checks in 115.1 s"
   },
   {
    "name": "G11",
    "ok": true,
-   "seen": "29 checks in 102.5 s"
+   "seen": "29 checks in 109.8 s"
   },
   {
    "name": "G12",
    "ok": true,
-   "seen": "17 checks in 195.7 s"
+   "seen": "17 checks in 203.3 s"
   },
   {
    "name": "G13",
    "ok": true,
-   "seen": "49 checks in 230.4 s"
+   "seen": "49 checks in 238.6 s"
   },
   {
    "name": "G14",
    "ok": true,
-   "seen": "21 checks in 342 s"
+   "seen": "21 checks in 378.3 s"
   },
   {
    "name": "G15",
    "ok": true,
-   "seen": "21 checks in 97.6 s"
+   "seen": "21 checks in 111.5 s"
   },
   {
    "name": "G16",
    "ok": true,
-   "seen": "24 checks in 375.6 s"
+   "seen": "24 checks in 402.6 s"
   },
   {
    "name": "I01",
    "ok": true,
-   "seen": "48 checks in 71.7 s"
+   "seen": "48 checks in 76.3 s"
   },
   {
    "name": "U01",
-   "ok": false,
-   "seen": "and lists what is new"
+   "ok": true,
+   "seen": "26 checks in 289.3 s"
   },
   {
    "name": "U01 with the Windows program",
    "ok": true,
-   "seen": "25 checks in 268.5 s, through Wine"
+   "seen": "25 checks in 299.7 s, through Wine"
   },
   {
    "name": "Pictures inspected by eye for this build",

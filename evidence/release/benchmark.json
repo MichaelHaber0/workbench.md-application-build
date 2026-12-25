@@ -1,6 +1,6 @@
 {
  "build": "0b92b3557697",
- "at": "2026-12-25T21:02:30.292Z",
+ "at": "2026-12-25T22:17:04.466Z",
  "machine": {
   "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
   "cores": 4,
@@ -11,11 +11,11 @@
  "speed": [
   {
    "scene": "Complete phone, 60 s orbit, Low, 1280 × 720 window",
-   "fps": 7,
-   "frames": 418,
-   "medianMs": 149.2,
-   "p95Ms": 166.8,
-   "worstMs": 200.6,
+   "fps": 5.3,
+   "frames": 321,
+   "medianMs": 183.5,
+   "p95Ms": 217.3,
+   "worstMs": 266.6,
    "view": "976 × 641, drawn at 35% while turning",
    "quality": "low",
    "scene3d": "56 parts, 41 draw calls",
@@ -24,11 +24,11 @@
   },
   {
    "scene": "320 parts, Low",
-   "fps": 8.9,
-   "frames": 89,
-   "medianMs": 116.5,
-   "p95Ms": 117.8,
-   "worstMs": 149.4,
+   "fps": 7.3,
+   "frames": 73,
+   "medianMs": 133.8,
+   "p95Ms": 165.7,
+   "worstMs": 166.8,
    "view": "700 × 436, drawn at 35% while turning",
    "quality": "low",
    "scene3d": "320 parts, 107 draw calls",
@@ -37,11 +37,11 @@
   },
   {
    "scene": "320 parts, High",
-   "fps": 2.7,
-   "frames": 27,
-   "medianMs": 234,
-   "p95Ms": 580.6,
-   "worstMs": 1216.9,
+   "fps": 1.8,
+   "frames": 18,
+   "medianMs": 299.3,
+   "p95Ms": 1442.5,
+   "worstMs": 1442.5,
    "view": "700 × 436, drawn at 35% while turning",
    "quality": "high",
    "scene3d": "320 parts, 13 draw calls",
@@ -49,43 +49,43 @@
    "seconds": 10
   }
  ],
- "teardownSeconds": 34.969,
- "warmStartMs": 4444,
+ "teardownSeconds": 39.336,
+ "warmStartMs": 5916,
  "input": {
   "slowerThan16ms": 1426,
-  "median": 72,
-  "p95": 144,
-  "worst": 328,
+  "median": 88,
+  "p95": 224,
+  "worst": 464,
   "slowest": [
-   "keydown 328 78198 2 SavedRun0.01×0.1×0.5×1×2×10×60×600×Find ",
-   "keyup 320 78204 0 SavedRun0.01×0.1×0.5×1×2×10×60×600×Find ",
-   "pointerout 248 104793 0 Back glass · Phone study (iPhone 15)",
-   "pointerleave 248 104793 0 ",
-   "pointerleave 248 104793 0 "
+   "keydown 464 81424 1 SavedRun0.01×0.1×0.5×1×2×10×60×600×Find ",
+   "keyup 456 81428 0 SavedRun0.01×0.1×0.5×1×2×10×60×600×Find ",
+   "pointerout 352 111367 0 Back glass · Phone study (iPhone 15)",
+   "pointerleave 352 111367 0 ",
+   "pointerleave 352 111367 0 "
   ]
  },
  "swaps": [
   {
    "round": 1,
-   "heapMB": 105,
-   "allMB": 1285
+   "heapMB": 95,
+   "allMB": 1202
   },
   {
    "round": 2,
-   "heapMB": 88,
-   "allMB": 1221
+   "heapMB": 93,
+   "allMB": 1172
   },
   {
    "round": 3,
-   "heapMB": 94,
-   "allMB": 1256
+   "heapMB": 92,
+   "allMB": 1173
   }
  ],
  "longRun": {
-  "status": "Slower than asked 33.3 min · 600×",
+  "status": "Slower than asked 20.4 min · 600×",
   "heapMB": [
-   93,
-   92
+   92,
+   91
   ]
  },
  "notTested": "Intel Core i7-2600, 16 GB, GeForce GT 710"

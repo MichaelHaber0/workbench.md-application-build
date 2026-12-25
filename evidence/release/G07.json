@@ -2,7 +2,7 @@
  "gate": "G07",
  "target": "linux",
  "build": "0b92b3557697",
- "at": "2026-12-25T20:38:23.842Z",
+ "at": "2026-12-25T21:50:55.773Z",
  "checks": [
   {
    "name": "enclosure, connect, geometry: every test passes",
@@ -230,6 +230,6 @@
    "errors": []
   }
  },
- "seconds": 102.4,
+ "seconds": 107.1,
  "pass": true
 }

@@ -2,12 +2,12 @@
  "gate": "G01",
  "target": "linux",
  "build": "0b92b3557697",
- "at": "2026-12-25T20:25:51.936Z",
+ "at": "2026-12-25T21:37:54.418Z",
  "checks": [
   {
    "name": "First view is on screen",
    "pass": true,
-   "seen": "6.0 s from start, software drawing"
+   "seen": "5.4 s from start, software drawing"
   },
   {
    "name": "The address is the program itself",
@@ -50,7 +50,7 @@
   {
    "name": "A new project is written to disk",
    "pass": true,
-   "seen": "p-h4f05nod.workbench.json"
+   "seen": "p-hlwk9lyk.workbench.json"
   },
   {
    "name": "No errors in the app log",
@@ -89,6 +89,6 @@
   "evidence/gates/linux/shots/G01-3-reopened.png"
  ],
  "notes": [],
- "seconds": 48.9,
+ "seconds": 45.7,
  "pass": true
 }

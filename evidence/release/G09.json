@@ -2,7 +2,7 @@
  "gate": "G09",
  "target": "linux",
  "build": "0b92b3557697",
- "at": "2026-12-25T20:40:45.097Z",
+ "at": "2026-12-25T21:53:33.139Z",
  "checks": [
   {
    "name": "At least 120 distinct part definitions",
@@ -699,6 +699,6 @@
   "putting a device back together Small local network: everything that can come out goes back in valid steps",
   "putting a device back together never reuses a single-use screw or spent adhesive"
  ],
- "seconds": 667.7,
+ "seconds": 741.9,
  "pass": true
 }

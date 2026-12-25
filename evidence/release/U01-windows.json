@@ -2,12 +2,12 @@
  "gate": "U01",
  "target": "win",
  "build": "0b92b3557697",
- "at": "2026-12-25T21:21:27.730Z",
+ "at": "2026-12-25T22:38:05.273Z",
  "checks": [
   {
    "name": "With nothing published yet, the bench opens as before",
    "pass": true,
-   "seen": "7346 ms"
+   "seen": "9915 ms"
   },
   {
    "name": "It asked GitHub once and nobody else",
@@ -17,7 +17,7 @@
   {
    "name": "Without internet it opens as well",
    "pass": true,
-   "seen": "6776 ms"
+   "seen": "10681 ms"
   },
   {
    "name": "A newer version shows what is happening",
@@ -27,17 +27,17 @@
   {
    "name": "and then opens by itself",
    "pass": true,
-   "seen": "13391 ms with a download slowed to 5 s"
+   "seen": "15724 ms with a download slowed to 5 s"
   },
   {
    "name": "It says so once",
    "pass": true,
-   "seen": ""
+   "seen": "after 11 ms"
   },
   {
    "name": "and lists what is new",
    "pass": true,
-   "seen": ""
+   "seen": "after 10 ms"
   },
   {
    "name": "The projects are still there",
@@ -62,7 +62,7 @@
   {
    "name": "The next start uses it right away, without another download",
    "pass": true,
-   "seen": "6726 ms"
+   "seen": "8415 ms"
   },
   {
    "name": "The program folder was not changed",
@@ -77,7 +77,7 @@
   {
    "name": "“Open now” opens the bench without waiting",
    "pass": true,
-   "seen": "loading, 10024 ms"
+   "seen": "loading, 11646 ms"
   },
   {
    "name": "The download goes on, and Settings says it is ready",
@@ -112,7 +112,7 @@
   {
    "name": "A new Electron arrives with its own program file and is used",
    "pass": true,
-   "seen": "22119 ms"
+   "seen": "32710 ms"
   },
   {
    "name": "Old versions are cleared away",
@@ -122,7 +122,7 @@
   {
    "name": "and the old program file leads to it from then on",
    "pass": true,
-   "seen": "8298 ms"
+   "seen": "7782 ms"
   },
   {
    "name": "Turned off, it asks nobody and stays as it is",
@@ -136,10 +136,8 @@
   "evidence/gates/win/shots/U01-3-settings.png"
  ],
  "notes": [
-  "Unpacked copy. Changed for this test: it also trusts the test certificate, and Chromium’s sandbox is off because Wine cannot run it.",
-  "Wine did not let the program end: it waited for a graphics process that was already gone. Looked at, recognized and stopped. Windows has no such wait.",
-  "Wine did not let the program end: it waited for a graphics process that was already gone. Looked at, recognized and stopped. Windows has no such wait."
+  "Unpacked copy. Changed for this test: it also trusts the test certificate, and Chromium’s sandbox is off because Wine cannot run it."
  ],
- "seconds": 268.5,
+ "seconds": 299.7,
  "pass": true
 }

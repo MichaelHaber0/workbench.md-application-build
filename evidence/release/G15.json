@@ -2,7 +2,7 @@
  "gate": "G15",
  "target": "linux",
  "build": "0b92b3557697",
- "at": "2026-12-25T21:08:12.707Z",
+ "at": "2026-12-25T22:23:23.355Z",
  "checks": [
   {
    "name": "The Windows package is from this source",
@@ -67,7 +67,7 @@
   {
    "name": "The extracted Windows program opens its window",
    "pass": true,
-   "seen": "7819 ms under Wine, without the sandbox"
+   "seen": "8990 ms under Wine, without the sandbox"
   },
   {
    "name": "The 3D view draws the device",
@@ -136,8 +136,8 @@
   "contents": "901c79116f52ac46ad422df1fcaba17101552783a02bbb4cd9e7e1a6c8a12f54",
   "zip": "Workbench-1.1.0-win-x64.zip",
   "zipBytes": 163650975,
-  "zipSha256": "72328084d654dbd2ec2600a2ff512477baa966f511d6f55f77d7cd0041e4b8f8"
+  "zipSha256": "172cd72efc9dadec940c4464a526e9b8b9319aed811054dcf403a85615f10a9e"
  },
- "seconds": 97.6,
+ "seconds": 111.5,
  "pass": true
 }
