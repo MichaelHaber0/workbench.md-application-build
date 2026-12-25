@@ -8,7 +8,9 @@ export const TOOLS: Record<Tool, string> = { hand: 'Fingers', tri: 'Tri-point dr
 export interface Blocker { kind: 'cover' | 'joint' | 'fastener' | 'plug' | 'wire' | 'carries' | 'order' | 'obstruction'; ref: Ref; name: string; why: string; act: string; tool?: Tool }
 export class Blocked extends Error { constructor(msg: string, public blockers: Blocker[]) { super(msg); } }
 export const refKey = (r: Ref) => (r.inst ? 'i:' + r.inst : r.plug ? 'p:' + r.plug : 'j:' + r.joint);
-export const refName = (p: Project, r: Ref) => (r.inst ? p.instances[r.inst]?.name ?? r.inst : r.plug ? p.plugs[r.plug]?.name ?? r.plug : jointName(p, p.joints[r.joint!]));
+/** What a wire is called when a message speaks of it. */
+export const wireName = (p: Project, id: string): string => { const c = p.connections[id]; return c ? c.name ?? `the wire from ${p.instances[c.a[0]]?.name ?? c.a[0]} to ${p.instances[c.b[0]]?.name ?? c.b[0]}` : id; };
+export const refName = (p: Project, r: Ref) => (r.inst ? p.instances[r.inst]?.name ?? r.inst : r.plug ? (r.plug.startsWith('#') ? wireName(p, r.plug.slice(1)) : p.plugs[r.plug]?.name ?? r.plug) : jointName(p, p.joints[r.joint!]));
 const JT: Record<Joint['type'], string> = { screw: 'threaded joint', clip: 'clip', adhesive: 'adhesive', press: 'press fit', solder: 'solder joint', seat: 'seat', hook: 'hook' };
 export const jointName = (p: Project, j?: Joint) => (j ? j.name ?? `${p.instances[j.part]?.name ?? j.part} ${JT[j.type]}` : 'removed joint');
 export const done = (p: Project, r: Ref) => (r.inst ? !p.instances[r.inst] || p.instances[r.inst].place === 'tray' : r.plug ? !p.plugs[r.plug]?.on : !p.joints[r.joint!]?.on);

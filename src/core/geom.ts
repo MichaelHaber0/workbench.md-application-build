@@ -145,6 +145,8 @@ export function seedGeo(def: PartDef, p: Record<string, number>, assets: Record<
   if (cache.has(g.key)) return; let S: Manifold[] | null = null;
   cache.set(g.key, Object.defineProperty({ ...g } as PartGeo, 'solids', { enumerable: true, get: () => { if (!S) { const c: Ctx = { env: geoEnv(def, p), q, t: [], assets }; S = []; def.geo.forEach((b, i) => { const m = evalBody(c, b, i, []); if (m) S!.push(m); }); for (const t of new Set(c.t)) if (!S.includes(t as Manifold)) t.delete(); } return S; } }));
 }
+/** The shape if it was already built at any quality. Never builds one. */
+export const knownGeo = (def: PartDef, p: Record<string, number>): PartGeo | null => cache.get(geoKey(def, p, 1)) ?? cache.get(geoKey(def, p, 0.6)) ?? null;
 export const hasGeo = (def: PartDef, p: Record<string, number>, q = 1) => cache.has(geoKey(def, p, q));
 /** After a definition is edited in place under the same revision, its old shapes must not be reused. */
 export const dropGeo = (id: string, rev: number) => { for (const k of [...cache.keys()]) if (k.startsWith(`${id}@${rev}|`)) cache.delete(k); };

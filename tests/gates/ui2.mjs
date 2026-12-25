@@ -3,7 +3,7 @@ import path from 'node:path'; import { readFileSync } from 'node:fs'; import { t
 /** An empty bench, from the start screen or from the project list. */
 const fresh = async (u, page) => { if (await page.getByRole('button', { name: 'Build from scratch' }).count()) await u.click('Build from scratch'); else { await u.rail('Projects'); await u.click('New', u.left); await u.ready(); } };
 export async function torch(u, page, names = {}) {
-  const N = { cell: 'AA alkaline cell', sw: 'Toggle switch', r: 'Resistor', led: 'LED', ...names.lib }, order = names.order ?? [['cell', 2], ['sw', 1], ['r', 1], ['led', 1]]; await fresh(u, page); await wait(700); for (const [k, n] of order) await u.add(N[k], n);
+  const N = { cell: 'AA alkaline cell', sw: 'Toggle switch', r: 'Resistor', led: 'LED', ...names.lib }, order = names.order ?? [['cell', 2], ['sw', 1], ['r', 1], ['led', 1]]; await fresh(u, page); await wait(700); for (const [k, n] of order) await u.add(N[k], n); await names.twist?.(N);
   const C1 = N.cell, C2 = N.cell + ' 2'; await u.connect(C1, /output/, C2, /return/); await u.connect(C2, /output/, N.sw, 'a'); await u.connect(N.sw, 'b', N.r, 'a'); await u.connect(N.r, 'b', N.led, /anode/); await u.connect(N.led, /cathode/, C1, /return/); return N;
 }
 const amps = async (u, led) => { await u.pick(led); await wait(400); return num(await u.reading(/current/i)); };

@@ -13,7 +13,7 @@ The state of the build for whoever continues it. Results come from `docs/accepta
 
 ## Open
 
-- **Not run on a real Windows computer.** Start the program there, press “Measure” in Settings, and compare with `evidence/release/benchmark.json`.
+- **Not run on a real Windows computer.** `docs/WINDOWS_CHECK.md` says how to do it there, step by step. By hand: start the program, press “Measure” in Settings, and compare with `evidence/release/benchmark.json`.
 - **Not run on the target computer** (i7-2600, GT 710). Its speed is unknown.
 - The program is not signed, so Windows shows a warning at the first start.
 - Drivers and screens: high-DPI scaling, a second screen, and real graphics cards are only covered by settings, not by a run.
