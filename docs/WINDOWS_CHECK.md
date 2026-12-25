@@ -32,7 +32,7 @@ Copy `release/Workbench-1.0.0-win-x64` to a new folder with a space in its name,
 node tests/gates/run.mjs --target win
 ```
 
-About 25 minutes. Leave the mouse and keyboard alone. The launch and package gates start the `Workbench.exe` you would ship. The other gates use a copy in `.wbtools/win-test/` that differs in one byte: a switch that lets a test answer the Save and Open windows. Results are in `evidence/gates/win/`.
+Up to an hour. Leave the mouse and keyboard alone. The launch and package gates start the `Workbench.exe` you would ship. The other gates use a copy in `.wbtools/win-test/` that differs in one byte: a switch that lets a test answer the Save and Open windows. Results are in `evidence/gates/win/`.
 
 ## 3. Speed and the back glass
 
@@ -40,7 +40,7 @@ About 25 minutes. Leave the mouse and keyboard alone. The launch and package gat
 node tests/gates/pc-bench.mjs
 ```
 
-Writes `evidence/pc/benchmark.json` and two close pictures of the back glass. It refuses to count a computer that draws without a graphics card.
+About two minutes. Writes `evidence/pc/benchmark.json` and two pictures of the back glass, one of them straight from above. The glass should be plain in both. Drawn without a graphics card, dark dots and thin lines from the parts underneath used to show through it. That is fixed there and G13 checks it, but nobody has looked at it on a real graphics card yet. It refuses to count a computer that draws without a graphics card.
 
 ## Before you publish results
 

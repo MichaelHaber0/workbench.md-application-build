@@ -140,14 +140,14 @@ def put(bm, name, col, M=None, mk='soft', sharp=35):
 def rbox(name, s, col, M, r=0.002, seg=2, mk='soft'): return put(shapes.rbox(s, r, seg), name, col, M, mk)
 def lathe(name, prof, col, M, n=16, mk='soft'): return put(shapes.lathe(prof, n), name, col, M, mk)
 def plate(name, pts, h, col, M, r=0.0006, mk='hard'): return put(shapes.plate(pts, h, r), name, col, M, mk)
-def tube(name, pts, r, col, M=None, n=8, k=8, mk='soft'): return put(shapes.tube(pts, r, n, k), name, col, M, mk)
+def tube(name, pts, r, col, M=None, n=8, k=8, mk='soft'): return put(shapes.tube(pts, r, n, k, 9.0 if k else 0.0), name, col, M, mk)
 def tray(name, w, d, h, t, col, M, lip=1.0, taper=0.0): return put(shapes.tray(w, d, h, t, lip, taper), name, col, M)
 def screwdriver(k, M, col, L1=0.055, L2=0.075, r=0.0062):
     lathe(f'Driver {k} shaft', [(0.0, -L2), (r * 0.30, -L2 + 0.002), (r * 0.33, -0.004), (r * 0.62, -0.002), (r * 0.62, 0.004)], STEEL, M, 10, 'hard'); lathe(f'Driver {k} grip', [(r * 0.62, 0.0), (r * 0.95, 0.004), (r * 0.72, 0.012), (r, 0.020), (r, L1 - 0.012), (r * 0.8, L1 - 0.008)], col, M, 12); lathe(f'Driver {k} cap', [(r * 0.8, L1 - 0.008), (r * 0.92, L1 - 0.006), (r * 0.92, L1), (0, L1 + 0.001)], BLACK, M, 12)
 # rear left: a block of small screwdrivers, a tin with pens
 bx, by = -0.690, 0.362; box('Driver block', (0.200, 0.046, 0.040), (bx, by, HZ + 0.020), 'oak', 0.003, 2, 0.05)
 for i in range(7): screwdriver(i, at(bx - 0.081 + i * 0.027, by + rnd.uniform(-.004, .004), HZ + 0.046, 0, rnd.uniform(-2, 2), rnd.uniform(-2, 2)), (RED, BLUE, GREY, YELLOW, GREEN, BLUE, RED)[i], 0.050 + 0.004 * (i % 3), 0.040, 0.0064)
-lathe('Tin', [(0.0300, 0), (0.0312, 0.0015), (0.0312, 0.093), (0.0320, 0.0945), (0.0305, 0.095), (0.0298, 0.090), (0.0298, 0.004), (0, 0.004)], (0.46, 0.47, 0.48), at(-0.795, 0.255, HZ), 28, 'hard')
+lathe('Tin', [(0.0300, 0), (0.0312, 0.0015), (0.0312, 0.093), (0.0320, 0.0945), (0.0305, 0.095), (0.0298, 0.090), (0.0298, 0.004), (0, 0.004)], (0.46, 0.47, 0.48), at(-0.795, 0.255, HZ), 22, 'hard')
 for i, (a, c, l) in enumerate(((20, YELLOW, .150), (100, BLUE, .142), (170, BLACK, .138), (250, GREY, .165), (310, RED, .146))): lathe(f'Pen {i}', [(0.0004, 0), (0.0030, 0.010), (0.0036, 0.012), (0.0036, l - 0.010), (0.0030, l), (0, l)], c, at(-0.795, 0.255, HZ + 0.005, a, 9.5) @ Matrix.Translation((0.004, 0, 0)), 8)
 # left: pliers and cutters on the wood, tweezers, notebook with a pencil
 def pliers(k, M, col, nose, wide):
@@ -166,21 +166,21 @@ hx, hy = 0.630, 0.105; rbox('Stand base', (0.080, 0.135, 0.012), GREY, at(hx, hy
 A = at(hx, hy + 0.028, HZ + 0.052, 90, 0) @ Matrix.Rotation(math.radians(-58), 4, 'Y'); tube('Stand coil', [(0.0125 * math.cos(a * 0.7854), 0.0125 * math.sin(a * 0.7854), -0.030 + a * 0.0011) for a in range(56)], 0.0011, STEEL, A, 6, 0, 'hard'); tube('Stand arm', [(hx, hy + 0.060, HZ + 0.010), (hx, hy + 0.060, HZ + 0.040), (hx, hy + 0.044, HZ + 0.062)], 0.0026, STEEL, None, 8, 5, 'hard')
 lathe('Iron tip', [(0.0004, -0.052), (0.0022, -0.044), (0.0030, -0.034), (0.0046, -0.030), (0.0046, 0.018), (0.0080, 0.022), (0.0080, 0.026)], (0.50, 0.46, 0.42), A, 14, 'hard'); lathe('Iron grip', [(0.0080, 0.024), (0.0118, 0.028), (0.0104, 0.046), (0.0092, 0.075), (0.0100, 0.120), (0.0062, 0.128), (0.0040, 0.146), (0.0028, 0.148)], BLUE, A, 16)
 e = A @ Vector((0, 0, 0.147)); d = (A.to_3x3() @ Vector((0, 0, 1))).normalized(); tube('Iron cable', [e, e + d * 0.035, (hx + 0.010, hy + 0.172, HZ + 0.115), (hx + 0.050, hy + 0.165, HZ + 0.0035), (hx + 0.054, hy + 0.060, HZ + 0.0026), (hx + 0.066, hy - 0.055, HZ + 0.0026), (hx + 0.090, hy - 0.128, HZ + 0.0040), (sx - 0.028, sy - 0.112, HZ + 0.022), (sx - 0.028, sy - 0.074, HZ + 0.028)], 0.0025, BLACK, None, 6, 8)
-q = at(0.600, -0.030, HZ); lathe('Solder flange', [(0.026, 0), (0.026, 0.003), (0.010, 0.003), (0.010, 0.033), (0.026, 0.033), (0.026, 0.036), (0.006, 0.036), (0.006, 0.030), (0, 0.030)], GREEN, q, 28); lathe('Solder wire', [(0.010, 0.0032)] + [(0.0205 + 0.0006 * (i % 2), 0.0036 + i * 0.0012) for i in range(25)] + [(0.010, 0.0328)], (0.58, 0.59, 0.60), q, 28, 'hard')
+q = at(0.600, -0.030, HZ); lathe('Solder flange', [(0.026, 0), (0.026, 0.003), (0.010, 0.003), (0.010, 0.033), (0.026, 0.033), (0.026, 0.036), (0.006, 0.036), (0.006, 0.030), (0, 0.030)], GREEN, q, 20); lathe('Solder wire', [(0.010, 0.0032)] + [(0.0205 + 0.0006 * (i % 2), 0.0036 + i * 0.0012) for i in range(25)] + [(0.010, 0.0328)], (0.58, 0.59, 0.60), q, 28, 'hard')
 C = at(0.690, -0.115, HZ + 0.0020, -14); plate('Caliper beam', [(-0.110, -0.008), (0.120, -0.008), (0.120, 0.008), (-0.110, 0.008)], 0.0034, STEEL, C, 0.0004); plate('Caliper jaw', [(-0.110, -0.008), (-0.0905, -0.008), (-0.0905, -0.046), (-0.0935, -0.046), (-0.1040, -0.018), (-0.110, -0.014)], 0.0034, STEEL, C, 0.0004); plate('Caliper upper jaw', [(-0.108, 0.008), (-0.0905, 0.008), (-0.0925, 0.023), (-0.0945, 0.023)], 0.0030, STEEL, C, 0.0003)
 J = C @ Matrix.Translation((0.021, 0, 0)); plate('Caliper slide jaw', [(-0.0900, -0.008), (-0.0700, -0.008), (-0.0700, -0.014), (-0.0765, -0.018), (-0.0870, -0.046), (-0.0900, -0.046)], 0.0034, STEEL, J, 0.0004); rbox('Caliper head', (0.066, 0.031, 0.0078), GREY, J @ Matrix.Translation((-0.052, 0.001, -0.0012)), 0.0014, 2); rbox('Caliper display', (0.036, 0.0145, 0.0006), (0.21, 0.24, 0.20), J @ Matrix.Translation((-0.055, 0.004, 0.0064)), 0.0002, 1); lathe('Caliper wheel', [(0.0052, 0), (0.0052, 0.004), (0, 0.004)], STEEL, J @ at(-0.026, -0.0125, 0.0010), 16, 'hard')
 for k, (x, col) in enumerate(((0.606, BLUE), (0.706, YELLOW), (0.806, BLUE))):
     if k == 2: x = 0.802
     M_ = at(x, 0.318, HZ); tray(f'Bin {k}', 0.092, 0.140, 0.062, 0.0024, col, M_, 0.52, 0.004); rbox(f'Bin label {k}', (0.040, 0.0008, 0.014), CREAM, M_ @ Matrix.Translation((0, -0.0692, 0.008)), 0, 1)
-    for i in range(28):
+    for i in range(20):
         T = M_ @ at(rnd.uniform(-.033, .033), rnd.uniform(-.055, .055), 0.005 + 0.010 * rnd.random(), rnd.uniform(0, 360), rnd.choice((0, 90, 78)), rnd.uniform(-20, 20))
         if k == 0: lathe(f'Nut {i}', [(0.0022, 0), (0.0050, 0), (0.0050, 0.0040), (0.0022, 0.0040), (0.0022, 0.0002)], STEEL if i % 5 else BRASS, T, 6, 'hard')
         elif k == 1: lathe(f'Standoff {i}', [(0, 0), (0.0030, 0), (0.0030, 0.012), (0, 0.012)], BRASS, T, 6, 'hard')
         else: lathe(f'Screw {i}', [(0, 0), (0.0036, 0.0002), (0.0036, 0.0022), (0.0016, 0.0024), (0.0016, 0.0135), (0, 0.0140)], DARKM if i % 3 else STEEL, T, 8, 'hard')
 # rear: a socket strip in front of the rail, its cable over the left edge to the floor
 px_, py_ = 0.02, 0.3755; rbox('Strip', (0.430, 0.046, 0.034), PALE, at(px_, py_, HZ), 0.004, 2); rbox('Strip switch', (0.022, 0.015, 0.0040), RED, at(px_ + 0.192, py_, HZ + 0.0325), 0.0012, 1)
-for i in range(6): lathe(f'Socket {i}', [(0.0195, 0), (0.0195, 0.0016), (0.0180, 0.0022), (0.0172, 0.0006), (0, 0.0004)], GREY, at(px_ - 0.180 + i * 0.062, py_, HZ + 0.0338), 24)
-for i in (1, 4): P_ = at(px_ - 0.180 + i * 0.062, py_, HZ + 0.034); lathe(f'Plug {i}', [(0.0165, 0), (0.0165, 0.016), (0.0120, 0.024), (0.0050, 0.027), (0.0040, 0.040), (0, 0.040)], BLACK, P_, 18)
+for i in range(6): lathe(f'Socket {i}', [(0.0195, 0), (0.0195, 0.0016), (0.0180, 0.0022), (0.0172, 0.0006), (0, 0.0004)], GREY, at(px_ - 0.180 + i * 0.062, py_, HZ + 0.0338), 18)
+for i in (1, 4): P_ = at(px_ - 0.180 + i * 0.062, py_, HZ + 0.034); lathe(f'Plug {i}', [(0.0165, 0), (0.0165, 0.016), (0.0120, 0.024), (0.0050, 0.027), (0.0040, 0.040), (0, 0.040)], BLACK, P_, 14)
 tube('Strip cable', [(px_ - 0.214, py_, HZ + 0.015), (px_ - 0.265, py_ + 0.002, HZ + 0.0042), (-0.42, 0.392, HZ + 0.0036), (-0.70, 0.3945, HZ + 0.0036), (-0.835, 0.392, HZ + 0.0036), (-0.8545, 0.390, HZ - 0.004), (-0.857, 0.388, HZ - 0.060), (-0.858, 0.386, -0.45), (-0.862, 0.390, -0.80), (-0.868, 0.396, -0.872), (-0.892, 0.416, -H + 0.005), (-0.940, 0.455, -H + 0.004), (-1.10, 0.56, -H + 0.004), (-1.32, 0.61, -H + 0.004)], 0.0036, GREY, None, 6, 6)
 p1 = Vector((px_ - 0.180 + 0.062, py_, HZ + 0.074)); p4 = Vector((px_ - 0.180 + 4 * 0.062, py_, HZ + 0.074)); tube('Station cable', [p4, p4 + Vector((0.012, 0, 0.018)), p4 + Vector((0.050, 0.006, -0.030)), (0.360, 0.390, HZ + 0.003), (0.520, 0.395, HZ + 0.003), (0.553, 0.330, HZ + 0.003), (0.560, 0.215, HZ + 0.003), (0.690, 0.215, HZ + 0.003), (0.755, 0.200, HZ + 0.010), (0.765, 0.155, HZ + 0.026)], 0.0030, BLACK, None, 6, 6); tube('Lamp cable', [p1, p1 + Vector((-0.010, 0.002, 0.018)), (-0.185, 0.392, HZ + 0.075), (-0.205, 0.424, HZ + 0.064), (-0.215, 0.436, HZ + 0.010), (-0.220, 0.440, -0.12), (-0.225, 0.446, -0.50), (-0.228, 0.450, -0.80), (-0.232, 0.456, -0.876), (-0.244, 0.474, -H + 0.004), (-0.275, 0.515, -H + 0.003), (-0.42, 0.66, -H + 0.003)], 0.0028, BLACK, None, 6, 6)
 # drawers: a small frame with a card on each
@@ -190,12 +190,14 @@ for k, dh in enumerate((0.075, 0.105, 0.156)): fz = z - dh / 2; rbox(f'Card fram
 SH = floor + 0.2175 + 0.022
 tray('Crate 1', 0.300, 0.400, 0.170, 0.004, (0.075, 0.105, 0.130), at(-0.535, 0.010, SH, 1.5), 1.0, 0.012); tray('Crate 2', 0.300, 0.400, 0.170, 0.004, PALE, at(-0.195, 0.025, SH, -2), 1.0, 0.012)
 for k, y in ((1, -0.535), (2, -0.195)): rbox(f'Crate card {k}', (0.090, 0.0010, 0.045), CREAM, at(y, (-0.1905 if k == 1 else -0.1745), SH + 0.070, 1.5 if k == 1 else -2, 0, -4), 0, 1)
-tube('Coil', [((0.088 + 0.020 * math.sin(a * 0.31)) * math.cos(a * 0.3142), (0.108 + 0.020 * math.sin(a * 0.31)) * math.sin(a * 0.3142), 0.030 + 0.0078 * a / 20 + 0.0035 * math.sin(a * 0.9)) for a in range(130)], 0.0042, ORANGE, at(-0.535, 0.010, SH + 0.075), 6, 0)
+tube('Coil', [((0.088 + 0.020 * math.sin(a * 0.31)) * math.cos(a * 0.3927), (0.108 + 0.020 * math.sin(a * 0.31)) * math.sin(a * 0.3927), 0.030 + 0.0078 * a / 16 + 0.0035 * math.sin(a * 0.9)) for a in range(100)], 0.0042, ORANGE, at(-0.535, 0.010, SH + 0.075), 5, 0)
 for i in range(5): rbox(f'Pack {i}', (rnd.uniform(.05, .10), rnd.uniform(.10, .16), rnd.uniform(.10, .15)), (BLUE, CREAM, (0.36, 0.25, 0.15), GREY, RED)[i], at(-0.295 + i * 0.050, 0.03 + rnd.uniform(-.07, .07), SH + 0.006, rnd.uniform(-9, 9), rnd.uniform(-5, 5)), 0.0012, 1)
 T = at(0.235, -0.020, SH, 3); rbox('Case', (0.400, 0.190, 0.115), RED, T, 0.004, 2); rbox('Case lid', (0.406, 0.196, 0.046), (0.33, 0.028, 0.020), T @ Matrix.Translation((0, 0, 0.1165)), 0.008, 3)
 for i in (-1, 1): rbox(f'Case latch {i}', (0.030, 0.0050, 0.036), STEEL, T @ Matrix.Translation((i * 0.120, -0.0985, 0.098)), 0.0012, 1, 'hard'); lathe(f'Handle foot {i}', [(0.0075, 0), (0.0075, 0.008), (0, 0.008)], STEEL, T @ at(i * 0.062, 0, 0.162), 12, 'hard')
 tube('Case handle', [(-0.062, 0, 0.166), (-0.060, 0, 0.180), (-0.045, 0, 0.186), (0.045, 0, 0.186), (0.060, 0, 0.180), (0.062, 0, 0.166)], 0.0055, BLACK, T, 10, 5)
 rbox('Carton', (0.210, 0.270, 0.130), (0.36, 0.25, 0.15), at(0.565, 0.040, SH, -4), 0.0015, 1); rbox('Carton tape', (0.046, 0.2706, 0.1304), (0.44, 0.34, 0.21), at(0.565, 0.040, SH, -4), 0.0015, 1)
+if '--count' in sys.argv:
+    for n_, o in sorted(((sum(len(q.vertices) - 2 for q in o.data.polygons), o.name) for o in things + objs), reverse=True)[:24]: print('COUNT', n_, o)
 def join(name, L_):
     bpy.ops.object.select_all(action='DESELECT')
     for o in L_: o.select_set(True)
@@ -203,11 +205,11 @@ def join(name, L_):
 P_, M_ = [o for o in things if o.data.materials[0] == M['soft']], [o for o in things if o.data.materials[0] == M['hard']]; soft, hard = join('Things, plastic', P_), join('Things, metal', M_)
 # a finer skin on the wood around the mat, so that the shade under each thing has a shape
 T_ = next(o for o in objs if o.name == 'Top'); bm = bmesh.new(); bm.from_mesh(T_.data); up = lambda: [f for f in bm.faces if f.normal.z > 0.99]
-for ax, lo, hi, st in ((0, -0.84, -0.54, 0.016), (0, 0.55, 0.84, 0.016), (1, 0.335, 0.402, 0.016)):
+for ax, lo, hi, st in ((0, -0.84, -0.54, 0.023), (0, 0.55, 0.84, 0.023), (1, 0.335, 0.402, 0.023)):
     k = lo
     while k <= hi:
         F = [f for f in up() if min(v.co[ax] for v in f.verts) < k - 1e-5 and max(v.co[ax] for v in f.verts) > k + 1e-5]; g = list({x for f in F for x in [f, *f.edges, *f.verts]}); n = Vector((0, 0, 0)); n[ax] = 1; p = Vector((0, 0, 0)); p[ax] = k; bmesh.ops.bisect_plane(bm, geom=g, plane_co=p, plane_no=n, dist=1e-6); k += st
-for k in [i * 0.016 for i in range(-26, 21)]:
+for k in [i * 0.023 for i in range(-18, 15)]:
     F = [f for f in up() if abs(f.calc_center_median().x) > 0.53 and min(v.co.y for v in f.verts) < k - 1e-5 and max(v.co.y for v in f.verts) > k + 1e-5]; g = list({x for f in F for x in [f, *f.edges, *f.verts]}); bmesh.ops.bisect_plane(bm, geom=g, plane_co=(0, k, 0), plane_no=(0, 1, 0), dist=1e-6)
 bm.to_mesh(T_.data); bm.free()
 

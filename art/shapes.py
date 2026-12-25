@@ -28,9 +28,15 @@ def curve(pts, k=8):
     for a, b, c, d in zip(P, P[1:], P[2:], P[3:]):
         for i in range(k): t = i / k; out.append(0.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t ** 3))
     return out + [P[-2]]
-def tube(pts, r, n=8, k=8):
-    """A round cable along the points. r is a radius, or a function of the way along from 0 to 1. k = 0 keeps the points as they are."""
-    C = curve(pts, k) if k else [Vector(p) for p in pts]; bm = bmesh.new(); up = Vector((0, 0, 1)); rings = []
+def tube(pts, r, n=8, k=8, bend=0.0):
+    """A round cable along the points. r is a radius, or a function of the way along from 0 to 1. k = 0 keeps the points as they are. bend, in degrees, leaves out rings where the cable runs straight."""
+    C = curve(pts, k) if k else [Vector(p) for p in pts]
+    if bend:
+        K = [C[0]]
+        for a, b in zip(C[1:-1], C[2:]):
+            if (a - K[-1]).length > 1e-6 and (len(K) == 1 or (a - K[-1]).angle(b - a, 0) > math.radians(bend) or (a - K[-1]).angle(K[-1] - K[-2], 0) > math.radians(bend)): K.append(a)
+        C = K + [C[-1]]
+    bm = bmesh.new(); up = Vector((0, 0, 1)); rings = []
     for i, p in enumerate(C):
         t = (C[min(i + 1, len(C) - 1)] - C[max(i - 1, 0)]).normalized(); up = up - t * up.dot(t); up = (up if up.length > 1e-4 else t.orthogonal()).normalized(); w = t.cross(up); q = r(i / (len(C) - 1)) if callable(r) else r; rings.append([bm.verts.new(p + (up * math.cos(2 * math.pi * j / n) + w * math.sin(2 * math.pi * j / n)) * q) for j in range(n)])
     for a, b in zip(rings, rings[1:]):
