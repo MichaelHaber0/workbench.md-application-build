@@ -1,49 +1,49 @@
 {
- "build": "aa8958ef19d7",
- "at": "2026-12-25T05:32:05.898Z",
+ "build": "0b92b3557697",
+ "at": "2026-12-25T19:18:09.035Z",
  "by": "Looked at one by one by the agent that built the program. No outside person has reviewed them.",
  "taken": "tests/e2e/pictures.mjs, packaged Linux program, 2 pixels per point, High drawing quality, processor-drawn",
- "assessment": "All eleven views are clear, sharp and consistent. An earlier look at this set found nine blemishes (an internal wire key in a message, goals split into three boxes, a cut-off heading, a side panel that stayed scrolled, tight spacing, a net name on top of a switch, wires running through a base plate, soft pictures while a trace is open). They were corrected and the pictures taken again. Small things remain: names in the exploded phone stand close together, two wires cross the fan’s display from the front, and the view tabs wrap in a 900-point window. Colours and edges on a real graphics card have not been seen.",
+ "assessment": "Taken again for version 1.1.0, with the slimmer bench and the corrected back glass. All eleven views are clear, sharp and consistent. An earlier look at this set found nine blemishes (an internal wire key in a message, goals split into three boxes, a cut-off heading, a side panel that stayed scrolled, tight spacing, a net name on top of a switch, wires running through a base plate, soft pictures while a trace is open). They were corrected and the pictures taken again. Small things remain: names in the exploded phone stand close together, two wires cross the fan’s display from the front, and the view tabs wrap in a 900-point window. Colours and edges on a real graphics card have not been seen.",
  "shots": [
   {
    "view": "intact phone",
    "file": "evidence/visual/intact-phone.jpg",
-   "sha256": "ad79721ee3d310fea05feb730a104824e8b651a61c3138b552b161d53cd0771e",
+   "sha256": "27ce7b8c926991ee77cc034d7dcdc0b65ed0eba10f8382f0203ea25e31544dc5",
    "verdict": "good",
    "notes": "Reads as a phone at once: rounded frame, two lenses, buttons, port and speaker holes. The back is one clean colour without a logo. No specks at full size."
   },
   {
    "view": "opened phone",
    "file": "evidence/visual/opened-phone.jpg",
-   "sha256": "80319e973c51ab2fc5466e2d0fe9aa9ac8a153d4a6c03a7567d4c689bf427961",
+   "sha256": "ef5ff642670e2d44adbfda8de78d0be32914319fb9ae71df3359bdf0c45e1fcd",
    "verdict": "good",
    "notes": "Battery, board, camera frame, cowlings and speaker sit where the public repair pictures show them. Brushed metal and copper are told apart easily. Tray count and next step are shown."
   },
   {
    "view": "close-up",
    "file": "evidence/visual/close-up.jpg",
-   "sha256": "fa585ff3d72f670b13ae65e618e61fb828e2a473bcf40d87a6e9e49023d1a1ff",
+   "sha256": "3ec3fb68c4b11a458c80ed7c5cafbbce0b828b9f0da19bc95ac46973138254a0",
    "verdict": "good",
    "notes": "Sharp at full size. Lens rings, the frame’s screws, both flex connectors and the outline of the picked part are clear."
   },
   {
    "view": "exploded view",
    "file": "evidence/visual/exploded-view.jpg",
-   "sha256": "bc00b734dd70bec15bc98a103ac30110461f62cc9ea7b0427d5271b5b5668f44",
+   "sha256": "b2eda15ff514ffdb0a1137db03899cf3876197cd940e6f7d290536bd1c89be62",
    "verdict": "good",
-   "notes": "Parts part along their own removal directions. Every name is readable, but on the right side seven names stand close together and some thin lines cross the back glass."
+   "notes": "Parts part along their own removal directions. Every name is readable, but on the right side seven names stand close together and some thin lines and faint shadows of the parts above lie on the back glass."
   },
   {
    "view": "blank bench",
    "file": "evidence/visual/blank-bench.jpg",
-   "sha256": "77cf9e8c92368d7d624711d71645f555c4ab9811d71a2c994da23d8fdd582c45",
+   "sha256": "363e9c6cae8a64266cf3356c8d5f47fda618527cce36da2631d06350e9f1b78f",
    "verdict": "good",
    "notes": "Empty grid, part list with real thumbnails, three short first steps. Nothing distracts."
   },
   {
    "view": "custom part",
    "file": "evidence/visual/custom-part.jpg",
-   "sha256": "5a9ad6557161aa304b6047273a330d496a1f0de1b5acd6b60286408602ae11a2",
+   "sha256": "29f34ff5e1defbc751022e4415e846ebbf0fcd46c3c86d5a155b4ae4f0e86f63",
    "verdict": "good",
    "notes": "A 60 × 40 × 14 mm block with a 16 mm hole. Edges, hole wall and shading agree with the sizes shown."
   },
@@ -57,28 +57,28 @@
   {
    "view": "fault trace",
    "file": "evidence/visual/fault-trace.jpg",
-   "sha256": "7cbdb8f22b93bcbe890defb7097929b7e40d3c273d1e9859952fcf9de8e9c32c",
+   "sha256": "e7e0949b3d0500e5cd0780bd509a3c0a567924ee089cfc0760046617934d22d0",
    "verdict": "good",
    "notes": "Follows supply, switch and the broken wire, names the break and the last good point in words as well as colour. The message names the wire."
   },
   {
    "view": "lesson",
    "file": "evidence/visual/lesson.jpg",
-   "sha256": "bda28396f357977572e0c5de9ff48f10a7f29ce23176b98e79d2d09be413483b",
+   "sha256": "4d3496ab81fa2247ce4abd038df6fc221aa1678c512e1450fc86e9f5017b99b2",
    "verdict": "good",
    "notes": "One short text, seven stages, one main button. The device next to it is the one the lesson speaks of."
   },
   {
    "view": "invention",
    "file": "evidence/visual/invention.jpg",
-   "sha256": "ecb6bfa1c9c913c63c9fb31484ef78edb4a9fe225df7df3968dbfa868e287c03",
+   "sha256": "ea0ce3581dd9b9a4c8352f4f71ee9daa277b1f564b9af2a50667afb457e69e5b",
    "verdict": "good",
    "notes": "Each goal is one card with its limit and the calculated figure. Wires arch over the heat sink, but two of them pass in front of the small display from this side."
   },
   {
    "view": "narrow layout",
    "file": "evidence/visual/narrow-layout.jpg",
-   "sha256": "67db22e681252624619be07e707771b0b86402e03ca8efc82ce388251458eb5d",
+   "sha256": "d9307a7f15870557661f730a078bd4b0c0d76cdf6a312c84d3998d7f0600bdea",
    "verdict": "good",
    "notes": "At 900 × 700 nothing is cut off and all panels can be reached. The view tabs take two lines and long project names wrap."
   }

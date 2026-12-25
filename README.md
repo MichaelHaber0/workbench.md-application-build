@@ -6,9 +6,11 @@ A local, offline 3D engineering studio for Windows. Take devices apart and put t
 
 ## Use it on Windows
 
-Build the program (see below), then open `release/Workbench-1.0.0-win-x64/Workbench.exe`. Nothing is installed. The ZIP beside the folder holds the same files for moving it to another computer. [Getting started](docs/GETTING_STARTED.md) is one page.
+Build the program (see below), then open `release/Workbench-1.1.0-win-x64/Workbench.exe`. Nothing is installed. The ZIP beside the folder holds the same files for moving it to another computer. [Getting started](docs/GETTING_STARTED.md) is one page.
 
-The program works offline. Only “Import a real product” uses the internet, and only when you start an import.
+The program works offline. It uses the internet for two things: updating itself when it opens, and “Import a real product” when you start an import.
+
+**Updates.** Each time it opens, Workbench asks [the releases page](https://github.com/MichaelHaber0/workbench.md-application-build/releases) for the newest version. If there is one, a small window shows the download (about 14 MB), and the new version opens. “Open now” skips the waiting. Without internet, or if the answer takes longer than three seconds, the bench opens as it is. New versions are kept in `%APPDATA%\Workbench\versions`; the folder you unpacked stays unchanged. A version that does not start is dropped and the one before is used. You can turn updates off in Settings, or start once with `Workbench.exe --this-version` to use the version in the folder.
 
 **Status.** The program is tested on Linux without a graphics card, and a copy of the Windows version is started there through Wine, without Chromium’s sandbox, which Wine cannot run. It has not been run on a real Windows computer yet. [Checking on Windows](docs/WINDOWS_CHECK.md) says how to do that. [docs/acceptance.json](docs/acceptance.json) holds the result of every release check, and what is still open.
 
@@ -23,6 +25,23 @@ npm ci
 ```bash
 npm run package
 ```
+
+## Publish a new version
+
+1. Raise `version` in `package.json` and say what is new in `docs/news.json`.
+2. Run the release check. It takes about an hour. Then commit and push.
+
+   ```bash
+   npm run verify:release
+   ```
+
+3. Put it on the releases page. Every Workbench from 1.1.0 on takes it the next time it opens. Needs the GitHub command line tool, signed in.
+
+   ```bash
+   npm run release -- --publish
+   ```
+
+Without `--publish` it only prepares the files. It refuses a version that did not pass the check, is not on `main`, or is not newer than the last one.
 
 To work on it with live reload:
 
@@ -68,7 +87,7 @@ npm run verify:release
 | `src/import` | Finding a real product and rebuilding it from evidence |
 | `src/io` | Import, export and part packs |
 | `src/ui` | The program you see |
-| `electron` | The desktop shell, safe file storage and the only way to the internet |
+| `electron` | The desktop shell, safe file storage, updates and the only way to the internet |
 | `art` | Scripts that draw the workbench and the workshop light in Blender |
 | `tests` | Unit tests, numeric fixtures and gates that drive the finished app |
 | `evidence` | Results of the last complete check |

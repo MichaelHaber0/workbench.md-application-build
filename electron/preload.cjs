@@ -7,5 +7,6 @@ contextBridge.exposeInMainWorld('workbench', {
   list: () => call('list'), load: id => call('load', id), save: (id, t, tag) => call('save', id, t, tag), remove: id => call('remove', id), backups: id => call('backups', id), backup: (id, n) => call('backup', id, n),
   open: kind => call('open', kind), saveAs: (name, data, kind) => call('saveAs', name, data, kind),
   read: (url, as) => call('read', url, as), stopReading: () => call('stopReading'),
+  news: () => call('news'), updates: on => call('updates', on),
   onClose: f => { ipcRenderer.removeAllListeners('wb:closing'); ipcRenderer.on('wb:closing', () => { Promise.resolve().then(f).catch(() => {}).then(() => ipcRenderer.send('wb:closed')); }); },
 });

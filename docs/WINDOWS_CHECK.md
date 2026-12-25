@@ -18,7 +18,7 @@ node scripts/package.mjs win
 
 ## 1. By hand
 
-Copy `release/Workbench-1.0.0-win-x64` to a new folder with a space in its name, for example `D:\Try out\Workbench`. Turn the network off. Start `Workbench.exe` with a double-click. The program is not signed, so Windows may ask first.
+Copy `release/Workbench-1.1.0-win-x64` to a new folder with a space in its name, for example `D:\Try out\Workbench`. Turn the network off. Start `Workbench.exe` with a double-click. The program is not signed, so Windows may ask first.
 
 - [ ] The window opens and the iPhone 15 study stands on the bench.
 - [ ] **Take apart** works, and **Put everything back** in the Tray puts it together again.

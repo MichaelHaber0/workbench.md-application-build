@@ -51,4 +51,4 @@ function store(root, io) {
 const safeName = (n, ext) => { let s = path.win32.basename(path.posix.basename(String(n))).replace(/[\u0000-\u001f<>:"/\\|?*]/g, ' ').replace(/[. ]+$/, '').trim().slice(0, 120); if (!s || RESERVED.test(s)) s = 'Workbench'; return ext && !s.toLowerCase().endsWith('.' + ext) ? `${s}.${ext}` : s; };
 /** Turn a page address into a file under the app folder, or null. */
 function inside(root, urlPath) { let p; try { p = decodeURIComponent(urlPath); } catch { return null; } if (p.includes('\0') || p.includes('\\') || p.split('/').includes('..')) return null; const f = path.resolve(root, '.' + (p === '/' || p === '' ? '/index.html' : p.startsWith('/') ? p : '/' + p)); return f === root || f.startsWith(root + path.sep) ? f : null; }
-module.exports = { store, atomic, safeName, inside, tagOf, MAX, exists: fs.existsSync };
+module.exports = { store, atomic, safeName, inside, tagOf, MAX, RESERVED, exists: fs.existsSync };

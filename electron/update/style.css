@@ -1,0 +1,7 @@
+* { box-sizing: border-box; margin: 0; } html, body { height: 100%; }
+body { display: flex; flex-direction: column; padding: 22px 24px 20px; background: #1b1e20; color: #e8ecee; font: 14px/1.45 "Segoe UI", system-ui, sans-serif; user-select: none; cursor: default; }
+h1 { font-size: 18px; font-weight: 600; } p { margin-top: 4px; color: #b4bdc2; }
+#bar { height: 6px; margin-top: auto; border-radius: 3px; background: #353b3f; overflow: hidden; } #bar i { display: block; width: 0; height: 100%; border-radius: 3px; background: #6dbfe0; transition: width .15s linear; }
+footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 14px; color: #b4bdc2; font-variant-numeric: tabular-nums; }
+button { flex: none; padding: 7px 14px; border: 1px solid #56616a; border-radius: 6px; background: #2a2f33; color: #e8ecee; font: inherit; } button:hover { background: #353b3f; } button:focus-visible { outline: 2px solid #6dbfe0; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { #bar i { transition: none; } }

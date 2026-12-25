@@ -9,12 +9,14 @@ The state of the build for whoever continues it. Results come from `docs/accepta
 - 224 parts, 18 devices, 9 lessons, 9 mystery repairs, the part studio, custom behaviour, part packs.
 - Saving with backups, recovery after a crash, moving a profile, export to nine formats.
 - Import of real products: `docs/IMPORT.md` lists what is complete, partial and not supported.
+- Updates: at each start from the GitHub releases page, with a fallback to the version before. Check U01 covers it. `npm run release -- --publish` puts a version there.
 - Windows folder and ZIP. A copy without the sandbox line runs through Wine; the unchanged program needs a real Windows computer.
 
 ## Open
 
 - **Not run on a real Windows computer.** `docs/WINDOWS_CHECK.md` says how to do it there, step by step. By hand: start the program, press “Measure” in Settings, and compare with `evidence/release/benchmark.json`.
 - **Not run on the target computer** (i7-2600, GT 710). Its speed is unknown.
+- Updates are checked by fingerprint over a secure connection to GitHub, not by a signature.
 - The program is not signed, so Windows shows a warning at the first start.
 - Drivers and screens: high-DPI scaling, a second screen, and real graphics cards are only covered by settings, not by a run.
 

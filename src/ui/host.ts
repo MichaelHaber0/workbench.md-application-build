@@ -1,11 +1,13 @@
 /** Storage and file dialogs. The desktop shell offers a small checked bridge. In a browser the same calls use local browser storage. */
 export interface Entry { id: string; name: string; at: number; size: number; source?: string; kind?: string }
+export interface News { version: string; state: 'slow' | 'none' | 'latest' | 'loading' | 'ready' | 'offline' | 'failed' | 'broken' | 'off'; next: string; from: string; notes: string[]; on: boolean }
 export interface Picked { name: string; data: ArrayBuffer }
 export interface Host {
   desktop: boolean; info(): Promise<Record<string, string>>; get(key: string): Promise<string | null>; put(key: string, text: string): Promise<void>;
   list(): Promise<Entry[]>; load(id: string): Promise<{ text: string; tag: string; recovered?: string } | null>; save(id: string, text: string, tag: string | null): Promise<{ tag: string } | { conflict: true }>; remove(id: string): Promise<void>; backups(id: string): Promise<{ n: number; at: number }[]>; backup(id: string, n: number): Promise<string | null>;
   open(kind: keyof typeof KINDS): Promise<Picked | null>; saveAs(name: string, data: string | Uint8Array, kind: keyof typeof KINDS): Promise<string | null>;
   /** Reads one public page. Only the desktop program can. */ read?(url: string, as?: 'text' | 'bytes'): Promise<import('../import/providers').Got>; stopReading?(): Promise<void>;
+  /** What the last look for a newer version found. Only the desktop program updates itself. */ news?(): Promise<News>; updates?(on: boolean): Promise<void>;
   /** The desktop shell waits for this before it closes the window. */ onClose?(f: () => Promise<void>): void;
 }
 export const KINDS = { project: ['workbench.json', 'json'], pack: ['json'], mesh: ['glb', 'stl', 'obj', 'step', 'stp', 'iges', 'igs'], evidence: ['pdf', 'png', 'jpg', 'jpeg', 'webp', 'csv', 'tsv', 'txt', 'html', 'htm'], tech: ['json'], glb: ['glb'], stl: ['stl'], csv: ['csv'], png: ['png'], html: ['html'], svg: ['svg'], cir: ['cir', 'txt'] };
