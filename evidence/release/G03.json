@@ -1,0 +1,110 @@
+{
+ "gate": "G03",
+ "target": "linux",
+ "build": "aa8958ef19d7",
+ "at": "2026-12-25T06:46:50.089Z",
+ "checks": [
+  {
+   "name": "The rear camera is blocked, with names and reasons",
+   "pass": true,
+   "seen": "Rear camera is blocked Rear camera is blocked by mmWave antenna flex connector and 6 more. On this model the mmWave antenna cable crosses the camera. Lift it and place it to the side. mmWave antenna flex connector On this model the mmWave antenna cable crosses"
+  },
+  {
+   "name": "A refused step changes nothing",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "Explode, hide and reveal leave the device joined as it was",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "Screws and adhesive go first, then only the cable holds the back glass",
+   "pass": true,
+   "seen": "Security screw 923-09817 (left), Security screw 923-09817 (right), Back glass adhesive bond, Back glass flex connector > Security screw 923-09817 (right), Back glass adhesive bond, Back glass flex connector > Back glass adhesive bond, Back glass flex connector > Back glass flex connector"
+  },
+  {
+   "name": "The limit is stated with a number",
+   "pass": true,
+   "seen": "Back glass is blocked Back glass is blocked by Back glass flex connector. This short cable limits how far the back glass can tilt: about 5°. Back glass flex con"
+  },
+  {
+   "name": "Pulling stops at the cable",
+   "pass": true,
+   "seen": "Held by Back glass flex connector. Disconnect it to go further."
+  },
+  {
+   "name": "The glass stays lifted by a limited amount and stays joined",
+   "pass": true,
+   "seen": "12.0 mm"
+  },
+  {
+   "name": "After the cable is released the back glass comes out",
+   "pass": true,
+   "seen": "7 steps"
+  },
+  {
+   "name": "It is stored in the tray",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "The rear camera comes out after its own prerequisites",
+   "pass": true,
+   "seen": "mmWave antenna flex connector > Crosshead screw 923-09822 (top) > Crosshead screw 923-09822 (right) > Crosshead screw 923-09822 (left) > Lower camera flex adhesive > Lower camera flex adhesive > Lower camera flex adhesive"
+  },
+  {
+   "name": "Undo puts the last step back",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "Redo gives the same state again",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "Checks list what is missing",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "Everything is back in a valid order",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "Consumed parts were replaced, not reused",
+   "pass": true,
+   "seen": "8 used fasteners or adhesives kept aside"
+  },
+  {
+   "name": "The checks finish with nothing loose, missing or open",
+   "pass": true,
+   "seen": "Tray 8 Checks Graph Instruments Timing Tests History Ready Assembly (complete) Nothing loose, missing or open. Electrical and running No warnings at 1 µs. Fit Check for collisions Parts list 56 parts. Mass 156.2 g. Cost unknown. Back glass 1 33 g Back glass adhesive 1 61.2 mg Battery 1 30.2 g Bottom"
+  },
+  {
+   "name": "No errors in the app log",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "No request left the program",
+   "pass": true,
+   "seen": ""
+  }
+ ],
+ "shots": [
+  "evidence/gates/linux/shots/G03-1-blocked.png",
+  "evidence/gates/linux/shots/G03-2-reveal.png",
+  "evidence/gates/linux/shots/G03-3-exploded.png",
+  "evidence/gates/linux/shots/G03-4-tether.png",
+  "evidence/gates/linux/shots/G03-5-camera-out.png",
+  "evidence/gates/linux/shots/G03-6-tray.png",
+  "evidence/gates/linux/shots/G03-7-checks.png"
+ ],
+ "notes": [],
+ "seconds": 93.1,
+ "pass": true
+}

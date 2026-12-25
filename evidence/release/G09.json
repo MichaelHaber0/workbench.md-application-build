@@ -1,0 +1,704 @@
+{
+ "gate": "G09",
+ "target": "linux",
+ "build": "aa8958ef19d7",
+ "at": "2026-12-25T07:00:11.357Z",
+ "checks": [
+  {
+   "name": "At least 120 distinct part definitions",
+   "pass": true,
+   "seen": "224 parts, 0 duplicates"
+  },
+  {
+   "name": "At least 12 families",
+   "pass": true,
+   "seen": 19
+  },
+  {
+   "name": "At least 50 with tested behavior",
+   "pass": true,
+   "seen": "146 calculate something, 78 are shape, fit and mass, 0 are visual only"
+  },
+  {
+   "name": "Every part loads, builds and runs",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "At least 16 presets, both phones among them",
+   "pass": true,
+   "seen": "iPhone 15 reference study, Studio Phone, Pocket flashlight, Desktop PC, Modular laptop, Tabletop speaker, Digital camera, Temperature-controlled fan, Two-stage gearbox, Two-wheel rover, Servo gripper, Solar sensor station, Game controller, Smart room light, Pump and tank, Logic counter, Compact projector, Small local network"
+  },
+  {
+   "name": "library, presets, putback: every test passes",
+   "pass": true,
+   "seen": "92 of 92"
+  },
+  {
+   "name": "iPhone 15 reference study: an experiment gives a computed answer",
+   "pass": true,
+   "seen": "Your prediction was right. Three crosshead screws, two flex cables, the mmWave antenna cable and an adhesive bond all ho"
+  },
+  {
+   "name": "iPhone 15 reference study: Main microphone comes out by following what blocks it",
+   "pass": true,
+   "seen": "29 steps"
+  },
+  {
+   "name": "iPhone 15 reference study: every part, wire and fastening is back",
+   "pass": true,
+   "seen": "56 parts"
+  },
+  {
+   "name": "Studio Phone: its own function checks pass",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "Studio Phone: an experiment gives a computed answer",
+   "pass": true,
+   "seen": "Before 62.5% After unavailable Your prediction was right. Power and data travel on separate links. The camera still draw"
+  },
+  {
+   "name": "Studio Phone: Battery comes out by following what blocks it",
+   "pass": true,
+   "seen": "8 steps"
+  },
+  {
+   "name": "Studio Phone: every part, wire and fastening is back",
+   "pass": true,
+   "seen": "25 parts"
+  },
+  {
+   "name": "Studio Phone: and it passes its checks again",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "Pocket flashlight: its own function checks pass",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "Pocket flashlight: an experiment gives a computed answer",
+   "pass": true,
+   "seen": "Before 24.31 mA After 12.19 mA Your prediction was right. The LED keeps about 2 V in this model, so the resistor has the"
+  },
+  {
+   "name": "Pocket flashlight: Rear cell comes out by following what blocks it",
+   "pass": true,
+   "seen": "1 steps"
+  },
+  {
+   "name": "Pocket flashlight: every part, wire and fastening is back",
+   "pass": true,
+   "seen": "7 parts"
+  },
+  {
+   "name": "Pocket flashlight: and it passes its checks again",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "Desktop PC: its own function checks pass",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "Desktop PC: an experiment gives a computed answer",
+   "pass": true,
+   "seen": "Before 5 After 1 Your prediction was right. The processor gets its power only through the 8-pin connector. The rest of t"
+  },
+  {
+   "name": "Desktop PC: Processor comes out by following what blocks it",
+   "pass": true,
+   "seen": "12 steps"
+  },
+  {
+   "name": "Desktop PC: every part, wire and fastening is back",
+   "pass": true,
+   "seen": "22 parts"
+  },
+  {
+   "name": "Desktop PC: and it passes its checks again",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "Modular laptop: its own function checks pass",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "Modular laptop: an experiment gives a computed answer",
+   "pass": true,
+   "seen": "Before on After off Your prediction was right. The backlight only needs power, and that still arrives. The picture needs"
+  },
+  {
+   "name": "Modular laptop: Battery pack comes out by following what blocks it",
+   "pass": true,
+   "seen": "7 steps"
+  },
+  {
+   "name": "Modular laptop: every part, wire and fastening is back",
+   "pass": true,
+   "seen": "20 parts"
+  },
+  {
+   "name": "Modular laptop: and it passes its checks again",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "Tabletop speaker: its own function checks pass",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "Tabletop speaker: an experiment gives a computed answer",
+   "pass": true,
+   "seen": "Before off After on Your prediction was right. 0.2 V × 80 × 60% asks for 9.6 V. The amplifier cannot go above its supply"
+  },
+  {
+   "name": "Tabletop speaker: Battery comes out by following what blocks it",
+   "pass": true,
+   "seen": "20 steps"
+  },
+  {
+   "name": "Tabletop speaker: every part, wire and fastening is back",
+   "pass": true,
+   "seen": "21 parts"
+  },
+  {
+   "name": "Tabletop speaker: and it passes its checks again",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "Digital camera: its own function checks pass",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "Digital camera: an experiment gives a computed answer",
+   "pass": true,
+   "seen": "Before 41.21 µm After 951.6 µm Your prediction was right. The image still forms where the lens equation says. The sensor"
+  },
+  {
+   "name": "Digital camera: Battery comes out by following what blocks it",
+   "pass": true,
+   "seen": "11 steps"
+  },
+  {
+   "name": "Digital camera: every part, wire and fastening is back",
+   "pass": true,
+   "seen": "13 parts"
+  },
+  {
+   "name": "Digital camera: and it passes its checks again",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "Temperature-controlled fan: its own function checks pass",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "Temperature-controlled fan: an experiment gives a computed answer",
+   "pass": true,
+   "seen": "Before 1824 rpm After 2453 rpm Your prediction was right. The difference between reading and setpoint is larger, so the "
+  },
+  {
+   "name": "Temperature-controlled fan: Fan driver comes out by following what blocks it",
+   "pass": true,
+   "seen": "7 steps"
+  },
+  {
+   "name": "Temperature-controlled fan: every part, wire and fastening is back",
+   "pass": true,
+   "seen": "13 parts"
+  },
+  {
+   "name": "Temperature-controlled fan: and it passes its checks again",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "Two-stage gearbox: its own function checks pass",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "Two-stage gearbox: an experiment gives a computed answer",
+   "pass": true,
+   "seen": "Before 20 rpm After 40 rpm Your prediction was right. The sum of teeth is still 60, so the 30 mm spacing still fits. The"
+  },
+  {
+   "name": "Two-stage gearbox: Middle gear comes out by following what blocks it",
+   "pass": true,
+   "seen": "4 steps"
+  },
+  {
+   "name": "Two-stage gearbox: every part, wire and fastening is back",
+   "pass": true,
+   "seen": "13 parts"
+  },
+  {
+   "name": "Two-stage gearbox: and it passes its checks again",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "Two-wheel rover: its own function checks pass",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "Two-wheel rover: an experiment gives a computed answer",
+   "pass": true,
+   "seen": "Before 0 rpm After 11.24 rpm Your prediction was right. The right wheel now covers more ground than the left. The rover "
+  },
+  {
+   "name": "Two-wheel rover: Battery comes out by following what blocks it",
+   "pass": true,
+   "seen": "6 steps"
+  },
+  {
+   "name": "Two-wheel rover: every part, wire and fastening is back",
+   "pass": true,
+   "seen": "15 parts"
+  },
+  {
+   "name": "Two-wheel rover: and it passes its checks again",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "Servo gripper: its own function checks pass",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "Servo gripper: an experiment gives a computed answer",
+   "pass": true,
+   "seen": "Before 23.6 mm After 33.6 mm Your prediction was right. The servo torque is fixed. Force is torque divided by arm length"
+  },
+  {
+   "name": "Servo gripper: Servo comes out by following what blocks it",
+   "pass": true,
+   "seen": "5 steps"
+  },
+  {
+   "name": "Servo gripper: every part, wire and fastening is back",
+   "pass": true,
+   "seen": "8 parts"
+  },
+  {
+   "name": "Servo gripper: and it passes its checks again",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "Solar sensor station: its own function checks pass",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "Solar sensor station: an experiment gives a computed answer",
+   "pass": true,
+   "seen": "Before 16.33% After 0% Your prediction was right. The panel gathers the same amount. The radio takes a larger share of i"
+  },
+  {
+   "name": "Solar sensor station: Solar panel comes out by following what blocks it",
+   "pass": true,
+   "seen": "2 steps"
+  },
+  {
+   "name": "Solar sensor station: every part, wire and fastening is back",
+   "pass": true,
+   "seen": "14 parts"
+  },
+  {
+   "name": "Solar sensor station: and it passes its checks again",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "Game controller: its own function checks pass",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "Game controller: an experiment gives a computed answer",
+   "pass": true,
+   "seen": "Before 0.54 After 0 Your prediction was right. The map compares the size of the input with the dead zone. 4% is inside i"
+  },
+  {
+   "name": "Game controller: Battery comes out by following what blocks it",
+   "pass": true,
+   "seen": "6 steps"
+  },
+  {
+   "name": "Game controller: every part, wire and fastening is back",
+   "pass": true,
+   "seen": "20 parts"
+  },
+  {
+   "name": "Game controller: and it passes its checks again",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "Smart room light: its own function checks pass",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "Smart room light: an experiment gives a computed answer",
+   "pass": true,
+   "seen": "Before 9.108 Wh After 22.8 Wh Your prediction was right. The lamp now burns for long periods with nobody in the room. En"
+  },
+  {
+   "name": "Smart room light: Controller comes out by following what blocks it",
+   "pass": true,
+   "seen": "7 steps"
+  },
+  {
+   "name": "Smart room light: every part, wire and fastening is back",
+   "pass": true,
+   "seen": "8 parts"
+  },
+  {
+   "name": "Smart room light: and it passes its checks again",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "Pump and tank: its own function checks pass",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "Pump and tank: an experiment gives a computed answer",
+   "pass": true,
+   "seen": "Before 0.06149 L/s After 0 L/s Your prediction was right. With no reading, the controller output is unknown, and the swi"
+  },
+  {
+   "name": "Pump and tank: Pump comes out by following what blocks it",
+   "pass": true,
+   "seen": "2 steps"
+  },
+  {
+   "name": "Pump and tank: every part, wire and fastening is back",
+   "pass": true,
+   "seen": "11 parts"
+  },
+  {
+   "name": "Pump and tank: and it passes its checks again",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "Logic counter: its own function checks pass",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "Logic counter: an experiment gives a computed answer",
+   "pass": true,
+   "seen": "Before 6 After 0 Your prediction was right. The clock still beats, but the counter only adds one while enable is true. U"
+  },
+  {
+   "name": "Logic counter: 4-bit counter comes out by following what blocks it",
+   "pass": true,
+   "seen": "13 steps"
+  },
+  {
+   "name": "Logic counter: every part, wire and fastening is back",
+   "pass": true,
+   "seen": "12 parts"
+  },
+  {
+   "name": "Logic counter: and it passes its checks again",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "Compact projector: its own function checks pass",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "Compact projector: an experiment gives a computed answer",
+   "pass": true,
+   "seen": "Before 23.28 µm After 9.667 mm Your prediction was right. The lens still focuses at the old distance. Beyond it the ligh"
+  },
+  {
+   "name": "Compact projector: Lens comes out by following what blocks it",
+   "pass": true,
+   "seen": "3 steps"
+  },
+  {
+   "name": "Compact projector: every part, wire and fastening is back",
+   "pass": true,
+   "seen": "10 parts"
+  },
+  {
+   "name": "Compact projector: and it passes its checks again",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "Small local network: its own function checks pass",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "Small local network: an experiment gives a computed answer",
+   "pass": true,
+   "seen": "Before 100% After 100% Your prediction was right. There is a second path. The routers pick it once they know that the sh"
+  },
+  {
+   "name": "Small local network: Router C comes out by following what blocks it",
+   "pass": true,
+   "seen": "5 steps"
+  },
+  {
+   "name": "Small local network: every part, wire and fastening is back",
+   "pass": true,
+   "seen": "6 parts"
+  },
+  {
+   "name": "Small local network: and it passes its checks again",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "No errors in the app log",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "No request left the program",
+   "pass": true,
+   "seen": ""
+  }
+ ],
+ "shots": [
+  "evidence/gates/linux/shots/G09-iphone-15.png",
+  "evidence/gates/linux/shots/G09-studio-phone.png",
+  "evidence/gates/linux/shots/G09-flashlight.png",
+  "evidence/gates/linux/shots/G09-desktop-pc.png",
+  "evidence/gates/linux/shots/G09-laptop.png",
+  "evidence/gates/linux/shots/G09-speaker.png",
+  "evidence/gates/linux/shots/G09-camera.png",
+  "evidence/gates/linux/shots/G09-desk-fan.png",
+  "evidence/gates/linux/shots/G09-gearbox.png",
+  "evidence/gates/linux/shots/G09-rover.png",
+  "evidence/gates/linux/shots/G09-gripper.png",
+  "evidence/gates/linux/shots/G09-solar-station.png",
+  "evidence/gates/linux/shots/G09-game-controller.png",
+  "evidence/gates/linux/shots/G09-room-light.png",
+  "evidence/gates/linux/shots/G09-pump-tank.png",
+  "evidence/gates/linux/shots/G09-logic-counter.png",
+  "evidence/gates/linux/shots/G09-projector.png",
+  "evidence/gates/linux/shots/G09-network.png"
+ ],
+ "notes": [],
+ "library": {
+  "all": 224,
+  "listed": 224,
+  "families": 19,
+  "fam": {
+   "Structure and materials": {
+    "physical": 15,
+    "behaves": 1
+   },
+   "Fastening and access": {
+    "physical": 11,
+    "behaves": 2
+   },
+   "Transmission": {
+    "behaves": 13,
+    "physical": 1
+   },
+   "Energy": {
+    "behaves": 17
+   },
+   "Components": {
+    "behaves": 16
+   },
+   "Connections": {
+    "physical": 10,
+    "behaves": 2
+   },
+   "Compute and storage": {
+    "behaves": 12
+   },
+   "Sensors": {
+    "behaves": 12
+   },
+   "Actuation": {
+    "behaves": 8
+   },
+   "Displays and interfaces": {
+    "behaves": 11
+   },
+   "Audio and optics": {
+    "behaves": 10
+   },
+   "Communications": {
+    "behaves": 7
+   },
+   "Thermal systems": {
+    "behaves": 6
+   },
+   "Fluid systems": {
+    "behaves": 8
+   },
+   "Robotics and everyday devices": {
+    "physical": 5,
+    "behaves": 3
+   },
+   "Studio Phone modules": {
+    "physical": 1,
+    "behaves": 10
+   },
+   "Computer parts": {
+    "physical": 4,
+    "behaves": 7
+   },
+   "Device bodies": {
+    "physical": 6,
+    "behaves": 1
+   },
+   "Phone study (iPhone 15)": {
+    "physical": 25
+   }
+  },
+  "behaves": 146,
+  "physical": 78,
+  "visual": [],
+  "errors": [],
+  "dup": [],
+  "materials": 58,
+  "byCat": {
+   "Structure and materials": 16,
+   "Fastening and access": 13,
+   "Transmission": 14,
+   "Energy": 17,
+   "Components": 16,
+   "Connections": 12,
+   "Compute and storage": 12,
+   "Sensors": 12,
+   "Actuation": 8,
+   "Displays and interfaces": 11,
+   "Audio and optics": 10,
+   "Communications": 7,
+   "Thermal systems": 6,
+   "Fluid systems": 8,
+   "Robotics and everyday devices": 8,
+   "Studio Phone modules": 11,
+   "Computer parts": 11,
+   "Device bodies": 7,
+   "iPhone 15 study": 25
+  }
+ },
+ "tests": [
+  "every definition loads, builds and runs",
+  "iphone-15 builds, round trips and passes its stated checks",
+  "iphone-15 has no unexplained overlaps",
+  "iphone-15 comes apart in order and goes back together to the same working state",
+  "iphone-15 experiments behave as explained and reset cleanly",
+  "studio-phone builds, round trips and passes its stated checks",
+  "studio-phone has no unexplained overlaps",
+  "studio-phone comes apart in order and goes back together to the same working state",
+  "studio-phone experiments behave as explained and reset cleanly",
+  "flashlight builds, round trips and passes its stated checks",
+  "flashlight has no unexplained overlaps",
+  "flashlight comes apart in order and goes back together to the same working state",
+  "flashlight experiments behave as explained and reset cleanly",
+  "desktop-pc builds, round trips and passes its stated checks",
+  "desktop-pc has no unexplained overlaps",
+  "desktop-pc comes apart in order and goes back together to the same working state",
+  "desktop-pc experiments behave as explained and reset cleanly",
+  "laptop builds, round trips and passes its stated checks",
+  "laptop has no unexplained overlaps",
+  "laptop comes apart in order and goes back together to the same working state",
+  "laptop experiments behave as explained and reset cleanly",
+  "speaker builds, round trips and passes its stated checks",
+  "speaker has no unexplained overlaps",
+  "speaker comes apart in order and goes back together to the same working state",
+  "speaker experiments behave as explained and reset cleanly",
+  "camera builds, round trips and passes its stated checks",
+  "camera has no unexplained overlaps",
+  "camera comes apart in order and goes back together to the same working state",
+  "camera experiments behave as explained and reset cleanly",
+  "desk-fan builds, round trips and passes its stated checks",
+  "desk-fan has no unexplained overlaps",
+  "desk-fan comes apart in order and goes back together to the same working state",
+  "desk-fan experiments behave as explained and reset cleanly",
+  "gearbox builds, round trips and passes its stated checks",
+  "gearbox has no unexplained overlaps",
+  "gearbox comes apart in order and goes back together to the same working state",
+  "gearbox experiments behave as explained and reset cleanly",
+  "rover builds, round trips and passes its stated checks",
+  "rover has no unexplained overlaps",
+  "rover comes apart in order and goes back together to the same working state",
+  "rover experiments behave as explained and reset cleanly",
+  "gripper builds, round trips and passes its stated checks",
+  "gripper has no unexplained overlaps",
+  "gripper comes apart in order and goes back together to the same working state",
+  "gripper experiments behave as explained and reset cleanly",
+  "solar-station builds, round trips and passes its stated checks",
+  "solar-station has no unexplained overlaps",
+  "solar-station comes apart in order and goes back together to the same working state",
+  "solar-station experiments behave as explained and reset cleanly",
+  "game-controller builds, round trips and passes its stated checks",
+  "game-controller has no unexplained overlaps",
+  "game-controller comes apart in order and goes back together to the same working state",
+  "game-controller experiments behave as explained and reset cleanly",
+  "room-light builds, round trips and passes its stated checks",
+  "room-light has no unexplained overlaps",
+  "room-light comes apart in order and goes back together to the same working state",
+  "room-light experiments behave as explained and reset cleanly",
+  "pump-tank builds, round trips and passes its stated checks",
+  "pump-tank has no unexplained overlaps",
+  "pump-tank comes apart in order and goes back together to the same working state",
+  "pump-tank experiments behave as explained and reset cleanly",
+  "logic-counter builds, round trips and passes its stated checks",
+  "logic-counter has no unexplained overlaps",
+  "logic-counter comes apart in order and goes back together to the same working state",
+  "logic-counter experiments behave as explained and reset cleanly",
+  "projector builds, round trips and passes its stated checks",
+  "projector has no unexplained overlaps",
+  "projector comes apart in order and goes back together to the same working state",
+  "projector experiments behave as explained and reset cleanly",
+  "network builds, round trips and passes its stated checks",
+  "network has no unexplained overlaps",
+  "network comes apart in order and goes back together to the same working state",
+  "network experiments behave as explained and reset cleanly",
+  "putting a device back together iPhone 15 reference study: everything that can come out goes back in valid steps",
+  "putting a device back together Studio Phone: everything that can come out goes back in valid steps",
+  "putting a device back together Pocket flashlight: everything that can come out goes back in valid steps",
+  "putting a device back together Desktop PC: everything that can come out goes back in valid steps",
+  "putting a device back together Modular laptop: everything that can come out goes back in valid steps",
+  "putting a device back together Tabletop speaker: everything that can come out goes back in valid steps",
+  "putting a device back together Digital camera: everything that can come out goes back in valid steps",
+  "putting a device back together Temperature-controlled fan: everything that can come out goes back in valid steps",
+  "putting a device back together Two-stage gearbox: everything that can come out goes back in valid steps",
+  "putting a device back together Two-wheel rover: everything that can come out goes back in valid steps",
+  "putting a device back together Servo gripper: everything that can come out goes back in valid steps",
+  "putting a device back together Solar sensor station: everything that can come out goes back in valid steps",
+  "putting a device back together Game controller: everything that can come out goes back in valid steps",
+  "putting a device back together Smart room light: everything that can come out goes back in valid steps",
+  "putting a device back together Pump and tank: everything that can come out goes back in valid steps",
+  "putting a device back together Logic counter: everything that can come out goes back in valid steps",
+  "putting a device back together Compact projector: everything that can come out goes back in valid steps",
+  "putting a device back together Small local network: everything that can come out goes back in valid steps",
+  "putting a device back together never reuses a single-use screw or spent adhesive"
+ ],
+ "seconds": 650.2,
+ "pass": true
+}

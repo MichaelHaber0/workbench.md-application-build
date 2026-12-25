@@ -1,0 +1,261 @@
+{
+ "gate": "I01",
+ "target": "linux",
+ "build": "aa8958ef19d7",
+ "at": "2026-12-25T07:34:41.558Z",
+ "checks": [
+  {
+   "name": "Ctrl+I opens Import Technology, ready to type",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "The start page names each source and says what is sent",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "Without internet it says so and offers another way",
+   "pass": true,
+   "seen": "Nothing found for “Testwerk TW-27Q” The site could not be reached. Check the internet connection. Sources asked Open Icecat The site could not be reached. Check the internet connection. Wikidata The site could not be reached. Check the internet connection. iFi"
+  },
+  {
+   "name": "and saves nothing",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "A model that no source has, but two are close to, is a question",
+   "pass": true,
+   "seen": "Which one is it? No exact match. These are similar. Choose one only if it is your product. Testwerk TW-27Q Computer monitor. Model Testwerk TW-27Q Not found in its name: tw-27q1. Same words iFixit Testwerk TW-27X Computer monitor. Model Testwerk TW-27X Not found in its name: tw-27q1. Same words iFix"
+  },
+  {
+   "name": "A source that fails is named, with its answer",
+   "pass": true,
+   "seen": "ENERGY STAR The register answered 503."
+  },
+  {
+   "name": "Stop ends it and says that the rest is kept",
+   "pass": true,
+   "seen": "Stopped. Everything read so far is saved. Testwerk TW-27Q computer monitor 68.6 cm (27\") Kind Television Computer monito"
+  },
+  {
+   "name": "A typed serial number is not sent to any site",
+   "pass": true,
+   "seen": "12 requests"
+  },
+  {
+   "name": "Continue finishes the import",
+   "pass": true,
+   "seen": "Testwerk TW-27Q computer monitor 68.6 cm (27\") Kind Television Computer monitor Smartphone Game console Processor Graphics card Motherboard Power supply Electric motor Gearbox Household appliance Computer Bearing Industrial component Product Build on the bench"
+  },
+  {
+   "name": "The product is saved on this computer, once",
+   "pass": true,
+   "seen": "Testwerk TW-27Q computer monitor 68.6 cm (27\")"
+  },
+  {
+   "name": "A value from one source is called inferred",
+   "pass": true,
+   "seen": "Width 612 mm ◑ Inferred Open Icecat"
+  },
+  {
+   "name": "Two sources that differ are shown as a dispute",
+   "pass": true,
+   "seen": "Mass 4.4 kg ≠ Sources disagree Open Icecat"
+  },
+  {
+   "name": "The weight of the box is not taken for the product",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "What nobody published says unknown",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "A choice is used, and the dispute stays visible",
+   "pass": true,
+   "seen": "Mass 6.1 kg ≠ Sources disagree Wikidata"
+  },
+  {
+   "name": "A value with a wrong unit is refused in words",
+   "pass": true,
+   "seen": "\"apples\" is not a unit of mass. Use kg, g, mg, oz, lb."
+  },
+  {
+   "name": "Parts come from the guide, with who says so",
+   "pass": true,
+   "seen": "elete Overview Data Parts Take apart Calculate Sources Compare History Beginner Intermediate Advanced What changed Value Before Now Mass 4.4 kg (conflicting) 6.1 kg (conflicting) Seen in a guide or parts list Main Board 1 documented step. Only iFixit says so. ◑ Inferred Rear cover 1 documented step. Only iFixit says so. ◑ Inferred Power board 1 documented step. Can hold mains voltage after it is u"
+  },
+  {
+   "name": "The documented order, tools and screws are listed",
+   "pass": true,
+   "seen": "elete Overview Data Parts Take apart Calculate Sources Compare History Beginner Intermediate Advanced What changed Value Before Now Mass 4.4 kg (conflicting) 6.1 kg (conflicting) These are short notes of what the guides do. Open the guide itself before you work on a real one. Testwerk TW-27Q Main Board Replacement (3 steps) iFixit. CC BY-NC-SA 3.0. Facts and links only. https://www.ifixit.com/Device/Testwerk_TW-27Q Tools: Phillips #1 Screwdriver. Remove the rear cover 4 screws, 8 mm Takes out: R"
+  },
+  {
+   "name": "Orders hidden in a web page are not followed",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "Calculations say what they need instead of guessing",
+   "pass": true,
+   "seen": "Needs power in use and supply voltage."
+  },
+  {
+   "name": "Each source shows address, license and weight",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "Every change kept the state before it",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "Going back brings the earlier value back",
+   "pass": true,
+   "seen": "Mass 4.4 kg ≠ Sources disagree Open Icecat"
+  },
+  {
+   "name": "The model stands on the bench with its named parts",
+   "pass": true,
+   "seen": "This project Group Product (2) Display Rear cover Group Placeholders (2) Main Board Power board Saved viewpoints (0)"
+  },
+  {
+   "name": "A part whose shape is unknown says so",
+   "pass": true,
+   "seen": "Main Board · Imported products Installed Covered Take out Reveal Why blocked? Trace What does this do? Its job is not described in the sources. This block only marks that the part exists. Its shape, size and place are not known. Shape only. It does not work here. Mass: included in the mass of the wh"
+  },
+  {
+   "name": "It is an ordinary project file",
+   "pass": true,
+   "seen": 4
+  },
+  {
+   "name": "The comparison lists what was changed, against the untouched original",
+   "pass": true,
+   "seen": "Part What Original Yours Main Board Part present deleted With another product Import a second product to compare them."
+  },
+  {
+   "name": "and the original still lists the part",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "The barcode finds the same product and asks before a second copy",
+   "pass": true,
+   "seen": "Which one is it? One product has exactly this name. Testwerk TW-27Q computer monitor 68.6 cm (27\") is already saved. Open the saved one Read the sources again Import a second copy Testwerk TW-27Q comp"
+  },
+  {
+   "name": "A picture of a label is read on this computer: text and barcode",
+   "pass": true,
+   "seen": "label.png Picture. 6 lines of text read, reading certainty 92 %. Check the values against the picture. Barcode: 4006381333931. Text that was read Look up what it shows 4006381333931 TW-350-24 Start a product from it Product, brand and model Title Who made this"
+  },
+  {
+   "name": "It cannot be added before the publisher is named",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "The label gives the output with its proof",
+   "pass": true,
+   "seen": "Output voltage 24 V ● Verified Testwerk"
+  },
+  {
+   "name": "A data sheet for three models gives the column of this one",
+   "pass": true,
+   "seen": "Efficiency 88% ● Verified Testwerk"
+  },
+  {
+   "name": "A parts list adds its parts",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "and the numbers can now be used",
+   "pass": true,
+   "seen": "Parts Take apart Calculate Sources Compare History Beginner Intermediate Advanced What changed Value Before Now Top cover not listed listed Main board not listed listed Fan not listed listed Terminal block not listed listed Bottom case not listed listed Output limit ◔ Approximate Voltage under load, input power and lost heat. Output voltage 24 V ● Verified Output current 14.6 A ● Verified Load ✎ Y"
+  },
+  {
+   "name": "A file the computer will not open is named as the reason",
+   "pass": true,
+   "seen": "This computer does not allow reading that file. Copy it to another folder and try again. Testwerk TW-350-24 power supply"
+  },
+  {
+   "name": "A CAD file becomes the shape, and is not called official",
+   "pass": true,
+   "seen": "The model From an added file or pictures (outside). 1 part. case.stl. From an added file or pictures. The shape in the CAD file that you added. It is not known to come from the maker. Behavior: a source with t"
+  },
+  {
+   "name": "When the person says it is the maker’s, that is what is written",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "The product can be saved as a file",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "A file with a value that has no source is refused",
+   "pass": true,
+   "seen": "This product file is damaged. mass has a value without a source. Testwerk TW-350-24 power supply Kind Television Computer monitor Smartphone Game console Proces"
+  },
+  {
+   "name": "A good file opens as its own copy",
+   "pass": true,
+   "seen": "Testwerk TW-350-24 power supply | Testwerk TW-350-24 power supply | Testwerk TW-27Q computer monitor 68.6 cm (27\")"
+  },
+  {
+   "name": "Two products can be compared value by value",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "Delete asks first and removes one product",
+   "pass": true,
+   "seen": 2
+  },
+  {
+   "name": "No errors in the app log",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "No request left the program",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "After a restart the product opens with its evidence, without asking any site",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "No errors in the app log",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "No request left the program",
+   "pass": true,
+   "seen": ""
+  }
+ ],
+ "shots": [
+  "evidence/gates/linux/shots/I01-start.png",
+  "evidence/gates/linux/shots/I01-choose.png",
+  "evidence/gates/linux/shots/I01-overview.png",
+  "evidence/gates/linux/shots/I01-data.png",
+  "evidence/gates/linux/shots/I01-advanced.png",
+  "evidence/gates/linux/shots/I01-bench.png",
+  "evidence/gates/linux/shots/I01-label.png",
+  "evidence/gates/linux/shots/I01-calculate.png"
+ ],
+ "notes": [],
+ "seconds": 67.8,
+ "pass": true
+}

@@ -1,0 +1,235 @@
+{
+ "gate": "G07",
+ "target": "linux",
+ "build": "aa8958ef19d7",
+ "at": "2026-12-25T06:57:52.702Z",
+ "checks": [
+  {
+   "name": "enclosure, connect, geometry: every test passes",
+   "pass": true,
+   "seen": "10 of 10"
+  },
+  {
+   "name": "The housing starts valid",
+   "pass": true,
+   "seen": {
+    "base": "My box, base",
+    "size": [
+     121,
+     47,
+     12.3
+    ],
+    "lid": [
+     121,
+     47,
+     3.2
+    ],
+    "wall": 2,
+    "thin": 1.1000042012819424,
+    "wallSet": 2,
+    "gapSet": 1.5,
+    "clear": 1.5,
+    "holes": 5,
+    "genus": 0,
+    "seat": 2,
+    "clash": 0,
+    "loose": 0,
+    "errors": []
+   }
+  },
+  {
+   "name": "The wall is what was asked for, measured on the solid",
+   "pass": true,
+   "seen": {
+    "seen": 3.5,
+    "expected": 3.5,
+    "within": 0.02
+   }
+  },
+  {
+   "name": "The base grew by two walls and two clearances",
+   "pass": true,
+   "seen": {
+    "seen": 8,
+    "expected": 8,
+    "within": 0.02
+   }
+  },
+  {
+   "name": "The free space around the parts is the new clearance",
+   "pass": true,
+   "seen": {
+    "seen": 4,
+    "expected": 4,
+    "within": 0.05
+   }
+  },
+  {
+   "name": "Holes and openings are still there",
+   "pass": true,
+   "seen": {
+    "before": [
+     5,
+     0
+    ],
+    "after": [
+     5,
+     0
+    ]
+   }
+  },
+  {
+   "name": "The lid still seats on the base",
+   "pass": true,
+   "seen": {
+    "seen": 2,
+    "expected": 2,
+    "within": 0.02
+   }
+  },
+  {
+   "name": "Lid and base have the same outline and nothing collides",
+   "pass": true,
+   "seen": {
+    "base": "My box, base",
+    "size": [
+     129,
+     55,
+     18.8
+    ],
+    "lid": [
+     129,
+     55,
+     5.2
+    ],
+    "wall": 3.5,
+    "thin": 1.7476593398074975,
+    "wallSet": 3.5,
+    "gapSet": 4,
+    "clear": 4,
+    "holes": 5,
+    "genus": 0,
+    "seat": 2,
+    "clash": 0,
+    "loose": 0,
+    "errors": []
+   }
+  },
+  {
+   "name": "Undo returns the old housing",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "A plug with the wrong key is refused, naming both keys",
+   "pass": true,
+   "seen": "Saved a copy called “Plugs”. | The keys differ: A on Keyed power plug p, B on Keyed power socket, key B p. The plug will not seat."
+  },
+  {
+   "name": "and nothing was connected",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "A reversed connector is named as a polarity mistake",
+   "pass": true,
+   "seen": "The keys differ: A on Keyed power plug p, B on Keyed power socket, key B p. The plug will not seat. | Polarity: Keyed power plug p and Keyed power socket, key B n would meet only with the plug the wrong way round. Its key stops that. Join + to +. Polarity: thi"
+  },
+  {
+   "name": "A battery that fits but is too strong is explained with both ranges",
+   "pass": true,
+   "seen": "Choose how to go on Bench power supply output + supplies 9 V. Controller supply + accepts 2.5–5.5 V. The part would be over its voltage limit. Connect anyway and see what happens Cancel"
+  },
+  {
+   "name": "With the right key the same plug goes in",
+   "pass": true,
+   "seen": "  "
+  },
+  {
+   "name": "and undo takes it out again",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "No errors in the app log",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "No request left the program",
+   "pass": true,
+   "seen": ""
+  }
+ ],
+ "shots": [
+  "evidence/gates/linux/shots/G07-1-housing.png",
+  "evidence/gates/linux/shots/G07-2-regenerated.png",
+  "evidence/gates/linux/shots/G07-3-wrong-key.png",
+  "evidence/gates/linux/shots/G07-4-too-strong.png"
+ ],
+ "notes": [],
+ "tests": [
+  "what a supply gives, before it is connected adds cells that are wired in series",
+  "a keyed plug fits only the socket whose key matches its setting",
+  "a keyed plug still names reversed polarity when the key fits",
+  "a keyed plug cannot change its shape while it is plugged in",
+  "a keyed plug does not go in backwards, whatever the key",
+  "enclosure around existing parts leaves the chosen clearance on every side, has the chosen wall and touches nothing",
+  "enclosure around existing parts regenerates both halves from one changed size and keeps the posts under the board",
+  "enclosure around existing parts flags a mount that came loose after the board was moved or resized",
+  "enclosure around existing parts explains a wall that is too thin",
+  "a part that keeps its number while it is edited is rebuilt when the drawing changes, so its mass is never that of the old solid"
+ ],
+ "housing": {
+  "before": {
+   "base": "My box, base",
+   "size": [
+    121,
+    47,
+    12.3
+   ],
+   "lid": [
+    121,
+    47,
+    3.2
+   ],
+   "wall": 2,
+   "thin": 1.1000042012819424,
+   "wallSet": 2,
+   "gapSet": 1.5,
+   "clear": 1.5,
+   "holes": 5,
+   "genus": 0,
+   "seat": 2,
+   "clash": 0,
+   "loose": 0,
+   "errors": []
+  },
+  "after": {
+   "base": "My box, base",
+   "size": [
+    129,
+    55,
+    18.8
+   ],
+   "lid": [
+    129,
+    55,
+    5.2
+   ],
+   "wall": 3.5,
+   "thin": 1.7476593398074975,
+   "wallSet": 3.5,
+   "gapSet": 4,
+   "clear": 4,
+   "holes": 5,
+   "genus": 0,
+   "seat": 2,
+   "clash": 0,
+   "loose": 0,
+   "errors": []
+  }
+ },
+ "seconds": 101.3,
+ "pass": true
+}

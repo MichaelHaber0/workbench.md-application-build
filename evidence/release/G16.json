@@ -1,0 +1,164 @@
+{
+ "gate": "G16",
+ "target": "linux",
+ "build": "aa8958ef19d7",
+ "at": "2026-12-25T07:28:34.272Z",
+ "checks": [
+  {
+   "name": "A part nobody chose in advance comes out by following what blocks it",
+   "pass": true,
+   "seen": "16 steps: Crosshead screw 923-10031 (module) > Taptic Engine flex connector > Crosshead screw 923-10031 (module) > Taptic Engine flex connector > Crosshead screw 923-10031 (module) > Taptic Engine flex connector > Crosshead screw 923-10031 (module) > Taptic Engine flex connector"
+  },
+  {
+   "name": "and all of it goes back, with new screws and adhesive where they serve only once",
+   "pass": true,
+   "seen": "56 of 56 parts fitted, 8 used ones set aside"
+  },
+  {
+   "name": "A flashlight built in another order, with its own names",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "Ohm’s law holds for the value you typed",
+   "pass": true,
+   "seen": {
+    "seen": 150.04574565416286,
+    "expected": 150,
+    "within": 0.5
+   }
+  },
+  {
+   "name": "The same current runs through the light",
+   "pass": true,
+   "seen": {
+    "seen": 0.007651,
+    "expected": 0.007651,
+    "within": 0.00001
+   }
+  },
+  {
+   "name": "and it is less than with 47 Ω",
+   "pass": true,
+   "seen": "7.65 mA"
+  },
+  {
+   "name": "The voltmeter reads the light you chose",
+   "pass": true,
+   "seen": "2 V"
+  },
+  {
+   "name": "Cut one wire and it goes dark",
+   "pass": true,
+   "seen": {
+    "seen": 0,
+    "expected": 0,
+    "within": 0.000001
+   }
+  },
+  {
+   "name": "and the trace names the broken place",
+   "pass": true,
+   "seen": "Broken at Wire from Main switch to Limiter."
+  },
+  {
+   "name": "Undo repairs it",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "Not one instance ID is the same as in the flashlight that ships",
+   "pass": true,
+   "seen": "aa-alkaline-cell, aa-alkaline-cell~2, led~2, resistor, toggle-switch against c1, c2, cap, led, r, sw, tube"
+  },
+  {
+   "name": "The parts list it exports names what was built",
+   "pass": true,
+   "seen": "﻿Part,Definition,Family,Quantity,Settings,Mass each (g),Price each,Currency,Price date,Basis / LED,led@1,Components,1,\"Forward drop 2 V, Dynamic resistance 0 Ω, Rated current 30 mA, Light per amp 100\",0.20982,0.12,USD,2026-01-15,teaching / Resistor,resistor@1,Components,1,\"Resistance 150 Ω, Power rating 0.25 W\",0.19673,0.05,USD,2026-01-15,teaching"
+  },
+  {
+   "name": "No errors in the app log",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "No request left the program",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "The exported file opens in an empty profile and gives the same current",
+   "pass": true,
+   "seen": {
+    "seen": 0.007651,
+    "expected": 0.007651,
+    "within": 0.00001
+   }
+  },
+  {
+   "name": "No errors in the app log",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "No request left the program",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "The hollow base weighs what its walls weigh",
+   "pass": true,
+   "seen": {
+    "seen": 76.48,
+    "expected": 76.33622471270061,
+    "within": 3
+   }
+  },
+  {
+   "name": "The block editor finds no unit error or loop",
+   "pass": true,
+   "seen": "Click an output dot, then an input dot. Click a link to remove it. Units match and there are no loops without memory. Output Drives one of this part’s outputs. Port Choose output Q output R output S output U Delete block Try inputs input A input B input C inpu"
+  },
+  {
+   "name": "The stand with other sizes, order and limits turns in light and stops in the dark",
+   "pass": true,
+   "seen": "27.51 rpm at 600 lx, 0 rpm at 10 lx"
+  },
+  {
+   "name": "and at 40% it is slower than the first one at 50%",
+   "pass": true,
+   "seen": "27.51 rpm"
+  },
+  {
+   "name": "The button forces it at the same limited speed",
+   "pass": true,
+   "seen": {
+    "seen": 27.51,
+    "expected": 27.51,
+    "within": 0.5
+   }
+  },
+  {
+   "name": "No errors in the app log",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "No request left the program",
+   "pass": true,
+   "seen": ""
+  }
+ ],
+ "shots": [
+  "evidence/gates/linux/shots/G16-1-beacon.png",
+  "evidence/gates/linux/shots/G16-1-custom-base.png",
+  "evidence/gates/linux/shots/G16-2-blocks.png",
+  "evidence/gates/linux/shots/G16-2-stand.png"
+ ],
+ "notes": [
+  "Same journeys as before with other values, names and order.",
+  "Blocks: i, hyst1, in1, or1, const1, mul1"
+ ],
+ "seconds": 366.9,
+ "pass": true
+}

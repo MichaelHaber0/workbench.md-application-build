@@ -1,0 +1,143 @@
+{
+ "gate": "G15",
+ "target": "linux",
+ "build": "aa8958ef19d7",
+ "at": "2026-12-25T07:26:59.230Z",
+ "checks": [
+  {
+   "name": "The Windows package is from this source",
+   "pass": true,
+   "seen": "aa8958ef19d7 and aa8958ef19d7"
+  },
+  {
+   "name": "Folder and ZIP exist",
+   "pass": true,
+   "seen": "156 MB"
+  },
+  {
+   "name": "The ZIP is the one that was recorded",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "The extracted copy is complete",
+   "pass": true,
+   "seen": "77 files"
+  },
+  {
+   "name": "Workbench.exe is a 64-bit Windows program",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "Signing status is stated correctly",
+   "pass": true,
+   "seen": "not signed, Windows may ask before the first start"
+  },
+  {
+   "name": "No secrets",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "No paths from the machine it was built on",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "No private address",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "No source maps, tests or developer switches",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "Licences of everything shipped are in the folder",
+   "pass": true,
+   "seen": "LICENSES.chromium.html, licenses/bmp-js.txt, licenses/electron.txt, licenses/idb-keyval.txt, licenses/is-url.txt, licenses/leptonica.txt, licenses/manifold-3d.txt, licenses/occt-import-js.txt, licenses/open-cascade.txt, licenses/pdfjs-dist.txt, licenses/react-dom.txt, licenses/react.txt, licenses/regenerator-runtime.txt, licenses/scheduler.txt, licenses/tesseract.js-core.txt, licenses/tesseract.js-data-eng.txt, licenses/tesseract.js-worker.txt, licenses/tesseract.js.txt, licenses/three.txt, licenses/ts-custom-error.txt, licenses/wasm-feature-detect.txt, licenses/zlibjs.txt, licenses/zxing-libr"
+  },
+  {
+   "name": "Documents are in the folder",
+   "pass": true,
+   "seen": "Getting Started.md, docs/CAPABILITIES.md, docs/CONTROLS.md, docs/CREDITS.md, docs/IMPORT.md, docs/LIMITATIONS.md, docs/PACK_FORMAT.md, docs/SOURCES.md, docs/VALIDATION.md"
+  },
+  {
+   "name": "The extracted Windows program opens its window",
+   "pass": true,
+   "seen": "7571 ms under Wine, without the sandbox"
+  },
+  {
+   "name": "The 3D view draws the device",
+   "pass": true,
+   "seen": {
+    "colours": 82,
+    "calls": 33
+   }
+  },
+  {
+   "name": "The LED current is the same as elsewhere",
+   "pass": true,
+   "seen": {
+    "seen": 0.02431,
+    "expected": 0.02431,
+    "within": 0.0005
+   }
+  },
+  {
+   "name": "A part comes out and goes back",
+   "pass": true,
+   "seen": "Rear cell > Rear cell"
+  },
+  {
+   "name": "It saves",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "No request left the program",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "No errors in the app log",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "It ends by itself when its window is closed",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "and opens the saved project again",
+   "pass": true,
+   "seen": ""
+  }
+ ],
+ "shots": [
+  "evidence/gates/linux/shots/G15-1-windows.png"
+ ],
+ "notes": [
+  "This machine runs Linux. The Windows program was started through Wine 11, which imitates Windows. Wine cannot run Chromium’s sandbox, so the line that turns it on was taken out of the unpacked copy before the start; every other file is as shipped. The unchanged program has not been started, and nothing has run on a real Windows computer."
+ ],
+ "package": {
+  "name": "Workbench-1.0.0-win-x64",
+  "build": "aa8958ef19d7",
+  "version": "1.0.0",
+  "electron": "45.8.2",
+  "files": 77,
+  "bytes": 356556411,
+  "exe": "Workbench.exe",
+  "exeSha256": "9bda0cb22aa019d069b9aec3c60b20d928a165d0a6bf730e8aeb7d21d2954ae4",
+  "signed": false,
+  "contents": "e9ed3d1804a7008c1c797f1ca6a4251ed80dfba60da76894c76cdadf84760221",
+  "zip": "Workbench-1.0.0-win-x64.zip",
+  "zipBytes": 163736817,
+  "zipSha256": "ce2e78977f376a72dde2d771657d8a2bda26101d64bc2007cf21df2285dd833f"
+ },
+ "seconds": 94.5,
+ "pass": true
+}

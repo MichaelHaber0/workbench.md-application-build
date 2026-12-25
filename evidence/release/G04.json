@@ -1,0 +1,73 @@
+{
+ "gate": "G04",
+ "target": "linux",
+ "build": "aa8958ef19d7",
+ "at": "2026-12-25T06:48:23.546Z",
+ "checks": [
+  {
+   "name": "The phone is separate modules with separate links",
+   "pass": true,
+   "seen": "16 modules, 47 links"
+  },
+  {
+   "name": "The preview shows a picture while the data link is whole",
+   "pass": true,
+   "seen": "62.5%"
+  },
+  {
+   "name": "Only the camera data link is interrupted",
+   "pass": true,
+   "seen": "cam.data-soc.camin"
+  },
+  {
+   "name": "Camera power is kept",
+   "pass": true,
+   "seen": "0.32 W before, 0.32 W after"
+  },
+  {
+   "name": "The preview fails",
+   "pass": true,
+   "seen": "unavailable"
+  },
+  {
+   "name": "The trace names the open link",
+   "pass": true,
+   "seen": "data 0.625 Link to Compute block Broken This connection is open. Compute block, camera data in Broken Light sensor, reading 300 lx Compute block, light sensor in 300 lx Side button, pressed off Compute block, si"
+  },
+  {
+   "name": "Reconnecting restores the preview",
+   "pass": true,
+   "seen": "62.5%"
+  },
+  {
+   "name": "A brighter screen takes more power",
+   "pass": true,
+   "seen": "2.716 W at 20%, 3.799 W at 100%"
+  },
+  {
+   "name": "and shortens the runtime",
+   "pass": true,
+   "seen": "3.238 h, 2.3 h"
+  },
+  {
+   "name": "No errors in the app log",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "No request left the program",
+   "pass": true,
+   "seen": ""
+  }
+ ],
+ "shots": [
+  "evidence/gates/linux/shots/G04-1-preview.png",
+  "evidence/gates/linux/shots/G04-2-lost.png",
+  "evidence/gates/linux/shots/G04-3-trace.png"
+ ],
+ "notes": [
+  "The closed phone hides the connector, so the link is broken inside instead. The program said: Camera data connector is blocked Camera data connector cannot be reached yet. Battery connector: Disconnect the battery before touching other connectors. Batter"
+ ],
+ "seconds": 98.3,
+ "pass": true
+}

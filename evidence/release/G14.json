@@ -1,0 +1,375 @@
+{
+ "gate": "G14",
+ "target": "linux",
+ "build": "aa8958ef19d7",
+ "at": "2026-12-25T07:21:11.707Z",
+ "checks": [
+  {
+   "name": "Second start reaches a usable screen",
+   "pass": true,
+   "seen": "5072 ms"
+  },
+  {
+   "name": "60 s of turning the whole phone without a stall",
+   "pass": true,
+   "seen": {
+    "scene": "Complete phone, 60 s orbit, Low, 1280 × 720 window",
+    "fps": 6,
+    "frames": 359,
+    "medianMs": 166.4,
+    "p95Ms": 200.5,
+    "worstMs": 250.1,
+    "view": "976 × 641, drawn at 35% while turning",
+    "quality": "low",
+    "scene3d": "56 parts, 41 draw calls",
+    "graphics": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "seconds": 60
+   }
+  },
+  {
+   "name": "No press waits longer than a second, even without a graphics card",
+   "pass": true,
+   "seen": {
+    "slowerThan16ms": 1424,
+    "median": 72,
+    "p95": 144,
+    "worst": 632,
+    "slowest": [
+     "keydown 632 77942 1 iPhone 15 reference studySave a copyRun0",
+     "keyup 624 77944 0 Settings",
+     "pointerover 624 77945 0 3D bench. Arrow keys turn the camera. Th",
+     "pointerenter 624 77945 0 ",
+     "pointerenter 624 77945 0 "
+    ]
+   }
+  },
+  {
+   "name": "Parts hidden inside the closed phone are not drawn, and from eight sides nobody can tell",
+   "pass": true,
+   "seen": {
+    "bodies": 85,
+    "skipped": 56,
+    "done": true,
+    "pixels": 228000,
+    "views": [
+     {
+      "differentPixels": 0,
+      "drawCalls": 40,
+      "withAll": 96
+     },
+     {
+      "differentPixels": 0,
+      "drawCalls": 31,
+      "withAll": 87
+     },
+     {
+      "differentPixels": 0,
+      "drawCalls": 33,
+      "withAll": 75
+     },
+     {
+      "differentPixels": 0,
+      "drawCalls": 41,
+      "withAll": 97
+     },
+     {
+      "differentPixels": 0,
+      "drawCalls": 31,
+      "withAll": 87
+     },
+     {
+      "differentPixels": 0,
+      "drawCalls": 30,
+      "withAll": 86
+     },
+     {
+      "differentPixels": 0,
+      "drawCalls": 41,
+      "withAll": 97
+     },
+     {
+      "differentPixels": 0,
+      "drawCalls": 37,
+      "withAll": 86
+     }
+    ]
+   }
+  },
+  {
+   "name": "At least 250 parts are on the bench",
+   "pass": true,
+   "seen": 320
+  },
+  {
+   "name": "and they still turn",
+   "pass": true,
+   "seen": {
+    "scene": "320 parts, Low",
+    "fps": 8.1,
+    "frames": 81,
+    "medianMs": 117.3,
+    "p95Ms": 149.6,
+    "worstMs": 150.8,
+    "view": "700 × 436, drawn at 35% while turning",
+    "quality": "low",
+    "scene3d": "320 parts, 107 draw calls",
+    "graphics": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "seconds": 10
+   }
+  },
+  {
+   "name": "Thirty swaps between ten projects do not pile up memory",
+   "pass": true,
+   "seen": [
+    {
+     "round": 1,
+     "heapMB": 102,
+     "allMB": 1252
+    },
+    {
+     "round": 2,
+     "heapMB": 90,
+     "allMB": 1192
+    },
+    {
+     "round": 3,
+     "heapMB": 94,
+     "allMB": 1221
+    }
+   ]
+  },
+  {
+   "name": "A long run keeps going and does not grow",
+   "pass": true,
+   "seen": {
+    "status": "Slower than asked 34.2 min · 600×",
+    "heapMB": [
+     93,
+     90
+    ]
+   }
+  },
+  {
+   "name": "Readings carry the time they belong to",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "When the graphics driver gives up, the app says so and keeps running",
+   "pass": true,
+   "seen": "5× 1× 2× 10× 60× 600× Import Parts This project Projects Learn Invent This project Parts (11) Base Post Fan Heater Heat sink Temperature sensor Control panel Controller Fan driver 12 V supply 5 V regulator Fasteners (2) Saved viewpoints (3) X Y Z Front Back Left Right Top Bottom Fit Flat The graphics driver restarted."
+  },
+  {
+   "name": "No errors in the app log",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "No request left the program",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "Without 3D graphics the app starts and explains itself",
+   "pass": true,
+   "seen": "iPhone 15 reference study Save a copy Run 0.01× 0.1× 0.5× 1× 2× 10× 60× 600× Find any action Ctrl K Import Parts This project Projects Learn Invent Flat drawing"
+  },
+  {
+   "name": "The phone is a drawing with a part list",
+   "pass": true,
+   "seen": {
+    "colours": 1466,
+    "coveredShare": 0.35
+   }
+  },
+  {
+   "name": "A click on the drawing selects what is seen there",
+   "pass": true,
+   "seen": "Back glass · Phone study (iPhone 15) Installed Accessible Se"
+  },
+  {
+   "name": "It comes apart there too",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "and circuits run and read",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "Saving works",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "Export is offered",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "No errors in the app log",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "No request left the program",
+   "pass": true,
+   "seen": ""
+  }
+ ],
+ "shots": [
+  "evidence/gates/linux/shots/G14-1-crowd.png",
+  "evidence/gates/linux/shots/G14-2-graphics lost.png",
+  "evidence/gates/linux/shots/G14-3-graphics back.png",
+  "evidence/gates/linux/shots/G14-4-without 3D.png"
+ ],
+ "notes": [
+  "This machine has no graphics card, so every picture is computed by the processor. The target computer (i7-2600, GT 710) was not available and is not tested.",
+  "Longest wait of a press while the program opened the phone and changed its picture quality: 2240 ms",
+  "Input answered while taking the phone apart: {\"slowerThan16ms\":1424,\"median\":72,\"p95\":144,\"worst\":632,\"slowest\":[\"keydown 632 77942 1 iPhone 15 reference studySave a copyRun0\",\"keyup 624 77944 0 Settings\",\"pointerover 624 77945 0 3D bench. Arrow keys turn the camera. Th\",\"pointerenter 624 77945 0 \",\"pointerenter 624 77945 0 \"]}",
+  "High: 250.3 ms per picture"
+ ],
+ "machine": {
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "cores": 4,
+  "memoryGB": 16,
+  "system": "Linux 6.18.44-fc-v5705",
+  "graphics": "none, drawn by the processor (SwiftShader)"
+ },
+ "warmStartMs": 5072,
+ "speed": [
+  {
+   "scene": "Complete phone, 60 s orbit, Low, 1280 × 720 window",
+   "fps": 6,
+   "frames": 359,
+   "medianMs": 166.4,
+   "p95Ms": 200.5,
+   "worstMs": 250.1,
+   "view": "976 × 641, drawn at 35% while turning",
+   "quality": "low",
+   "scene3d": "56 parts, 41 draw calls",
+   "graphics": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "seconds": 60
+  },
+  {
+   "scene": "320 parts, Low",
+   "fps": 8.1,
+   "frames": 81,
+   "medianMs": 117.3,
+   "p95Ms": 149.6,
+   "worstMs": 150.8,
+   "view": "700 × 436, drawn at 35% while turning",
+   "quality": "low",
+   "scene3d": "320 parts, 107 draw calls",
+   "graphics": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "seconds": 10
+  },
+  {
+   "scene": "320 parts, High",
+   "fps": 2.7,
+   "frames": 27,
+   "medianMs": 250.3,
+   "p95Ms": 403.6,
+   "worstMs": 1113.3,
+   "view": "700 × 436, drawn at 35% while turning",
+   "quality": "high",
+   "scene3d": "320 parts, 13 draw calls",
+   "graphics": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "seconds": 10
+  }
+ ],
+ "loading": {
+  "note": "Longest wait of a press while the program opened the phone and changed its picture quality",
+  "worstMs": 2240
+ },
+ "teardownSeconds": 36,
+ "input": {
+  "slowerThan16ms": 1424,
+  "median": 72,
+  "p95": 144,
+  "worst": 632,
+  "slowest": [
+   "keydown 632 77942 1 iPhone 15 reference studySave a copyRun0",
+   "keyup 624 77944 0 Settings",
+   "pointerover 624 77945 0 3D bench. Arrow keys turn the camera. Th",
+   "pointerenter 624 77945 0 ",
+   "pointerenter 624 77945 0 "
+  ]
+ },
+ "hiddenInside": {
+  "bodies": 85,
+  "skipped": 56,
+  "done": true,
+  "pixels": 228000,
+  "views": [
+   {
+    "differentPixels": 0,
+    "drawCalls": 40,
+    "withAll": 96
+   },
+   {
+    "differentPixels": 0,
+    "drawCalls": 31,
+    "withAll": 87
+   },
+   {
+    "differentPixels": 0,
+    "drawCalls": 33,
+    "withAll": 75
+   },
+   {
+    "differentPixels": 0,
+    "drawCalls": 41,
+    "withAll": 97
+   },
+   {
+    "differentPixels": 0,
+    "drawCalls": 31,
+    "withAll": 87
+   },
+   {
+    "differentPixels": 0,
+    "drawCalls": 30,
+    "withAll": 86
+   },
+   {
+    "differentPixels": 0,
+    "drawCalls": 41,
+    "withAll": 97
+   },
+   {
+    "differentPixels": 0,
+    "drawCalls": 37,
+    "withAll": 86
+   }
+  ]
+ },
+ "swaps": [
+  {
+   "round": 1,
+   "heapMB": 102,
+   "allMB": 1252
+  },
+  {
+   "round": 2,
+   "heapMB": 90,
+   "allMB": 1192
+  },
+  {
+   "round": 3,
+   "heapMB": 94,
+   "allMB": 1221
+  }
+ ],
+ "longRun": {
+  "status": "Slower than asked 34.2 min · 600×",
+  "heapMB": [
+   93,
+   90
+  ]
+ },
+ "coloursAfterRestore": 1,
+ "seconds": 347.1,
+ "pass": true
+}

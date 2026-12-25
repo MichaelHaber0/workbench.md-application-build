@@ -1,0 +1,1089 @@
+{
+ "gate": "G08",
+ "target": "linux",
+ "build": "aa8958ef19d7",
+ "at": "2026-12-25T06:59:34.341Z",
+ "checks": [
+  {
+   "name": "All fourteen groups ran",
+   "pass": true,
+   "seen": "01 02 03 04 05 06 07 08 09 10 11 12 13 14"
+  },
+  {
+   "name": "Group 01",
+   "pass": true,
+   "seen": "Current through 1 kΩ: 0.009 for 0.009; Power in the resistor: 0.081 for 0.081; Voltmeter reading: 9 for 9; Switch open: 0 for 0; Voltmeter leads swapped: -9 for -9"
+  },
+  {
+   "name": "Group 02",
+   "pass": true,
+   "seen": "Divider midpoint: 8 for 8; Chain current: 0.004 for 0.004; Midpoint with 2 kΩ load: 6 for 6"
+  },
+  {
+   "name": "Group 03",
+   "pass": true,
+   "seen": "Total current: 0.1 for 0.1; Equivalent resistance: 50 for 50; Branch A: 0.05 for 0.05; Branch B: 0.05 for 0.05; Total power: 0.5 for 0.5; One branch removed: 0.05 for 0.05"
+  },
+  {
+   "name": "Group 04",
+   "pass": true,
+   "seen": "LED current, constant 2 V drop: 0.009090909 for 0.00909090909090909; Light when forward: 0.9090909 for 0.9090909090909091; Reversed LED current: -4.999998e-9 for 0; Reversed LED light: 0 for 0"
+  },
+  {
+   "name": "Group 05",
+   "pass": true,
+   "seen": "Charging at 1 s: 3.156014 for 3.1606027941427883; Discharging at 1 s: 1.843986 for 1.8393972058572117; Error ratio when the step is halved: 1.997922 for 2"
+  },
+  {
+   "name": "Group 06",
+   "pass": true,
+   "seen": "Stored energy: 26640 for 26640; Input power: 2.5 for 2.5; Runtime: 10656 for 10656; Charge left after 1 h: 0.6621622 for 0.6621621621621622"
+  },
+  {
+   "name": "Group 07",
+   "pass": true,
+   "seen": "Driven gear speed: -40 for -40; Output torque: 0.54 for 0.54; Power ratio out/in: 0.9 for 0.9; Wrong shaft distance: 0 for 0"
+  },
+  {
+   "name": "Group 08",
+   "pass": true,
+   "seen": "Stall current: 3 for 3; Stall torque: 0.06 for 0.06; Current at 100 rad/s: 2 for 2; Torque at 100 rad/s: 0.04 for 0.04; Stall with 1 A limit: 1 for 1; Free speed with drag: 285.7143 for 285.71428571428567"
+  },
+  {
+   "name": "Group 09",
+   "pass": true,
+   "seen": "Temperature at one time constant: 37.63322 for 37.64241117657115; Settled temperature: 44.99999 for 45; Error ratio when the step is halved: 1.989722 for 2; Cooling, 40 s after power is removed: 32.36677 for 32.35758882342885"
+  },
+  {
+   "name": "Group 10",
+   "pass": true,
+   "seen": "Hysteresis sequence: off off on on off off for off off on on off off; Same, saved and restored at step 4: off off on on off off for off off on on off off"
+  },
+  {
+   "name": "Group 11",
+   "pass": true,
+   "seen": "Image distance: 0.075 for 0.075; Magnification: -0.5 for -0.5; Object at the focal distance: null for null; Focal case is flagged: yes for yes"
+  },
+  {
+   "name": "Group 12",
+   "pass": true,
+   "seen": "Volume after 10 s: 0.004 for 0.004; Overflow: held: 0.003 for 0.003; Overflow: spilled: 0.001 for 0.001; Empty: 0 for 0"
+  },
+  {
+   "name": "Group 13",
+   "pass": true,
+   "seen": "1 inch: 25.4 for 25.4; Cube volume: 1000 for 1000; Cube mass: 0.0027 for 0.0027; Volume with a 4 mm through-hole: 875.1422 for 874.3362938564082; Display rounding: 9.091 mA for 9.091 mA"
+  },
+  {
+   "name": "Group 14",
+   "pass": true,
+   "seen": "Ideal source short: handled for handled; Contradictory ideal sources: handled for handled; Floating probe: handled for handled; Missing ground reference: handled for handled; Incompatible ports: handled for handled; Cyclic containment: handled for handled; Impossible mate: handled for handled; Invalid mesh: handled for handled; Zero resistance: handled for handled; Zero resistance across a source: handled for handled; Missing data: handled for handled; Non-convergence: handled for handled; Late worker reply: handled for handled; Non-finite input: handled for handled; Below "
+  },
+  {
+   "name": "ngspice, a separate program, agrees",
+   "pass": true,
+   "seen": "two-source-ladder v(b): 6.15027 and 6.15027; two-source-ladder v(c): 4.76516 and 4.76516; two-source-ladder i(v1): -0.0124462 and -0.0124462; two-source-ladder i(v2): -0.000711632 and -0.000711632; wheatstone-bridge v(b): 5.56311 and 5.56311; wheatstone-bridge v(c): 5.22087 and 5.22087; wheatstone-bridge i(v1): -0.0660922 and -0.0660922; exponential-diode v(b): 0.650463 and 0.650463; exponential-diode i(v1): -0.00434954 and -0.00434954; rc-charge vend: 3.15876 and 3.16042; rl-rise iend: 0.315876 and 0.316042"
+  },
+  {
+   "name": "fixtures, invariants: every test passes",
+   "pass": true,
+   "seen": "26 of 26"
+  },
+  {
+   "name": "Graphics level does not change a result",
+   "pass": true,
+   "seen": {
+    "High": "1.142 V | 24.31 mA | 27.77 mW",
+    "Low, for old graphics cards": "1.142 V | 24.31 mA | 27.77 mW",
+    "Medium": "1.142 V | 24.31 mA | 27.77 mW"
+   }
+  },
+  {
+   "name": "No errors in the app log",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "No request left the program",
+   "pass": true,
+   "seen": ""
+  }
+ ],
+ "shots": [],
+ "notes": [
+  "ngspice results: live"
+ ],
+ "fixtures": [
+  {
+   "group": "01",
+   "name": "Current through 1 kΩ",
+   "inputs": "9 V ideal, 1000 Ω",
+   "expected": 0.009,
+   "got": 0.009,
+   "unit": "A",
+   "tol": 0.001,
+   "ok": true,
+   "err": 0,
+   "derivation": "I = V/R"
+  },
+  {
+   "group": "01",
+   "name": "Power in the resistor",
+   "inputs": "9 V, 9 mA",
+   "expected": 0.081,
+   "got": 0.08099999999999999,
+   "unit": "W",
+   "tol": 0.001,
+   "ok": true,
+   "err": 1.3877787807814457e-17,
+   "derivation": "P = V·I"
+  },
+  {
+   "group": "01",
+   "name": "Voltmeter reading",
+   "inputs": "leads normal",
+   "expected": 9,
+   "got": 9,
+   "unit": "V",
+   "tol": 0.001,
+   "ok": true,
+   "err": 0,
+   "derivation": "V"
+  },
+  {
+   "group": "01",
+   "name": "Switch open",
+   "inputs": "same circuit",
+   "expected": 0,
+   "got": 0,
+   "unit": "A",
+   "tol": 0.001,
+   "ok": true,
+   "err": 0,
+   "derivation": "no closed loop"
+  },
+  {
+   "group": "01",
+   "name": "Voltmeter leads swapped",
+   "inputs": "leads reversed",
+   "expected": -9,
+   "got": -9,
+   "unit": "V",
+   "tol": 0.001,
+   "ok": true,
+   "err": 0,
+   "derivation": "−V"
+  },
+  {
+   "group": "02",
+   "name": "Divider midpoint",
+   "inputs": "12 V, 1 kΩ over 2 kΩ",
+   "expected": 8,
+   "got": 8,
+   "unit": "V",
+   "tol": 0.001,
+   "ok": true,
+   "err": 0,
+   "derivation": "12·2/(1+2)"
+  },
+  {
+   "group": "02",
+   "name": "Chain current",
+   "inputs": "12 V, 3 kΩ",
+   "expected": 0.004,
+   "got": 0.004,
+   "unit": "A",
+   "tol": 0.001,
+   "ok": true,
+   "err": 0,
+   "derivation": "12/3000"
+  },
+  {
+   "group": "02",
+   "name": "Midpoint with 2 kΩ load",
+   "inputs": "2 kΩ ∥ 2 kΩ = 1 kΩ",
+   "expected": 6,
+   "got": 6,
+   "unit": "V",
+   "tol": 0.001,
+   "ok": true,
+   "err": 0,
+   "derivation": "12·1/(1+1)"
+  },
+  {
+   "group": "03",
+   "name": "Total current",
+   "inputs": "5 V, 100 Ω ∥ 100 Ω",
+   "expected": 0.1,
+   "got": 0.1,
+   "unit": "A",
+   "tol": 0.001,
+   "ok": true,
+   "err": 0,
+   "derivation": "5/50"
+  },
+  {
+   "group": "03",
+   "name": "Equivalent resistance",
+   "inputs": "",
+   "expected": 50,
+   "got": 50,
+   "unit": "Ω",
+   "tol": 0.001,
+   "ok": true,
+   "err": 0,
+   "derivation": "V/I"
+  },
+  {
+   "group": "03",
+   "name": "Branch A",
+   "inputs": "",
+   "expected": 0.05,
+   "got": 0.05,
+   "unit": "A",
+   "tol": 0.001,
+   "ok": true,
+   "err": 0,
+   "derivation": "5/100"
+  },
+  {
+   "group": "03",
+   "name": "Branch B",
+   "inputs": "",
+   "expected": 0.05,
+   "got": 0.05,
+   "unit": "A",
+   "tol": 0.001,
+   "ok": true,
+   "err": 0,
+   "derivation": "5/100"
+  },
+  {
+   "group": "03",
+   "name": "Total power",
+   "inputs": "",
+   "expected": 0.5,
+   "got": 0.5,
+   "unit": "W",
+   "tol": 0.001,
+   "ok": true,
+   "err": 0,
+   "derivation": "5·0.1"
+  },
+  {
+   "group": "03",
+   "name": "One branch removed",
+   "inputs": "",
+   "expected": 0.05,
+   "got": 0.05,
+   "unit": "A",
+   "tol": 0.001,
+   "ok": true,
+   "err": 0,
+   "derivation": "5/100"
+  },
+  {
+   "group": "04",
+   "name": "LED current, constant 2 V drop",
+   "inputs": "5 V, 330 Ω",
+   "expected": 0.00909090909090909,
+   "got": 0.00909090909090909,
+   "unit": "A",
+   "tol": 0.001,
+   "ok": true,
+   "err": 0,
+   "derivation": "(5−2)/330"
+  },
+  {
+   "group": "04",
+   "name": "Light when forward",
+   "inputs": "100 lm/A",
+   "expected": 0.9090909090909091,
+   "got": 0.9090909090909091,
+   "unit": "lm",
+   "tol": 0.001,
+   "ok": true,
+   "err": 0,
+   "derivation": "I·100"
+  },
+  {
+   "group": "04",
+   "name": "Reversed LED current",
+   "inputs": "−5 V across it",
+   "expected": 0,
+   "got": -4.999998350000545e-9,
+   "unit": "A",
+   "tol": 0.001,
+   "ok": true,
+   "err": 4.999998350000545e-9,
+   "derivation": "blocked"
+  },
+  {
+   "group": "04",
+   "name": "Reversed LED light",
+   "inputs": "",
+   "expected": 0,
+   "got": 0,
+   "unit": "lm",
+   "tol": 0.001,
+   "ok": true,
+   "err": 0,
+   "derivation": "no light"
+  },
+  {
+   "group": "05",
+   "name": "Charging at 1 s",
+   "inputs": "5 V, 10 kΩ, 100 µF, τ = 1 s",
+   "expected": 3.1606027941427883,
+   "got": 3.1560138574385093,
+   "unit": "V",
+   "tol": 0.01,
+   "ok": true,
+   "err": 0.004588936704279067,
+   "derivation": "5(1−e⁻¹)"
+  },
+  {
+   "group": "05",
+   "name": "Discharging at 1 s",
+   "inputs": "from 5 V",
+   "expected": 1.8393972058572117,
+   "got": 1.8439861425615152,
+   "unit": "V",
+   "tol": 0.01,
+   "ok": true,
+   "err": 0.004588936704303492,
+   "derivation": "5e⁻¹"
+  },
+  {
+   "group": "05",
+   "name": "Error ratio when the step is halved",
+   "inputs": "5 ms → 2.5 ms",
+   "expected": 2,
+   "got": 1.997922292042481,
+   "unit": "",
+   "tol": 0.05,
+   "ok": true,
+   "err": 0.0020777079575189372,
+   "derivation": "first order: ratio 2"
+  },
+  {
+   "group": "06",
+   "name": "Stored energy",
+   "inputs": "3.7 V, 2 Ah",
+   "expected": 26640,
+   "got": 26640,
+   "unit": "J",
+   "tol": 0.001,
+   "ok": true,
+   "err": 0,
+   "derivation": "3.7·2 = 7.4 Wh"
+  },
+  {
+   "group": "06",
+   "name": "Input power",
+   "inputs": "2 W at 80%",
+   "expected": 2.5,
+   "got": 2.5000000149399995,
+   "unit": "W",
+   "tol": 0.001,
+   "ok": true,
+   "err": 1.4939999459784303e-8,
+   "derivation": "2/0.8"
+  },
+  {
+   "group": "06",
+   "name": "Runtime",
+   "inputs": "7.4 Wh / 2.5 W",
+   "expected": 10656,
+   "got": 10655.999936319748,
+   "unit": "s",
+   "tol": 0.001,
+   "ok": true,
+   "err": 0.00006368025242409203,
+   "derivation": "2.96 h"
+  },
+  {
+   "group": "06",
+   "name": "Charge left after 1 h",
+   "inputs": "constant 2.5 W",
+   "expected": 0.6621621621621622,
+   "got": 0.6621621601432572,
+   "unit": "",
+   "tol": 0.002,
+   "ok": true,
+   "err": 2.0189049321217567e-9,
+   "derivation": "1 − 1/2.96"
+  },
+  {
+   "group": "07",
+   "name": "Driven gear speed",
+   "inputs": "12T at +120 rpm → 36T",
+   "expected": -40,
+   "got": -39.99999999999999,
+   "unit": "rpm",
+   "tol": 0.001,
+   "ok": true,
+   "err": 7.105427357601002e-15,
+   "derivation": "−120·12/36"
+  },
+  {
+   "group": "07",
+   "name": "Output torque",
+   "inputs": "0.2 N·m, 90%",
+   "expected": 0.54,
+   "got": 0.5400000000000001,
+   "unit": "N·m",
+   "tol": 0.001,
+   "ok": true,
+   "err": 1.1102230246251565e-16,
+   "derivation": "0.2·3·0.9"
+  },
+  {
+   "group": "07",
+   "name": "Power ratio out/in",
+   "inputs": "",
+   "expected": 0.9,
+   "got": 0.9000000000000002,
+   "unit": "",
+   "tol": 0.001,
+   "ok": true,
+   "err": 2.220446049250313e-16,
+   "derivation": "efficiency"
+  },
+  {
+   "group": "07",
+   "name": "Wrong shaft distance",
+   "inputs": "30 mm instead of 24 mm",
+   "expected": 0,
+   "got": 0,
+   "unit": "rad/s",
+   "tol": 0.001,
+   "ok": true,
+   "err": 0,
+   "derivation": "teeth do not touch"
+  },
+  {
+   "group": "08",
+   "name": "Stall current",
+   "inputs": "6 V, 2 Ω",
+   "expected": 3,
+   "got": 3,
+   "unit": "A",
+   "tol": 0.001,
+   "ok": true,
+   "err": 0,
+   "derivation": "6/2"
+  },
+  {
+   "group": "08",
+   "name": "Stall torque",
+   "inputs": "K = 0.02",
+   "expected": 0.06,
+   "got": 0.06,
+   "unit": "N·m",
+   "tol": 0.001,
+   "ok": true,
+   "err": 0,
+   "derivation": "0.02·3"
+  },
+  {
+   "group": "08",
+   "name": "Current at 100 rad/s",
+   "inputs": "E = 2 V",
+   "expected": 2,
+   "got": 2,
+   "unit": "A",
+   "tol": 0.001,
+   "ok": true,
+   "err": 0,
+   "derivation": "(6−2)/2"
+  },
+  {
+   "group": "08",
+   "name": "Torque at 100 rad/s",
+   "inputs": "",
+   "expected": 0.04,
+   "got": 0.04,
+   "unit": "N·m",
+   "tol": 0.001,
+   "ok": true,
+   "err": 0,
+   "derivation": "0.02·2"
+  },
+  {
+   "group": "08",
+   "name": "Stall with 1 A limit",
+   "inputs": "",
+   "expected": 1,
+   "got": 1,
+   "unit": "A",
+   "tol": 0.001,
+   "ok": true,
+   "err": 0,
+   "derivation": "limited"
+  },
+  {
+   "group": "08",
+   "name": "Free speed with drag",
+   "inputs": "b = 10 µN·m·s",
+   "expected": 285.71428571428567,
+   "got": 285.7142857142853,
+   "unit": "rad/s",
+   "tol": 0.002,
+   "ok": true,
+   "err": 3.410605131648481e-13,
+   "derivation": "V·K/(K²+R·b)"
+  },
+  {
+   "group": "09",
+   "name": "Temperature at one time constant",
+   "inputs": "5 W, 4 K/W, 10 J/K, 25 °C",
+   "expected": 37.64241117657115,
+   "got": 37.63322375877323,
+   "unit": "°C",
+   "tol": 0.01,
+   "ok": true,
+   "err": 0.00918741779792498,
+   "derivation": "25+20(1−e⁻¹)"
+  },
+  {
+   "group": "09",
+   "name": "Settled temperature",
+   "inputs": "",
+   "expected": 45,
+   "got": 44.999993285841015,
+   "unit": "°C",
+   "tol": 0.001,
+   "ok": true,
+   "err": 0.000006714158985232643,
+   "derivation": "25+5·4"
+  },
+  {
+   "group": "09",
+   "name": "Error ratio when the step is halved",
+   "inputs": "1 s → 0.5 s",
+   "expected": 2,
+   "got": 1.9897223002208928,
+   "unit": "",
+   "tol": 0.05,
+   "ok": true,
+   "err": 0.010277699779107197,
+   "derivation": "2"
+  },
+  {
+   "group": "09",
+   "name": "Cooling, 40 s after power is removed",
+   "inputs": "from 45 °C",
+   "expected": 32.35758882342885,
+   "got": 32.366773768133896,
+   "unit": "°C",
+   "tol": 0.01,
+   "ok": true,
+   "err": 0.009184944705047826,
+   "derivation": "25+20e⁻¹"
+  },
+  {
+   "group": "10",
+   "name": "Hysteresis sequence",
+   "inputs": "34 38 40 38 35 36 °C; on ≥ 40, off ≤ 35",
+   "expected": "off off on on off off",
+   "got": "off off on on off off",
+   "unit": "",
+   "tol": 0.001,
+   "ok": true,
+   "err": null,
+   "derivation": "state holds inside the gap"
+  },
+  {
+   "group": "10",
+   "name": "Same, saved and restored at step 4",
+   "inputs": "state file restored into a new run",
+   "expected": "off off on on off off",
+   "got": "off off on on off off",
+   "unit": "",
+   "tol": 0.001,
+   "ok": true,
+   "err": null,
+   "derivation": "identical"
+  },
+  {
+   "group": "11",
+   "name": "Image distance",
+   "inputs": "f 50 mm, object 150 mm",
+   "expected": 0.075,
+   "got": 0.07500000000000001,
+   "unit": "m",
+   "tol": 0.001,
+   "ok": true,
+   "err": 1.3877787807814457e-17,
+   "derivation": "1/(1/50−1/150)"
+  },
+  {
+   "group": "11",
+   "name": "Magnification",
+   "inputs": "",
+   "expected": -0.5,
+   "got": -0.5000000000000001,
+   "unit": "",
+   "tol": 0.001,
+   "ok": true,
+   "err": 1.1102230246251565e-16,
+   "derivation": "−75/150"
+  },
+  {
+   "group": "11",
+   "name": "Object at the focal distance",
+   "inputs": "50 mm",
+   "expected": null,
+   "got": null,
+   "unit": "m",
+   "tol": 0.001,
+   "ok": true,
+   "err": null,
+   "derivation": "no finite image plane"
+  },
+  {
+   "group": "11",
+   "name": "Focal case is flagged",
+   "inputs": "",
+   "expected": "yes",
+   "got": "yes",
+   "unit": "",
+   "tol": 0.001,
+   "ok": true,
+   "err": null,
+   "derivation": "warning text"
+  },
+  {
+   "group": "12",
+   "name": "Volume after 10 s",
+   "inputs": "2 L, +0.3, −0.1 L/s",
+   "expected": 0.004,
+   "got": 0.003999999999999852,
+   "unit": "m³",
+   "tol": 0.001,
+   "ok": true,
+   "err": 1.48318857196017e-16,
+   "derivation": "2+0.2·10"
+  },
+  {
+   "group": "12",
+   "name": "Overflow: held",
+   "inputs": "capacity 3 L",
+   "expected": 0.003,
+   "got": 0.003,
+   "unit": "m³",
+   "tol": 0.001,
+   "ok": true,
+   "err": 0,
+   "derivation": "capped"
+  },
+  {
+   "group": "12",
+   "name": "Overflow: spilled",
+   "inputs": "",
+   "expected": 0.001,
+   "got": 0.0009999999999998318,
+   "unit": "m³",
+   "tol": 0.001,
+   "ok": true,
+   "err": 1.682681771697503e-16,
+   "derivation": "4−3"
+  },
+  {
+   "group": "12",
+   "name": "Empty",
+   "inputs": "2 L drained at 0.5 L/s",
+   "expected": 0,
+   "got": 0,
+   "unit": "m³",
+   "tol": 0.001,
+   "ok": true,
+   "err": 0,
+   "derivation": "stops at zero"
+  },
+  {
+   "group": "13",
+   "name": "1 inch",
+   "inputs": "1 in",
+   "expected": 25.4,
+   "got": 25.4,
+   "unit": "mm",
+   "tol": 1e-12,
+   "ok": true,
+   "err": 0,
+   "derivation": "25.4 mm"
+  },
+  {
+   "group": "13",
+   "name": "Cube volume",
+   "inputs": "10 mm",
+   "expected": 1000,
+   "got": 1000.0000000000001,
+   "unit": "mm³",
+   "tol": 0.000001,
+   "ok": true,
+   "err": 1.1368683772161603e-13,
+   "derivation": "1 cm³"
+  },
+  {
+   "group": "13",
+   "name": "Cube mass",
+   "inputs": "2.7 g/cm³",
+   "expected": 0.0027,
+   "got": 0.0027000000000000006,
+   "unit": "kg",
+   "tol": 0.000001,
+   "ok": true,
+   "err": 4.336808689942018e-19,
+   "derivation": "2.7 g"
+  },
+  {
+   "group": "13",
+   "name": "Volume with a 4 mm through-hole",
+   "inputs": "",
+   "expected": 874.3362938564082,
+   "got": 875.1421984933252,
+   "unit": "mm³",
+   "tol": 0.002,
+   "ok": true,
+   "err": 0.8059046369169209,
+   "derivation": "1000 − π·2²·10"
+  },
+  {
+   "group": "13",
+   "name": "Display rounding",
+   "inputs": "9.0909 mA",
+   "expected": "9.091 mA",
+   "got": "9.091 mA",
+   "unit": "",
+   "tol": 0.001,
+   "ok": true,
+   "err": null,
+   "derivation": "4 significant digits"
+  },
+  {
+   "group": "14",
+   "name": "Ideal source short",
+   "inputs": "",
+   "expected": "handled",
+   "got": "handled",
+   "unit": "",
+   "tol": 0.001,
+   "ok": true,
+   "err": null,
+   "derivation": "specific recoverable status"
+  },
+  {
+   "group": "14",
+   "name": "Contradictory ideal sources",
+   "inputs": "",
+   "expected": "handled",
+   "got": "handled",
+   "unit": "",
+   "tol": 0.001,
+   "ok": true,
+   "err": null,
+   "derivation": "specific recoverable status"
+  },
+  {
+   "group": "14",
+   "name": "Floating probe",
+   "inputs": "",
+   "expected": "handled",
+   "got": "handled",
+   "unit": "",
+   "tol": 0.001,
+   "ok": true,
+   "err": null,
+   "derivation": "specific recoverable status"
+  },
+  {
+   "group": "14",
+   "name": "Missing ground reference",
+   "inputs": "",
+   "expected": "handled",
+   "got": "handled",
+   "unit": "",
+   "tol": 0.001,
+   "ok": true,
+   "err": null,
+   "derivation": "specific recoverable status"
+  },
+  {
+   "group": "14",
+   "name": "Incompatible ports",
+   "inputs": "",
+   "expected": "handled",
+   "got": "handled",
+   "unit": "",
+   "tol": 0.001,
+   "ok": true,
+   "err": null,
+   "derivation": "specific recoverable status"
+  },
+  {
+   "group": "14",
+   "name": "Cyclic containment",
+   "inputs": "",
+   "expected": "handled",
+   "got": "handled",
+   "unit": "",
+   "tol": 0.001,
+   "ok": true,
+   "err": null,
+   "derivation": "specific recoverable status"
+  },
+  {
+   "group": "14",
+   "name": "Impossible mate",
+   "inputs": "",
+   "expected": "handled",
+   "got": "handled",
+   "unit": "",
+   "tol": 0.001,
+   "ok": true,
+   "err": null,
+   "derivation": "specific recoverable status"
+  },
+  {
+   "group": "14",
+   "name": "Invalid mesh",
+   "inputs": "",
+   "expected": "handled",
+   "got": "handled",
+   "unit": "",
+   "tol": 0.001,
+   "ok": true,
+   "err": null,
+   "derivation": "specific recoverable status"
+  },
+  {
+   "group": "14",
+   "name": "Zero resistance",
+   "inputs": "",
+   "expected": "handled",
+   "got": "handled",
+   "unit": "",
+   "tol": 0.001,
+   "ok": true,
+   "err": null,
+   "derivation": "specific recoverable status"
+  },
+  {
+   "group": "14",
+   "name": "Zero resistance across a source",
+   "inputs": "",
+   "expected": "handled",
+   "got": "handled",
+   "unit": "",
+   "tol": 0.001,
+   "ok": true,
+   "err": null,
+   "derivation": "specific recoverable status"
+  },
+  {
+   "group": "14",
+   "name": "Missing data",
+   "inputs": "",
+   "expected": "handled",
+   "got": "handled",
+   "unit": "",
+   "tol": 0.001,
+   "ok": true,
+   "err": null,
+   "derivation": "specific recoverable status"
+  },
+  {
+   "group": "14",
+   "name": "Non-convergence",
+   "inputs": "",
+   "expected": "handled",
+   "got": "handled",
+   "unit": "",
+   "tol": 0.001,
+   "ok": true,
+   "err": null,
+   "derivation": "specific recoverable status"
+  },
+  {
+   "group": "14",
+   "name": "Late worker reply",
+   "inputs": "",
+   "expected": "handled",
+   "got": "handled",
+   "unit": "",
+   "tol": 0.001,
+   "ok": true,
+   "err": null,
+   "derivation": "specific recoverable status"
+  },
+  {
+   "group": "14",
+   "name": "Non-finite input",
+   "inputs": "",
+   "expected": "handled",
+   "got": "handled",
+   "unit": "",
+   "tol": 0.001,
+   "ok": true,
+   "err": null,
+   "derivation": "specific recoverable status"
+  },
+  {
+   "group": "14",
+   "name": "Below absolute zero",
+   "inputs": "",
+   "expected": "handled",
+   "got": "handled",
+   "unit": "",
+   "tol": 0.001,
+   "ok": true,
+   "err": null,
+   "derivation": "specific recoverable status"
+  },
+  {
+   "group": "14",
+   "name": "NaN in a file",
+   "inputs": "",
+   "expected": "handled",
+   "got": "handled",
+   "unit": "",
+   "tol": 0.001,
+   "ok": true,
+   "err": null,
+   "derivation": "specific recoverable status"
+  }
+ ],
+ "spice": [
+  {
+   "case": "two-source-ladder",
+   "q": "v(b)",
+   "spice": 6.150272,
+   "app": 6.150272011541705,
+   "err": 1.876616917273393e-9,
+   "ok": true,
+   "mode": "live"
+  },
+  {
+   "case": "two-source-ladder",
+   "q": "v(c)",
+   "spice": 4.765161,
+   "app": 4.7651613062918905,
+   "err": 6.427734351834693e-8,
+   "ok": true,
+   "mode": "live"
+  },
+  {
+   "case": "two-source-ladder",
+   "q": "i(v1)",
+   "spice": -0.0124462,
+   "app": -0.012446229762677225,
+   "err": 0.000002391306360619479,
+   "ok": true,
+   "mode": "live"
+  },
+  {
+   "case": "two-source-ladder",
+   "q": "i(v2)",
+   "spice": -0.000711632,
+   "app": -0.0007116324051760891,
+   "err": 5.693618177338063e-7,
+   "ok": true,
+   "mode": "live"
+  },
+  {
+   "case": "wheatstone-bridge",
+   "q": "v(b)",
+   "spice": 5.563107,
+   "app": 5.563106796116505,
+   "err": 3.664921328599259e-8,
+   "ok": true,
+   "mode": "live"
+  },
+  {
+   "case": "wheatstone-bridge",
+   "q": "v(c)",
+   "spice": 5.220874,
+   "app": 5.220873786407767,
+   "err": 4.091120254533493e-8,
+   "ok": true,
+   "mode": "live"
+  },
+  {
+   "case": "wheatstone-bridge",
+   "q": "i(v1)",
+   "spice": -0.0660922,
+   "app": -0.06609223300970873,
+   "err": 4.994493863167656e-7,
+   "ok": true,
+   "mode": "live"
+  },
+  {
+   "case": "exponential-diode",
+   "q": "v(b)",
+   "spice": 0.6504632,
+   "app": 0.6504630890921438,
+   "err": 1.7050596595202494e-7,
+   "ok": true,
+   "mode": "live"
+  },
+  {
+   "case": "exponential-diode",
+   "q": "i(v1)",
+   "spice": -0.00434954,
+   "app": -0.004349536910907856,
+   "err": 7.102112277483559e-7,
+   "ok": true,
+   "mode": "live"
+  },
+  {
+   "case": "rc-charge",
+   "q": "vend",
+   "spice": 3.160419,
+   "app": 3.158764928236782,
+   "err": 0.0005233710350489289,
+   "ok": true,
+   "mode": "live"
+  },
+  {
+   "case": "rl-rise",
+   "q": "iend",
+   "spice": 0.3160419,
+   "app": 0.3158764928236774,
+   "err": 0.0005233710350512826,
+   "ok": true,
+   "mode": "live"
+  }
+ ],
+ "tests": [
+  "fourteen numerical fixture groups group 01",
+  "fourteen numerical fixture groups group 02",
+  "fourteen numerical fixture groups group 03",
+  "fourteen numerical fixture groups group 04",
+  "fourteen numerical fixture groups group 05",
+  "fourteen numerical fixture groups group 06",
+  "fourteen numerical fixture groups group 07",
+  "fourteen numerical fixture groups group 08",
+  "fourteen numerical fixture groups group 09",
+  "fourteen numerical fixture groups group 10",
+  "fourteen numerical fixture groups group 11",
+  "fourteen numerical fixture groups group 12",
+  "fourteen numerical fixture groups group 13",
+  "fourteen numerical fixture groups group 14",
+  "a constant-power load with no supply is off behind an open switch, and the rest of the circuit still solves",
+  "a constant-power load with no supply runs when the switch closes",
+  "a constant-power load with no supply stays off when only a bleed resistor reaches it",
+  "randomised circuits against an independent nodal solution 60 networks agree, balance power and obey Kirchhoff",
+  "randomised circuits against an independent nodal solution part names, ids and insertion order do not change results",
+  "randomised circuits against an independent nodal solution reversing every source reverses every current",
+  "deliberate mutations are detected (never part of the shipping build) wrong sign, missing wire and wrong unit are all caught",
+  "conservation in coupled models a motor turns electrical power into heat plus mechanical power",
+  "conservation in coupled models water is conserved between tanks, pump and spill",
+  "conservation in coupled models the same run gives the same answer whatever the frame rate",
+  "conservation in coupled models mesh detail does not change a calculated result",
+  "ngspice agrees on five circuits"
+ ],
+ "seconds": 36.6,
+ "pass": true
+}

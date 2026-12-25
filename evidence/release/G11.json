@@ -1,0 +1,228 @@
+{
+ "gate": "G11",
+ "target": "linux",
+ "build": "aa8958ef19d7",
+ "at": "2026-12-25T07:12:49.698Z",
+ "checks": [
+  {
+   "name": "io: every test passes",
+   "pass": true,
+   "seen": "11 of 11"
+  },
+  {
+   "name": "A GLB shows its size and its three named parts before it is added",
+   "pass": true,
+   "seen": "Import case.glb Unit in the file mm cm m in ft Up in the file z (most CAD) y (most GLB files) Place In the middle of the bench Material Aluminium 6061 Anodised aluminium, graphite Anodised aluminium, pale blue Anodised aluminium, black Stainless steel Blackene"
+  },
+  {
+   "name": "and keeps its groups",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "It reports closed solids",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "An STL without a unit says so and shows the size as a guess",
+   "pass": true,
+   "seen": "Import plate.stl Unit in the file mm cm m in ft Up in the file z (most CAD) y (most GLB files) Place In the middle of the bench Material Aluminium 6061 Anodised aluminium, graphite Anodised aluminium, pale blue Anodised aluminium, black Stainless steel Blackened steel Brass Copper Gold plating on co"
+  },
+  {
+   "name": "Choosing inches rescales it, beside a coin",
+   "pass": true,
+   "seen": [
+    50.8,
+    25.4,
+    6.35
+   ]
+  },
+  {
+   "name": "Four imported parts are in the project, with their shapes inside the file",
+   "pass": true,
+   "seen": "Lid, plate, Tray, Knob"
+  },
+  {
+   "name": "The plate has a port that you gave it",
+   "pass": true,
+   "seen": "[{\"at\":[0,0,0],\"id\":\"t1\",\"kind\":\"elec\",\"name\":\"Ground lug\",\"role\":\"pas\"}]"
+  },
+  {
+   "name": "and the port takes a wire",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "Two parts became one reusable part, used twice",
+   "pass": true,
+   "seen": "Sense plate, Sense plate 2"
+  },
+  {
+   "name": "A pack that is unsafe is refused with its reason",
+   "pass": true,
+   "seen": "Part packs This file cannot be installed \"scripts\" is not part of the pack format. Remove it. Packs cannot carry scripts or plugins. Back"
+  },
+  {
+   "name": "A pack that is broken is refused with its reason",
+   "pass": true,
+   "seen": "Part packs This file cannot be installed This is not valid JSON. Expected ',' or '}' after property value in JSON at position 900 (line 1 column 901) Back"
+  },
+  {
+   "name": "A pack that is heavy is refused with its reason",
+   "pass": true,
+   "seen": "Part packs This file cannot be installed Material \"nitinol\": density must be in kg/m³, between 0 and 30000. For example, aluminium is 2700. Back"
+  },
+  {
+   "name": "The example pack runs its own tests first",
+   "pass": true,
+   "seen": "Part packs Shape-memory actuators Adds a wire that pulls when it is heated. Shows every feature of the pack format. 1 parts, 1 devices. By Workbench example. License CC0-1.0. Its own tests, run just now Shape-memory puller: The wire contracts within a minute B"
+  },
+  {
+   "name": "Its part is now in the library",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "native is written",
+   "pass": true,
+   "seen": "26372 bytes"
+  },
+  {
+   "name": "glb is written",
+   "pass": true,
+   "seen": "917556 bytes"
+  },
+  {
+   "name": "stl is written",
+   "pass": true,
+   "seen": "664984 bytes"
+  },
+  {
+   "name": "bom is written",
+   "pass": true,
+   "seen": "940 bytes"
+  },
+  {
+   "name": "guide is written",
+   "pass": true,
+   "seen": "427965 bytes"
+  },
+  {
+   "name": "png is written",
+   "pass": true,
+   "seen": "8361261 bytes"
+  },
+  {
+   "name": "A separate reader finds the same size in the GLB and the STL",
+   "pass": true,
+   "seen": {
+    "glb": [
+     158.5,
+     23.965,
+     40.147
+    ],
+    "stl": [
+     158.5,
+     23.965,
+     40.147
+    ]
+   }
+  },
+  {
+   "name": "The GLB names every part and points at nothing outside",
+   "pass": true,
+   "seen": "7 names for 7 parts, 13298 triangles"
+  },
+  {
+   "name": "It comes back in at the size it left",
+   "pass": true,
+   "seen": [
+    158.5,
+    23.96,
+    40.15
+   ]
+  },
+  {
+   "name": "The parts list has every definition once per setting, the quantities add up, and no cell starts a formula",
+   "pass": true,
+   "seen": "﻿Part,Definition,Family,Quantity,Settings,Mass each (g),Price each,Currency,Price date,Basis\r / LED,led@1,Components,1,\"Forward drop 2 V, Dynamic resistance 0 Ω, Rated current 30 mA, Light per amp 100\",0.20982,0.12,USD,2026-01-15,teaching\r / Resistor,resistor@1,Components,1,\"Resistance 47 Ω, Power rating 0.25 W\",0.19673,0.05,USD,2026-01-15,teaching\r"
+  },
+  {
+   "name": "The guide is one page without scripts or outside links",
+   "pass": true,
+   "seen": "427961 characters"
+  },
+  {
+   "name": "The picture is 2560 wide",
+   "pass": true,
+   "seen": [
+    2560,
+    2423
+   ]
+  },
+  {
+   "name": "No errors in the app log",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "No request left the program",
+   "pass": true,
+   "seen": ""
+  }
+ ],
+ "shots": [
+  "evidence/gates/linux/shots/G11-1-glb.png",
+  "evidence/gates/linux/shots/G11-2-stl.png",
+  "evidence/gates/linux/shots/G11-3-port.png",
+  "evidence/gates/linux/shots/G11-4-assembly.png",
+  "evidence/gates/linux/shots/G11-5-refused.png",
+  "evidence/gates/linux/shots/G11-6-pack.png"
+ ],
+ "notes": [],
+ "tests": [
+  "geometry exchange GLB keeps names and sizes through this reader and through three.js",
+  "geometry exchange STL has the right size and a mirrored part keeps its outside",
+  "geometry exchange repairs an inside-out cube, reports a hole, and splits loose pieces",
+  "geometry exchange refuses damaged or linked files with a reason",
+  "geometry exchange spreadsheet cells cannot run",
+  "schematic a crossing is not a junction and nets match the solver",
+  "schematic netlist lists what it leaves out",
+  "schematic wire paths start and end on their ports",
+  "packs the shipped example is current, valid, and tested",
+  "packs bad packs say what to fix and install nothing",
+  "a reusable assembly survives save and open, and a loop is refused"
+ ],
+ "exported": {
+  "glb": {
+   "names": [
+    "Tube body",
+    "Rear cell",
+    "Front cell",
+    "Slide switch",
+    "Resistor",
+    "LED",
+    "Tail contact"
+   ],
+   "tris": 13298,
+   "size": [
+    0.1585,
+    0.04014708518981935,
+    0.023964801788330083
+   ],
+   "outside": []
+  },
+  "stl": {
+   "n": 13298,
+   "size": [
+    158.5,
+    23.964801788330078,
+    40.147085189819336
+   ],
+   "vol": 32275.33123300621
+  }
+ },
+ "seconds": 103,
+ "pass": true
+}

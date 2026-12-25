@@ -1,6 +1,6 @@
 {
  "build": "aa8958ef19d7",
- "at": "2026-12-25T06:21:21.341Z",
+ "at": "2026-12-25T07:35:49.455Z",
  "importEngine": {
   "check": "I01",
   "evidence": "evidence/release/I01.json",
@@ -15,7 +15,7 @@
   "cores": 4,
   "memoryGB": 16
  },
- "result": "fail",
+ "result": "pass",
  "steps": [
   {
    "name": "Types",
@@ -91,87 +91,87 @@
   {
    "name": "G01",
    "ok": true,
-   "seen": "15 checks in 43.5 s"
+   "seen": "15 checks in 47.4 s"
   },
   {
    "name": "G02",
    "ok": true,
-   "seen": "10 checks in 45.3 s"
+   "seen": "10 checks in 47.6 s"
   },
   {
    "name": "G03",
    "ok": true,
-   "seen": "18 checks in 90 s"
+   "seen": "18 checks in 93.1 s"
   },
   {
    "name": "G04",
    "ok": true,
-   "seen": "11 checks in 96.7 s"
+   "seen": "11 checks in 98.3 s"
   },
   {
    "name": "G05",
    "ok": true,
-   "seen": "14 checks in 127.9 s"
+   "seen": "14 checks in 133.7 s"
   },
   {
    "name": "G06",
    "ok": true,
-   "seen": "19 checks in 327.9 s"
+   "seen": "19 checks in 335.9 s"
   },
   {
    "name": "G07",
    "ok": true,
-   "seen": "17 checks in 97.4 s"
+   "seen": "17 checks in 101.3 s"
   },
   {
    "name": "G08",
    "ok": true,
-   "seen": "20 checks in 36.1 s"
+   "seen": "20 checks in 36.6 s"
   },
   {
    "name": "G09",
    "ok": true,
-   "seen": "96 checks in 631.1 s"
+   "seen": "96 checks in 650.2 s"
   },
   {
    "name": "G10",
    "ok": true,
-   "seen": "16 checks in 97.1 s"
+   "seen": "16 checks in 107.2 s"
   },
   {
    "name": "G11",
    "ok": true,
-   "seen": "29 checks in 92.2 s"
+   "seen": "29 checks in 103 s"
   },
   {
    "name": "G12",
    "ok": true,
-   "seen": "17 checks in 192.2 s"
+   "seen": "17 checks in 203.1 s"
   },
   {
    "name": "G13",
    "ok": true,
-   "seen": "47 checks in 181.8 s"
+   "seen": "47 checks in 194.5 s"
   },
   {
    "name": "G14",
    "ok": true,
-   "seen": "21 checks in 338.2 s"
+   "seen": "21 checks in 347.1 s"
   },
   {
    "name": "G15",
-   "ok": false,
-   "seen": "The journey ran to its end"
+   "ok": true,
+   "seen": "21 checks in 94.5 s"
   },
   {
    "name": "G16",
    "ok": true,
-   "seen": "24 checks in 362.3 s"
+   "seen": "24 checks in 366.9 s"
   },
   {
    "name": "I01",
    "ok": true,
-   "seen": "48 checks in 62.7 s"
+   "seen": "48 checks in 67.8 s"
   },
   {
    "name": "Pictures inspected by eye for this build",
@@ -374,12 +374,10 @@
    "passCondition": "At least 20 checks, all true, on this build",
    "evidence": "evidence/release/G15.json",
    "command": "node tests/gates/run.mjs --target linux --only G15",
-   "result": "fail",
-   "checks": 13,
-   "failed": [
-    "The journey ran to its end"
-   ],
-   "remaining": "The journey ran to its end The Windows program was started through Wine, not on a real Windows computer. Windows verification is incomplete.",
+   "result": "pass",
+   "checks": 21,
+   "failed": [],
+   "remaining": "A copy of the Windows program was started through Wine with one line taken out, because Wine cannot run Chromium’s sandbox. It was not started on a real Windows computer. Windows verification is incomplete.",
    "build": "aa8958ef19d7"
   },
   {

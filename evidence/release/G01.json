@@ -1,0 +1,94 @@
+{
+ "gate": "G01",
+ "target": "linux",
+ "build": "aa8958ef19d7",
+ "at": "2026-12-25T06:45:14.059Z",
+ "checks": [
+  {
+   "name": "First view is on screen",
+   "pass": true,
+   "seen": "5.5 s from start, software drawing"
+  },
+  {
+   "name": "The address is the program itself",
+   "pass": true,
+   "seen": "app://workbench/index.html"
+  },
+  {
+   "name": "The page has no Node access",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "The internet cannot be reached from the page",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "and the refusal comes from the program’s own policy",
+   "pass": true,
+   "seen": "Connecting to 'https://example.com/' violates the following Content Security Policy directive: \"connect-src 'self' blob: data:\". The action has been blocked."
+  },
+  {
+   "name": "The bench is a live 3D canvas",
+   "pass": true,
+   "seen": {
+    "w": 1308,
+    "h": 689
+   }
+  },
+  {
+   "name": "A click on the phone picks a part",
+   "pass": true,
+   "seen": "Back glass · Phone study (iPhone 15) Installed Accessible Secured Plugged in Take out Reve"
+  },
+  {
+   "name": "Dragging turns the view",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "A new project is written to disk",
+   "pass": true,
+   "seen": "p-l3v645em.workbench.json"
+  },
+  {
+   "name": "No errors in the app log",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "No request left the program",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "The window closes by itself",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "The project opens again with its parts",
+   "pass": true,
+   "seen": "This project Parts (2) Resistor Resistor 2 Saved viewpoints (0)"
+  },
+  {
+   "name": "No errors in the app log",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "No request left the program",
+   "pass": true,
+   "seen": ""
+  }
+ ],
+ "shots": [
+  "evidence/gates/linux/shots/G01-1-first.png",
+  "evidence/gates/linux/shots/G01-2-picked.png",
+  "evidence/gates/linux/shots/G01-3-reopened.png"
+ ],
+ "notes": [],
+ "seconds": 47.4,
+ "pass": true
+}

@@ -1,0 +1,105 @@
+{
+ "gate": "G05",
+ "target": "linux",
+ "build": "aa8958ef19d7",
+ "at": "2026-12-25T06:50:02.244Z",
+ "checks": [
+  {
+   "name": "Built from an empty bench, not from a device",
+   "pass": true,
+   "seen": "5 parts, 5 wires, source none"
+  },
+  {
+   "name": "The meter agrees with Ohm’s law",
+   "pass": true,
+   "seen": {
+    "seen": 0.003481818181818182,
+    "expected": 0.0034820000000000003,
+    "within": 0.00006964
+   }
+  },
+  {
+   "name": "Less resistance, more current",
+   "pass": true,
+   "seen": "3.48 mA at 330 Ω, 24.31 mA at 47 Ω"
+  },
+  {
+   "name": "Ohm’s law still holds after the change",
+   "pass": true,
+   "seen": {
+    "seen": 0.02429787234042553,
+    "expected": 0.02431,
+    "within": 0.0004862
+   }
+  },
+  {
+   "name": "Reversed, the LED blocks and stays dark",
+   "pass": true,
+   "seen": "-3.15e-9 A"
+  },
+  {
+   "name": "Turned back, it works as before",
+   "pass": true,
+   "seen": {
+    "seen": 0.02431,
+    "expected": 0.02431,
+    "within": 0.00002431
+   }
+  },
+  {
+   "name": "The enclosure starts from the real sizes of the parts",
+   "pass": true,
+   "seen": "Around 5 parts, 169 × 14.2 × 28 mm in total Walls Wall thickness Clearance Corner radius Lid thickness Material Aluminium 6061 Anodised aluminium, graphite Anodised aluminium, pale blue Anodised alumi"
+  },
+  {
+   "name": "The housing is part of the device",
+   "pass": true,
+   "seen": "My box, base, My box, lid"
+  },
+  {
+   "name": "It is kept as a device",
+   "pass": true,
+   "seen": "preset"
+  },
+  {
+   "name": "No errors in the app log",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "No request left the program",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "Opened again in a new run, its lid comes off",
+   "pass": true,
+   "seen": "Tray 1 Checks Graph Instruments Timing Tests History Ready Next valid step Put everything back 1 part. Click a part to see its seat. Drag it onto the view, or p"
+  },
+  {
+   "name": "No errors in the app log",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "No request left the program",
+   "pass": true,
+   "seen": ""
+  }
+ ],
+ "shots": [
+  "evidence/gates/linux/shots/G05-1-meter.png",
+  "evidence/gates/linux/shots/G05-2-reversed.png",
+  "evidence/gates/linux/shots/G05-3-enclosure.png",
+  "evidence/gates/linux/shots/G05-4-boxed.png",
+  "evidence/gates/linux/shots/G05-5-opened.png"
+ ],
+ "notes": [
+  "LED readings: Current 3.482 mA Voltage 2 V Power 6.963 mW Light output 0.3482 lm",
+  "Checks say: Tray Checks Graph Instruments Timing Tests History Running 27.4 s Assembly (complete) Nothing loose, missing or open. Electrical and running LED: is connected backwards. It blocks the current and stays dark. 5 nets. Current balance error 18 nA. Power balance e",
+  "Switch settings: Toggle switch · Energy Installed Accessible Tethered Take out Reveal Why blocked? Trace What does this do? Opens or closes a circuit by hand. It has a working model here. Mass 2.909 g, from its volume and material. Live readings Run 19, 47 s Current 24.31 mA Settings Position Closed (on) Open (off) Contact resistance Rated current Connected to Electrical a to AA alkaline cell 2, output + Disconnect Electrical b to Resistor, a Disconnect Turn around (swap its two ends) What if it fails? Size and ",
+  "Before the lid: My box, lid is blocked My box, lid is blocked by Lid snap fit. A clip still holds My box, lid. Lid snap fit A clip still holds My box, lid. Release it. Tool: Fingers. Show first blocker Show me all st"
+ ],
+ "seconds": 133.7,
+ "pass": true
+}

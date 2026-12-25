@@ -1,0 +1,122 @@
+{
+ "gate": "G10",
+ "target": "linux",
+ "build": "aa8958ef19d7",
+ "at": "2026-12-25T07:11:01.987Z",
+ "checks": [
+  {
+   "name": "learn: every test passes",
+   "pass": true,
+   "seen": "22 of 22"
+  },
+  {
+   "name": "Eight lessons and six mysteries are listed",
+   "pass": true,
+   "seen": "A circuit needs a way back, What a resistor decides, Side by side or in a row, Power is not energy, Trading speed for turning force, Measure, decide, act, Where the heat goes, It fits. Does it work?, Why a lens has to move, The dark flashlight, The phone that seems dead, Camera with no picture, The fan that never starts, The rover that only turns, No sound, The tank runs dry, The server that does not answer, Black screen, warm fan"
+  },
+  {
+   "name": "The prediction is compared with a measurement",
+   "pass": true,
+   "seen": "Before 24.31 mA After 0 mA You expected: It stays the same, because + is still connected. Measured: It stops completely. The idea to check is “current is used up at the LED”. It is not used up. It pas"
+  },
+  {
+   "name": "The lesson goes through its stages",
+   "pass": true,
+   "seen": "What is it? > Why is it here? > How does it work? > Predict > Review"
+  },
+  {
+   "name": "It ends with three notes",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "The transfer exercise uses a setup the lesson did not show",
+   "pass": true,
+   "seen": "Before 386.5 mA After 0 mA You expected: It stays the same. Measured: It stops. Count complete loops, not connected wires. It does not matter which side is open"
+  },
+  {
+   "name": "A right answer in the new situation completes it",
+   "pass": true,
+   "seen": "3 tries"
+  },
+  {
+   "name": "It is marked as shown",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "The fault is hidden",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "Checks do not give it away",
+   "pass": true,
+   "seen": "Tray Checks Graph Instruments Timing Tests History Paused 100 ms Assembly (complete) Nothing loose, missing or open. Electrical and running Warnings are hidden "
+  },
+  {
+   "name": "Measurements narrow the causes to one",
+   "pass": true,
+   "seen": "16 > 2 > 1: Rear cell: Flat battery"
+  },
+  {
+   "name": "An unrepaired device fails the check",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "The right repair passes",
+   "pass": true,
+   "seen": "uments Hint Check my repair What you have measured (2) LED: Voltage1.58 V Rear cell: Terminal voltage1 mV Repaired. The LED is lit A voltage across an open switch or wire shows where the loop is broken. 2 measurements, 3 hints. Close Same device, another fault"
+  },
+  {
+   "name": "Progress is still there after a restart",
+   "pass": true,
+   "seen": "Learn Lessons (9) A circuit needs a way back Closed loops. Shown in a new situation What a resistor decides Resistance Side by side or in a row Series and parallel Power is not energy Power versus ene"
+  },
+  {
+   "name": "No errors in the app log",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "No request left the program",
+   "pass": true,
+   "seen": ""
+  }
+ ],
+ "shots": [
+  "evidence/gates/linux/shots/G10-1-lesson.png",
+  "evidence/gates/linux/shots/G10-2-how.png",
+  "evidence/gates/linux/shots/G10-3-measured.png",
+  "evidence/gates/linux/shots/G10-4-mystery.png",
+  "evidence/gates/linux/shots/G10-5-repaired.png"
+ ],
+ "notes": [],
+ "tests": [
+  "lessons there are at least eight and they cover the required ideas",
+  "lessons loop",
+  "lessons resistance",
+  "lessons parallel",
+  "lessons energy",
+  "lessons gears",
+  "lessons feedback",
+  "lessons heat",
+  "lessons fit",
+  "lessons focus",
+  "mysteries there are at least six",
+  "mysteries dark-light",
+  "mysteries dead-phone",
+  "mysteries blind-camera",
+  "mysteries hot-plate",
+  "mysteries veering-rover",
+  "mysteries silent-speaker",
+  "mysteries empty-tank",
+  "mysteries lost-packets",
+  "mysteries black-laptop",
+  "review schedule moves through 1, 3, 7 and 30 days and falls back after a wrong answer",
+  "model cards are complete"
+ ],
+ "seconds": 107.2,
+ "pass": true
+}

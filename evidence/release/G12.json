@@ -1,0 +1,129 @@
+{
+ "gate": "G12",
+ "target": "linux",
+ "build": "aa8958ef19d7",
+ "at": "2026-12-25T07:14:33.173Z",
+ "checks": [
+  {
+   "name": "preserve, files: every test passes",
+   "pass": true,
+   "seen": "23 of 23"
+  },
+  {
+   "name": "The edits changed the project",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "At least 100 edits undo to exactly the first state",
+   "pass": true,
+   "seen": "111 undone"
+  },
+  {
+   "name": "and redo to exactly the last",
+   "pass": true,
+   "seen": "111 redone"
+  },
+  {
+   "name": "Switching away from a project you never named keeps it",
+   "pass": true,
+   "seen": "Projects New Open file Save a copy Your projects (2) Untitled project Just now Undo test é 机 Just now Devices to take apart (18) iPhone 15 reference study Reference study Studio Phone Working device P"
+  },
+  {
+   "name": "with its part",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "Every file is whole after the kill",
+   "pass": true,
+   "seen": 2
+  },
+  {
+   "name": "The last edit is there after a kill",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "A backup exists",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "A damaged file opens from its backup and says so",
+   "pass": true,
+   "seen": " This is the backup from 12/25/2026, 7:15:49 AM."
+  },
+  {
+   "name": "A newer format is refused, naming both versions",
+   "pass": true,
+   "seen": "This project was saved by a newer version (format 99). This app reads up to format 3."
+  },
+  {
+   "name": "and its file is not changed",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "An older format opens and says what was converted",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "A missing part becomes a named placeholder",
+   "pass": true,
+   "seen": " A placeholder box stands in."
+  },
+  {
+   "name": "A copied profile opens in a new place with every project",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "No errors in the app log",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "No request left the program",
+   "pass": true,
+   "seen": ""
+  }
+ ],
+ "shots": [
+  "evidence/gates/linux/shots/G12-1-recovered.png",
+  "evidence/gates/linux/shots/G12-2-placeholder.png"
+ ],
+ "notes": [
+  "Profile folder: wb g12 Проект 机器 ü 4STsB5",
+  "111 rows in the history list after 111 edits",
+  "The program was killed right after an edit."
+ ],
+ "tests": [
+  "files on disk a save that stops during write leaves the last good file whole",
+  "files on disk a save that stops during sync leaves the last good file whole",
+  "files on disk a save that stops during rename leaves the last good file whole",
+  "files on disk waits out a virus scanner that holds the file for a moment",
+  "files on disk a killed process leaves a half-written file that is ignored and later cleared",
+  "files on disk a damaged file opens from its backup and says so, five backups are kept, and the damaged file is not a backup",
+  "files on disk works in folders with spaces and other scripts, and after the folder was copied elsewhere",
+  "files on disk two windows cannot overwrite each other without saying so",
+  "files on disk thirty saves at once end in one whole file, the last one",
+  "files on disk refuses ids that leave the folder, text that is no project, and odd backup numbers",
+  "files on disk page addresses stay inside the program folder and file names are safe on Windows",
+  "a project survives editing flashlight: 130 mixed edits undo to the start and redo to the end, exactly",
+  "a project survives editing studio-phone: 130 mixed edits undo to the start and redo to the end, exactly",
+  "a project survives editing desk-fan: 130 mixed edits undo to the start and redo to the end, exactly",
+  "a project survives editing rover: 130 mixed edits undo to the start and redo to the end, exactly",
+  "a project survives editing an edit after undo drops the old future",
+  "a project survives editing a refused edit changes nothing, not even part of a set",
+  "older, newer and damaged files format 2 kept the surroundings in °C",
+  "older, newer and damaged files format 1 kept lists and could use inches, and still lights up after conversion",
+  "older, newer and damaged files a newer format is refused with both numbers and is not touched",
+  "older, newer and damaged files a missing definition becomes a named placeholder, a missing mesh and a lost end are reported",
+  "older, newer and damaged files damage is named, not guessed at",
+  "teardown and return through the planner leaves the same device"
+ ],
+ "seconds": 203.1,
+ "pass": true
+}

@@ -1,0 +1,614 @@
+{
+ "gate": "G13",
+ "target": "linux",
+ "build": "aa8958ef19d7",
+ "at": "2026-12-25T07:17:56.650Z",
+ "checks": [
+  {
+   "name": "first screen: nothing covered, cut off, unnamed or too faint",
+   "pass": true,
+   "seen": "{\"covered\":[],\"cut\":[],\"weak\":[],\"unnamed\":[],\"small\":[],\"wide\":false}"
+  },
+  {
+   "name": "phone closed: nothing covered, cut off, unnamed or too faint",
+   "pass": true,
+   "seen": "{\"covered\":[],\"cut\":[],\"weak\":[],\"unnamed\":[],\"small\":[],\"wide\":false}"
+  },
+  {
+   "name": "phone from above: nothing covered, cut off, unnamed or too faint",
+   "pass": true,
+   "seen": "{\"covered\":[],\"cut\":[],\"weak\":[],\"unnamed\":[],\"small\":[],\"wide\":false}"
+  },
+  {
+   "name": "phone open: nothing covered, cut off, unnamed or too faint",
+   "pass": true,
+   "seen": "{\"covered\":[],\"cut\":[],\"weak\":[],\"unnamed\":[],\"small\":[],\"wide\":false}"
+  },
+  {
+   "name": "close-up: nothing covered, cut off, unnamed or too faint",
+   "pass": true,
+   "seen": "{\"covered\":[],\"cut\":[],\"weak\":[],\"unnamed\":[],\"small\":[],\"wide\":false}"
+  },
+  {
+   "name": "exploded: nothing covered, cut off, unnamed or too faint",
+   "pass": true,
+   "seen": "{\"covered\":[],\"cut\":[],\"weak\":[],\"unnamed\":[],\"small\":[],\"wide\":false}"
+  },
+  {
+   "name": "blank bench: nothing covered, cut off, unnamed or too faint",
+   "pass": true,
+   "seen": "{\"covered\":[],\"cut\":[],\"weak\":[],\"unnamed\":[],\"small\":[],\"wide\":false}"
+  },
+  {
+   "name": "custom part: nothing covered, cut off, unnamed or too faint",
+   "pass": true,
+   "seen": "{\"covered\":[],\"cut\":[],\"weak\":[],\"unnamed\":[],\"small\":[],\"wide\":false}"
+  },
+  {
+   "name": "working circuit: nothing covered, cut off, unnamed or too faint",
+   "pass": true,
+   "seen": "{\"covered\":[],\"cut\":[],\"weak\":[],\"unnamed\":[],\"small\":[],\"wide\":false}"
+  },
+  {
+   "name": "trace: nothing covered, cut off, unnamed or too faint",
+   "pass": true,
+   "seen": "{\"covered\":[],\"cut\":[],\"weak\":[],\"unnamed\":[],\"small\":[],\"wide\":false}"
+  },
+  {
+   "name": "lesson: nothing covered, cut off, unnamed or too faint",
+   "pass": true,
+   "seen": "{\"covered\":[],\"cut\":[],\"weak\":[],\"unnamed\":[],\"small\":[],\"wide\":false}"
+  },
+  {
+   "name": "invent: nothing covered, cut off, unnamed or too faint",
+   "pass": true,
+   "seen": "{\"covered\":[],\"cut\":[],\"weak\":[],\"unnamed\":[],\"small\":[],\"wide\":false}"
+  },
+  {
+   "name": "checks: nothing covered, cut off, unnamed or too faint",
+   "pass": true,
+   "seen": "{\"covered\":[],\"cut\":[],\"weak\":[],\"unnamed\":[],\"small\":[],\"wide\":false}"
+  },
+  {
+   "name": "graph: nothing covered, cut off, unnamed or too faint",
+   "pass": true,
+   "seen": "{\"covered\":[],\"cut\":[],\"weak\":[],\"unnamed\":[],\"small\":[],\"wide\":false}"
+  },
+  {
+   "name": "instruments: nothing covered, cut off, unnamed or too faint",
+   "pass": true,
+   "seen": "{\"covered\":[],\"cut\":[],\"weak\":[],\"unnamed\":[],\"small\":[],\"wide\":false}"
+  },
+  {
+   "name": "timing: nothing covered, cut off, unnamed or too faint",
+   "pass": true,
+   "seen": "{\"covered\":[],\"cut\":[],\"weak\":[],\"unnamed\":[],\"small\":[],\"wide\":false}"
+  },
+  {
+   "name": "tests: nothing covered, cut off, unnamed or too faint",
+   "pass": true,
+   "seen": "{\"covered\":[],\"cut\":[],\"weak\":[],\"unnamed\":[],\"small\":[],\"wide\":false}"
+  },
+  {
+   "name": "history: nothing covered, cut off, unnamed or too faint",
+   "pass": true,
+   "seen": "{\"covered\":[],\"cut\":[],\"weak\":[],\"unnamed\":[],\"small\":[],\"wide\":false}"
+  },
+  {
+   "name": "breadboard: nothing covered, cut off, unnamed or too faint",
+   "pass": true,
+   "seen": "{\"covered\":[],\"cut\":[],\"weak\":[],\"unnamed\":[],\"small\":[],\"wide\":false}"
+  },
+  {
+   "name": "board: nothing covered, cut off, unnamed or too faint",
+   "pass": true,
+   "seen": "{\"covered\":[],\"cut\":[],\"weak\":[],\"unnamed\":[],\"small\":[],\"wide\":false}"
+  },
+  {
+   "name": "blocks: nothing covered, cut off, unnamed or too faint",
+   "pass": true,
+   "seen": "{\"covered\":[],\"cut\":[],\"weak\":[],\"unnamed\":[],\"small\":[],\"wide\":false}"
+  },
+  {
+   "name": "flat: nothing covered, cut off, unnamed or too faint",
+   "pass": true,
+   "seen": "{\"covered\":[],\"cut\":[],\"weak\":[],\"unnamed\":[],\"small\":[],\"wide\":false}"
+  },
+  {
+   "name": "settings: nothing covered, cut off, unnamed or too faint",
+   "pass": true,
+   "seen": "{\"covered\":[],\"cut\":[],\"weak\":[],\"unnamed\":[],\"small\":[],\"wide\":false}"
+  },
+  {
+   "name": "help: nothing covered, cut off, unnamed or too faint",
+   "pass": true,
+   "seen": "{\"covered\":[],\"cut\":[],\"weak\":[],\"unnamed\":[],\"small\":[],\"wide\":false}"
+  },
+  {
+   "name": "export: nothing covered, cut off, unnamed or too faint",
+   "pass": true,
+   "seen": "{\"covered\":[],\"cut\":[],\"weak\":[],\"unnamed\":[],\"small\":[],\"wide\":false}"
+  },
+  {
+   "name": "import start: nothing covered, cut off, unnamed or too faint",
+   "pass": true,
+   "seen": "{\"covered\":[],\"cut\":[],\"weak\":[],\"unnamed\":[],\"small\":[],\"wide\":false}"
+  },
+  {
+   "name": "import label: nothing covered, cut off, unnamed or too faint",
+   "pass": true,
+   "seen": "{\"covered\":[],\"cut\":[],\"weak\":[],\"unnamed\":[],\"small\":[],\"wide\":false}"
+  },
+  {
+   "name": "import overview: nothing covered, cut off, unnamed or too faint",
+   "pass": true,
+   "seen": "{\"covered\":[],\"cut\":[],\"weak\":[],\"unnamed\":[],\"small\":[],\"wide\":false}"
+  },
+  {
+   "name": "import data: nothing covered, cut off, unnamed or too faint",
+   "pass": true,
+   "seen": "{\"covered\":[],\"cut\":[],\"weak\":[],\"unnamed\":[],\"small\":[],\"wide\":false}"
+  },
+  {
+   "name": "import parts: nothing covered, cut off, unnamed or too faint",
+   "pass": true,
+   "seen": "{\"covered\":[],\"cut\":[],\"weak\":[],\"unnamed\":[],\"small\":[],\"wide\":false}"
+  },
+  {
+   "name": "import calculate: nothing covered, cut off, unnamed or too faint",
+   "pass": true,
+   "seen": "{\"covered\":[],\"cut\":[],\"weak\":[],\"unnamed\":[],\"small\":[],\"wide\":false}"
+  },
+  {
+   "name": "import sources: nothing covered, cut off, unnamed or too faint",
+   "pass": true,
+   "seen": "{\"covered\":[],\"cut\":[],\"weak\":[],\"unnamed\":[],\"small\":[],\"wide\":false}"
+  },
+  {
+   "name": "import history: nothing covered, cut off, unnamed or too faint",
+   "pass": true,
+   "seen": "{\"covered\":[],\"cut\":[],\"weak\":[],\"unnamed\":[],\"small\":[],\"wide\":false}"
+  },
+  {
+   "name": "import narrow: nothing covered, cut off, unnamed or too faint",
+   "pass": true,
+   "seen": "{\"covered\":[],\"cut\":[],\"weak\":[],\"unnamed\":[],\"small\":[],\"wide\":false}"
+  },
+  {
+   "name": "import on the bench: nothing covered, cut off, unnamed or too faint",
+   "pass": true,
+   "seen": "{\"covered\":[],\"cut\":[],\"weak\":[],\"unnamed\":[],\"small\":[],\"wide\":false}"
+  },
+  {
+   "name": "1280 by 720: nothing covered, cut off, unnamed or too faint",
+   "pass": true,
+   "seen": "{\"covered\":[],\"cut\":[],\"weak\":[],\"unnamed\":[],\"small\":[],\"wide\":false}"
+  },
+  {
+   "name": "1920 by 1080: nothing covered, cut off, unnamed or too faint",
+   "pass": true,
+   "seen": "{\"covered\":[],\"cut\":[],\"weak\":[],\"unnamed\":[],\"small\":[],\"wide\":false}"
+  },
+  {
+   "name": "900 by 700: nothing covered, cut off, unnamed or too faint",
+   "pass": true,
+   "seen": "{\"covered\":[],\"cut\":[],\"weak\":[],\"unnamed\":[],\"small\":[],\"wide\":false}"
+  },
+  {
+   "name": "largest text: nothing covered, cut off, unnamed or too faint",
+   "pass": true,
+   "seen": "{\"covered\":[],\"cut\":[],\"weak\":[],\"unnamed\":[],\"small\":[],\"wide\":false}"
+  },
+  {
+   "name": "high contrast: nothing covered, cut off, unnamed or too faint",
+   "pass": true,
+   "seen": "{\"covered\":[],\"cut\":[],\"weak\":[],\"unnamed\":[],\"small\":[],\"wide\":false}"
+  },
+  {
+   "name": "With reduced motion the camera jumps instead of flying",
+   "pass": true,
+   "seen": "2, 2, 2 different views on the way, start and end included"
+  },
+  {
+   "name": "and nothing in the page keeps animating",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "Tab reaches the controls in order and each one shows a ring",
+   "pass": true,
+   "seen": {
+    "controls": 58,
+    "withoutRing": 0,
+    "lost": 0
+   }
+  },
+  {
+   "name": "Focus stays inside an open dialog",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "and returns to the button that opened it",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "No errors in the app log",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "No request left the program",
+   "pass": true,
+   "seen": ""
+  }
+ ],
+ "shots": [
+  "evidence/gates/linux/shots/G13-01-first screen.png",
+  "evidence/gates/linux/shots/G13-02-phone closed.png",
+  "evidence/gates/linux/shots/G13-03-phone from above.png",
+  "evidence/gates/linux/shots/G13-04-phone open.png",
+  "evidence/gates/linux/shots/G13-05-close-up.png",
+  "evidence/gates/linux/shots/G13-06-exploded.png",
+  "evidence/gates/linux/shots/G13-07-blank bench.png",
+  "evidence/gates/linux/shots/G13-08-custom part.png",
+  "evidence/gates/linux/shots/G13-09-working circuit.png",
+  "evidence/gates/linux/shots/G13-10-trace.png",
+  "evidence/gates/linux/shots/G13-11-lesson.png",
+  "evidence/gates/linux/shots/G13-12-invent.png",
+  "evidence/gates/linux/shots/G13-13-checks.png",
+  "evidence/gates/linux/shots/G13-14-graph.png",
+  "evidence/gates/linux/shots/G13-15-instruments.png",
+  "evidence/gates/linux/shots/G13-16-timing.png",
+  "evidence/gates/linux/shots/G13-17-tests.png",
+  "evidence/gates/linux/shots/G13-18-history.png",
+  "evidence/gates/linux/shots/G13-19-breadboard.png",
+  "evidence/gates/linux/shots/G13-20-board.png",
+  "evidence/gates/linux/shots/G13-21-blocks.png",
+  "evidence/gates/linux/shots/G13-22-flat.png",
+  "evidence/gates/linux/shots/G13-23-settings.png",
+  "evidence/gates/linux/shots/G13-24-help.png",
+  "evidence/gates/linux/shots/G13-25-export.png",
+  "evidence/gates/linux/shots/G13-29-import start.png",
+  "evidence/gates/linux/shots/G13-30-import label.png",
+  "evidence/gates/linux/shots/G13-31-import overview.png",
+  "evidence/gates/linux/shots/G13-32-import data.png",
+  "evidence/gates/linux/shots/G13-33-import parts.png",
+  "evidence/gates/linux/shots/G13-34-import calculate.png",
+  "evidence/gates/linux/shots/G13-35-import sources.png",
+  "evidence/gates/linux/shots/G13-36-import history.png",
+  "evidence/gates/linux/shots/G13-37-import narrow.png",
+  "evidence/gates/linux/shots/G13-38-import on the bench.png",
+  "evidence/gates/linux/shots/G13-26-1280 by 720.png",
+  "evidence/gates/linux/shots/G13-26-1920 by 1080.png",
+  "evidence/gates/linux/shots/G13-26-900 by 700.png",
+  "evidence/gates/linux/shots/G13-27-largest text.png",
+  "evidence/gates/linux/shots/G13-28-high contrast.png"
+ ],
+ "notes": [],
+ "looks": {
+  "first screen": {
+   "covered": [],
+   "cut": [],
+   "weak": [],
+   "unnamed": [],
+   "small": [],
+   "wide": false
+  },
+  "phone closed": {
+   "covered": [],
+   "cut": [],
+   "weak": [],
+   "unnamed": [],
+   "small": [],
+   "wide": false
+  },
+  "phone from above": {
+   "covered": [],
+   "cut": [],
+   "weak": [],
+   "unnamed": [],
+   "small": [],
+   "wide": false
+  },
+  "phone open": {
+   "covered": [],
+   "cut": [],
+   "weak": [],
+   "unnamed": [],
+   "small": [],
+   "wide": false
+  },
+  "close-up": {
+   "covered": [],
+   "cut": [],
+   "weak": [],
+   "unnamed": [],
+   "small": [],
+   "wide": false
+  },
+  "exploded": {
+   "covered": [],
+   "cut": [],
+   "weak": [],
+   "unnamed": [],
+   "small": [],
+   "wide": false
+  },
+  "blank bench": {
+   "covered": [],
+   "cut": [],
+   "weak": [],
+   "unnamed": [],
+   "small": [],
+   "wide": false
+  },
+  "custom part": {
+   "covered": [],
+   "cut": [],
+   "weak": [],
+   "unnamed": [],
+   "small": [],
+   "wide": false
+  },
+  "working circuit": {
+   "covered": [],
+   "cut": [],
+   "weak": [],
+   "unnamed": [],
+   "small": [],
+   "wide": false
+  },
+  "trace": {
+   "covered": [],
+   "cut": [],
+   "weak": [],
+   "unnamed": [],
+   "small": [],
+   "wide": false
+  },
+  "lesson": {
+   "covered": [],
+   "cut": [],
+   "weak": [],
+   "unnamed": [],
+   "small": [],
+   "wide": false
+  },
+  "invent": {
+   "covered": [],
+   "cut": [],
+   "weak": [],
+   "unnamed": [],
+   "small": [],
+   "wide": false
+  },
+  "checks": {
+   "covered": [],
+   "cut": [],
+   "weak": [],
+   "unnamed": [],
+   "small": [],
+   "wide": false
+  },
+  "graph": {
+   "covered": [],
+   "cut": [],
+   "weak": [],
+   "unnamed": [],
+   "small": [],
+   "wide": false
+  },
+  "instruments": {
+   "covered": [],
+   "cut": [],
+   "weak": [],
+   "unnamed": [],
+   "small": [],
+   "wide": false
+  },
+  "timing": {
+   "covered": [],
+   "cut": [],
+   "weak": [],
+   "unnamed": [],
+   "small": [],
+   "wide": false
+  },
+  "tests": {
+   "covered": [],
+   "cut": [],
+   "weak": [],
+   "unnamed": [],
+   "small": [],
+   "wide": false
+  },
+  "history": {
+   "covered": [],
+   "cut": [],
+   "weak": [],
+   "unnamed": [],
+   "small": [],
+   "wide": false
+  },
+  "breadboard": {
+   "covered": [],
+   "cut": [],
+   "weak": [],
+   "unnamed": [],
+   "small": [],
+   "wide": false
+  },
+  "board": {
+   "covered": [],
+   "cut": [],
+   "weak": [],
+   "unnamed": [],
+   "small": [],
+   "wide": false
+  },
+  "blocks": {
+   "covered": [],
+   "cut": [],
+   "weak": [],
+   "unnamed": [],
+   "small": [],
+   "wide": false
+  },
+  "flat": {
+   "covered": [],
+   "cut": [],
+   "weak": [],
+   "unnamed": [],
+   "small": [],
+   "wide": false
+  },
+  "settings": {
+   "covered": [],
+   "cut": [],
+   "weak": [],
+   "unnamed": [],
+   "small": [],
+   "wide": false
+  },
+  "help": {
+   "covered": [],
+   "cut": [],
+   "weak": [],
+   "unnamed": [],
+   "small": [],
+   "wide": false
+  },
+  "export": {
+   "covered": [],
+   "cut": [],
+   "weak": [],
+   "unnamed": [],
+   "small": [],
+   "wide": false
+  },
+  "import start": {
+   "covered": [],
+   "cut": [],
+   "weak": [],
+   "unnamed": [],
+   "small": [],
+   "wide": false
+  },
+  "import label": {
+   "covered": [],
+   "cut": [],
+   "weak": [],
+   "unnamed": [],
+   "small": [],
+   "wide": false
+  },
+  "import overview": {
+   "covered": [],
+   "cut": [],
+   "weak": [],
+   "unnamed": [],
+   "small": [],
+   "wide": false
+  },
+  "import data": {
+   "covered": [],
+   "cut": [],
+   "weak": [],
+   "unnamed": [],
+   "small": [],
+   "wide": false
+  },
+  "import parts": {
+   "covered": [],
+   "cut": [],
+   "weak": [],
+   "unnamed": [],
+   "small": [],
+   "wide": false
+  },
+  "import calculate": {
+   "covered": [],
+   "cut": [],
+   "weak": [],
+   "unnamed": [],
+   "small": [],
+   "wide": false
+  },
+  "import sources": {
+   "covered": [],
+   "cut": [],
+   "weak": [],
+   "unnamed": [],
+   "small": [],
+   "wide": false
+  },
+  "import history": {
+   "covered": [],
+   "cut": [],
+   "weak": [],
+   "unnamed": [],
+   "small": [],
+   "wide": false
+  },
+  "import narrow": {
+   "covered": [],
+   "cut": [],
+   "weak": [],
+   "unnamed": [],
+   "small": [],
+   "wide": false
+  },
+  "import on the bench": {
+   "covered": [],
+   "cut": [],
+   "weak": [],
+   "unnamed": [],
+   "small": [],
+   "wide": false
+  },
+  "1280 by 720": {
+   "covered": [],
+   "cut": [],
+   "weak": [],
+   "unnamed": [],
+   "small": [],
+   "wide": false
+  },
+  "1920 by 1080": {
+   "covered": [],
+   "cut": [],
+   "weak": [],
+   "unnamed": [],
+   "small": [],
+   "wide": false
+  },
+  "900 by 700": {
+   "covered": [],
+   "cut": [],
+   "weak": [],
+   "unnamed": [],
+   "small": [],
+   "wide": false
+  },
+  "largest text": {
+   "covered": [],
+   "cut": [],
+   "weak": [],
+   "unnamed": [],
+   "small": [],
+   "wide": false
+  },
+  "high contrast": {
+   "covered": [],
+   "cut": [],
+   "weak": [],
+   "unnamed": [],
+   "small": [],
+   "wide": false
+  }
+ },
+ "seconds": 194.5,
+ "pass": true
+}

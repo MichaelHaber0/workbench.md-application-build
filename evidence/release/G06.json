@@ -1,0 +1,124 @@
+{
+ "gate": "G06",
+ "target": "linux",
+ "build": "aa8958ef19d7",
+ "at": "2026-12-25T06:52:16.400Z",
+ "checks": [
+  {
+   "name": "The hollow base weighs what its walls weigh",
+   "pass": true,
+   "seen": {
+    "seen": 64.09,
+    "expected": 63.93321691632811,
+    "within": 3
+   }
+  },
+  {
+   "name": "The block editor finds no unit error or loop",
+   "pass": true,
+   "seen": "Click an output dot, then an input dot. Click a link to remove it. Units match and there are no loops without memory. Output Drives one of this part’s outputs. Port Choose output Q output R output S output U Delete block Try inputs input A input B input C inpu"
+  },
+  {
+   "name": "Nothing in the catalog is the source of this device",
+   "pass": true,
+   "seen": "10 parts, 18 links, 9 joints"
+  },
+  {
+   "name": "Light turns it, darkness stops it",
+   "pass": true,
+   "seen": "35.17 rpm at 500 lx, 0 rpm at 20 lx"
+  },
+  {
+   "name": "The button turns it in the dark",
+   "pass": true,
+   "seen": "35.17 rpm"
+  },
+  {
+   "name": "and never faster than the designed half command",
+   "pass": true,
+   "seen": "35.17 against 35.17 rpm"
+  },
+  {
+   "name": "With its driver disconnected it does not turn",
+   "pass": true,
+   "seen": "0 rpm"
+  },
+  {
+   "name": "Undo brings it back",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "It fits as designed, and a larger platform hits its neighbours",
+   "pass": true,
+   "seen": "before: Fit Check again No unwanted overlap. 2 contacts that are meant to be there Closed solids are compared exactly. Open meshes use their bounding box and say so. A  / after: Fit Check again These parts occupy the same space. These parts occupy the same space. 2 contacts that are meant to be there Closed solids are compared exactly. Open meshes use their bounding box and say so. A clear result says nothing about strength. Parts lis"
+  },
+  {
+   "name": "The export holds the whole device",
+   "pass": true,
+   "seen": "43922 bytes"
+  },
+  {
+   "name": "No errors in the app log",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "No request left the program",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "A clean profile opens it complete",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "and it runs the same there",
+   "pass": true,
+   "seen": "35.17 rpm"
+  },
+  {
+   "name": "It comes apart in the order its joints ask for",
+   "pass": true,
+   "seen": "Turning platform > Geared motor clip > Wire to Motor driver > Wire to Motor driver > Geared motor > Controller clip > Wire to AA alkaline cell > Wire to AA alkaline cell 2 > Wire to Motor driver > Wire to Status light > Wire to Light sensor > Wire to Push button > Light sensor > Light sensor > Light sensor > Light sensor > Controller > AA alkaline cell clip > Wire to Motor driver > Wire to Push button > Wire to Status light > Wire to AA alkaline cell 2 > AA alkaline cell"
+  },
+  {
+   "name": "and goes back together",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "and works again",
+   "pass": true,
+   "seen": "35.17 rpm"
+  },
+  {
+   "name": "No errors in the app log",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "No request left the program",
+   "pass": true,
+   "seen": ""
+  }
+ ],
+ "shots": [
+  "evidence/gates/linux/shots/G06-1-custom-base.png",
+  "evidence/gates/linux/shots/G06-2-blocks.png",
+  "evidence/gates/linux/shots/G06-3-built.png",
+  "evidence/gates/linux/shots/G06-4-running.png",
+  "evidence/gates/linux/shots/G06-5-oversized.png",
+  "evidence/gates/linux/shots/G06-6-apart.png",
+  "evidence/gates/linux/shots/G06-7-rebuilt.png"
+ ],
+ "notes": [
+  "Blocks: i, hyst1, in1, or1, const1, mul1",
+  "Driver: Command 50% Motor voltage 1.561 V Motor current 36.62 mA",
+  "Driver links: Disconnect aa-alkaline-cell~2.p-motor-driver.p | Disconnect aa-alkaline-cell.n-motor-driver.n | Disconnect controller.q-motor-driver.ctl | Disconnect motor-driver.a-geared-motor.a | Disconnect motor-driver.b-geared-motor.b",
+  "The system file picker was answered by the test. Everything else is a click."
+ ],
+ "seconds": 335.9,
+ "pass": true
+}

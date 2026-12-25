@@ -1,0 +1,150 @@
+{
+ "gate": "G02",
+ "target": "linux",
+ "build": "aa8958ef19d7",
+ "at": "2026-12-25T06:46:01.934Z",
+ "checks": [
+  {
+   "name": "Height as published, 147.6 mm",
+   "pass": true,
+   "seen": {
+    "seen": 147.6,
+    "expected": 147.6,
+    "within": 0.1
+   }
+  },
+  {
+   "name": "Width as published, 71.6 mm, plus side buttons",
+   "pass": true,
+   "seen": {
+    "seen": 72.1,
+    "expected": 71.6,
+    "within": 0.8
+   }
+  },
+  {
+   "name": "Every source named by a phone part is in the register",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "The register holds the makers’ pages, each with a date and what it supports",
+   "pass": true,
+   "seen": "35 sources, 20 for the phone, 1 is this program’s own teaching values and has no page"
+  },
+  {
+   "name": "iphone, sources: every test passes",
+   "pass": true,
+   "seen": "8 of 8"
+  },
+  {
+   "name": "The study says which product and revision it shows",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "and that it is not approved by the maker, with electronics not simulated",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "A part names its evidence and its estimates",
+   "pass": true,
+   "seen": "Sources and limits Geometry Estimated Outline, thickness and position estimated from proportions in the public exploded and internal views. Not a measurement. iPhone 15, internal view Behavior Looks only This study models assembly and access. It does not model"
+  },
+  {
+   "name": "No errors in the app log",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "No request left the program",
+   "pass": true,
+   "seen": ""
+  }
+ ],
+ "shots": [
+  "evidence/gates/linux/shots/G02-1-front.png",
+  "evidence/gates/linux/shots/G02-2-side.png",
+  "evidence/gates/linux/shots/G02-3-back.png",
+  "evidence/gates/linux/shots/G02-4-top.png",
+  "evidence/gates/linux/shots/G02-5-bottom.png",
+  "evidence/gates/linux/shots/G02-6-internal.png",
+  "evidence/gates/linux/shots/G02-7-exploded.png",
+  "evidence/gates/linux/shots/G02-8-evidence.png"
+ ],
+ "notes": [
+  "57 stated approximations. Model mass 156.2 g against 171 g published, because inner shapes are estimates."
+ ],
+ "tests": [
+  "iPhone 15 reference study phone parts load, build and stay detailed but light",
+  "iPhone 15 reference study camera path follows the manual and names the first blocker",
+  "iPhone 15 reference study five more service paths match their manuals",
+  "iPhone 15 reference study the non-mmWave variant has one cable fewer and no phantom blocker",
+  "iPhone 15 reference study takes the camera out and rebuilds with new fasteners and fresh adhesive",
+  "iPhone 15 reference study parts do not collide outside intended contact",
+  "every cited source exists, has a date, a link and a use note",
+  "a claim marked documented names a source that was opened"
+ ],
+ "approximations": [
+  "Enclosure, geometry: Outline, thickness and position estimated from proportions in the public exploded and internal views. Not a measurement.",
+  "Enclosure, behavior: This study models assembly and access. It does not model how the module works.",
+  "Enclosure, geometry: Corner radius, edge curve, button and antenna-line positions are read off public pictures. The side window marks the mmWave antenna on US models.",
+  "Back glass adhesive, geometry: Outline, thickness and position estimated from proportions in the public exploded and internal views. Not a measurement.",
+  "Back glass adhesive, behavior: This study models assembly and access. It does not model how the module works.",
+  "Back glass, geometry: Outline, thickness and position estimated from proportions in the public exploded and internal views. Not a measurement.",
+  "Back glass, behavior: This study models assembly and access. It does not model how the module works.",
+  "Back glass, geometry: Camera plateau height and lens ring size are estimates. The maker’s logo is left out on purpose.",
+  "Display adhesive, geometry: Outline, thickness and position estimated from proportions in the public exploded and internal views. Not a measurement.",
+  "Display adhesive, behavior: This study models assembly and access. It does not model how the module works.",
+  "Display, geometry: Outline, thickness and position estimated from proportions in the public exploded and internal views. Not a measurement.",
+  "Display, behavior: This study models assembly and access. It does not model how the module works.",
+  "USB-C connector assembly, geometry: Outline, thickness and position estimated from proportions in the public exploded and internal views. Not a measurement.",
+  "USB-C connector assembly, behavior: This study models assembly and access. It does not model how the module works.",
+  "Logic board, geometry: Outline, thickness and position estimated from proportions in the public exploded and internal views. Not a measurement.",
+  "Logic board, behavior: This study models assembly and access. It does not model how the module works.",
+  "Logic board, geometry: Outline and shield areas follow the visible photograph. Layers and chips under the shields are not public and are not drawn.",
+  "Battery, geometry: Outline, thickness and position estimated from proportions in the public exploded and internal views. Not a measurement.",
+  "Battery, behavior: This study models assembly and access. It does not model how the module works.",
+  "mmWave antenna and flex, geometry: Outline, thickness and position estimated from proportions in the public exploded and internal views. Not a measurement.",
+  "mmWave antenna and flex, behavior: This study models assembly and access. It does not model how the module works.",
+  "Rear camera, geometry: Outline, thickness and position estimated from proportions in the public exploded and internal views. Not a measurement.",
+  "Rear camera, behavior: This study models assembly and access. It does not model how the module works.",
+  "TrueDepth camera, geometry: Outline, thickness and position estimated from proportions in the public exploded and internal views. Not a measurement.",
+  "TrueDepth camera, behavior: This study models assembly and access. It does not model how the module works.",
+  "Top speaker, geometry: Outline, thickness and position estimated from proportions in the public exploded and internal views. Not a measurement.",
+  "Top speaker, behavior: This study models assembly and access. It does not model how the module works.",
+  "Taptic Engine, geometry: Outline, thickness and position estimated from proportions in the public exploded and internal views. Not a measurement.",
+  "Taptic Engine, behavior: This study models assembly and access. It does not model how the module works.",
+  "Bottom speaker, geometry: Outline, thickness and position estimated from proportions in the public exploded and internal views. Not a measurement.",
+  "Bottom speaker, behavior: This study models assembly and access. It does not model how the module works.",
+  "Main microphone, geometry: Outline, thickness and position estimated from proportions in the public exploded and internal views. Not a measurement.",
+  "Main microphone, behavior: This study models assembly and access. It does not model how the module works.",
+  "TrueDepth cowling, geometry: Outline, thickness and position estimated from proportions in the public exploded and internal views. Not a measurement.",
+  "TrueDepth cowling, behavior: This study models assembly and access. It does not model how the module works.",
+  "Upper cowling, geometry: Outline, thickness and position estimated from proportions in the public exploded and internal views. Not a measurement.",
+  "Upper cowling, behavior: This study models assembly and access. It does not model how the module works.",
+  "Lower cowling, geometry: Outline, thickness and position estimated from proportions in the public exploded and internal views. Not a measurement.",
+  "Lower cowling, behavior: This study models assembly and access. It does not model how the module works.",
+  "Taptic Engine cowling, geometry: Outline, thickness and position estimated from proportions in the public exploded and internal views. Not a measurement.",
+  "Taptic Engine cowling, behavior: This study models assembly and access. It does not model how the module works.",
+  "Display connector cowling, geometry: Outline, thickness and position estimated from proportions in the public exploded and internal views. Not a measurement.",
+  "Display connector cowling, behavior: This study models assembly and access. It does not model how the module works.",
+  "Light sensor cowling, geometry: Outline, thickness and position estimated from proportions in the public exploded and internal views. Not a measurement.",
+  "Light sensor cowling, behavior: This study models assembly and access. It does not model how the module works.",
+  "Security screw, geometry: Outline, thickness and position estimated from proportions in the public exploded and internal views. Not a measurement.",
+  "Security screw, behavior: This study models assembly and access. It does not model how the module works.",
+  "Security screw, geometry: Head and thread sizes are estimates. Part numbers come from the public screw chart.",
+  "Trilobe screw, geometry: Outline, thickness and position estimated from proportions in the public exploded and internal views. Not a measurement.",
+  "Trilobe screw, behavior: This study models assembly and access. It does not model how the module works.",
+  "Trilobe screw, geometry: Head and thread sizes are estimates. Part numbers come from the public screw chart.",
+  "Crosshead screw, geometry: Outline, thickness and position estimated from proportions in the public exploded and internal views. Not a measurement.",
+  "Crosshead screw, behavior: This study models assembly and access. It does not model how the module works.",
+  "Crosshead screw, geometry: Head and thread sizes are estimates. Part numbers come from the public screw chart.",
+  "Super screw, geometry: Outline, thickness and position estimated from proportions in the public exploded and internal views. Not a measurement.",
+  "Super screw, behavior: This study models assembly and access. It does not model how the module works.",
+  "Super screw, geometry: Head and thread sizes are estimates. Part numbers come from the public screw chart."
+ ],
+ "seconds": 47.6,
+ "pass": true
+}
