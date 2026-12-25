@@ -32,7 +32,7 @@ Copy `release/Workbench-1.0.0-win-x64` to a new folder with a space in its name,
 node tests/gates/run.mjs --target win
 ```
 
-About 25 minutes. Leave the mouse and keyboard alone. The launch and package gates start the `Workbench.exe` you would ship. The other gates use a copy in `.wbtools/win-test/` that differs in one byte: a switch that lets a test answer the Save and Open windows. Results are in `evidence/gates/win/`.
+Up to an hour. Leave the mouse and keyboard alone. The launch and package gates start the `Workbench.exe` you would ship. The other gates use a copy in `.wbtools/win-test/` that differs in one byte: a switch that lets a test answer the Save and Open windows. Results are in `evidence/gates/win/`.
 
 ## 3. Speed and the back glass
 
