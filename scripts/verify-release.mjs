@@ -4,7 +4,7 @@ const at = (...p) => path.join(ROOT, ...p), T0 = Date.now(), id = buildId(), S =
 const step = (name, ok, seen) => { S.push({ name, ok: !!ok, seen }); if (!ok) problems.push(`${name}: ${typeof seen === 'string' ? seen : JSON.stringify(seen)}`); console.log(`${ok ? 'ok  ' : 'FAIL'} ${name}  ${typeof seen === 'string' ? seen : JSON.stringify(seen)}`); return !!ok; };
 const node = (args, o = {}) => { const X = !win && !process.env.DISPLAY && o.window, r = spawnSync(X ? 'xvfb-run' : process.execPath, X ? ['-a', '-s', '-screen 0 1920x1080x24', process.execPath, ...args] : args, { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 28, stdio: o.show ? 'inherit' : 'pipe', env: { ...process.env, ...o.env } }); return { ok: r.status === 0, out: `${r.stdout ?? ''}${r.stderr ?? ''}`.trim() }; };
 /** The least a gate must have looked at. A gate that stops early or loses its checks does not count. */
-const NEED = { G01: 8, G02: 10, G03: 14, G04: 8, G05: 14, G06: 19, G07: 16, G08: 20, G09: 60, G10: 15, G11: 18, G12: 10, G13: 44, G14: 19, G15: 20, G16: 18, /* not one of the sixteen: the import engine */ I01: 46 };
+const NEED = { G01: 8, G02: 10, G03: 14, G04: 8, G05: 14, G06: 19, G07: 16, G08: 20, G09: 60, G10: 15, G11: 18, G12: 10, G13: 44, G14: 20, G15: 20, G16: 18, /* not one of the sixteen: the import engine */ I01: 46 };
 const VIEWS = ['intact phone', 'opened phone', 'close-up', 'exploded view', 'blank bench', 'custom part', 'working circuit', 'fault trace', 'lesson', 'invention', 'narrow layout'];
 console.log(`Build ${id}\n`);
 { const r = node([at('node_modules/typescript/bin/tsc'), '-p', '.']); step('Types', r.ok, r.ok ? 'no errors' : r.out.slice(0, 800)); }
