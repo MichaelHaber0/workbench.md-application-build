@@ -11,6 +11,7 @@ The state of the build for whoever continues it. Results come from `docs/accepta
 - Import of real products: `docs/IMPORT.md` lists what is complete, partial and not supported.
 - Updates: at each start from the GitHub releases page, with a fallback to the version before. Check U01 covers it. `npm run release -- --publish` puts a version there.
 - Windows folder and ZIP. A copy without the sandbox line runs through Wine; the unchanged program needs a real Windows computer.
+- Wine can hang while the program closes: it asks the graphics process for something after that process has ended. Windows does not ask. The update check (U01) looks inside a program that does not end and accepts only this one cause; it writes a note when that happened (`tests/gates/wine-hang.mjs`).
 
 ## Open
 

@@ -1,8 +1,8 @@
 {
  "gate": "G05",
  "target": "linux",
- "build": "aa8958ef19d7",
- "at": "2026-12-25T06:50:02.244Z",
+ "build": "0b92b3557697",
+ "at": "2026-12-25T19:24:15.435Z",
  "checks": [
   {
    "name": "Built from an empty bench, not from a device",
@@ -96,10 +96,10 @@
  ],
  "notes": [
   "LED readings: Current 3.482 mA Voltage 2 V Power 6.963 mW Light output 0.3482 lm",
-  "Checks say: Tray Checks Graph Instruments Timing Tests History Running 27.4 s Assembly (complete) Nothing loose, missing or open. Electrical and running LED: is connected backwards. It blocks the current and stays dark. 5 nets. Current balance error 18 nA. Power balance e",
-  "Switch settings: Toggle switch · Energy Installed Accessible Tethered Take out Reveal Why blocked? Trace What does this do? Opens or closes a circuit by hand. It has a working model here. Mass 2.909 g, from its volume and material. Live readings Run 19, 47 s Current 24.31 mA Settings Position Closed (on) Open (off) Contact resistance Rated current Connected to Electrical a to AA alkaline cell 2, output + Disconnect Electrical b to Resistor, a Disconnect Turn around (swap its two ends) What if it fails? Size and ",
+  "Checks say: Tray Checks Graph Instruments Timing Tests History Running 27.9 s Assembly (complete) Nothing loose, missing or open. Electrical and running LED: is connected backwards. It blocks the current and stays dark. 5 nets. Current balance error 17 nA. Power balance e",
+  "Switch settings: Toggle switch · Energy Installed Accessible Tethered Take out Reveal Why blocked? Trace What does this do? Opens or closes a circuit by hand. It has a working model here. Mass 2.909 g, from its volume and material. Live readings Run 19, 47.9 s Current 24.31 mA Settings Position Closed (on) Open (off) Contact resistance Rated current Connected to Electrical a to AA alkaline cell 2, output + Disconnect Electrical b to Resistor, a Disconnect Turn around (swap its two ends) What if it fails? Size an",
   "Before the lid: My box, lid is blocked My box, lid is blocked by Lid snap fit. A clip still holds My box, lid. Lid snap fit A clip still holds My box, lid. Release it. Tool: Fingers. Show first blocker Show me all st"
  ],
- "seconds": 133.7,
+ "seconds": 140.2,
  "pass": true
 }

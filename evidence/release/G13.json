@@ -1,8 +1,8 @@
 {
  "gate": "G13",
  "target": "linux",
- "build": "aa8958ef19d7",
- "at": "2026-12-25T07:17:56.650Z",
+ "build": "0b92b3557697",
+ "at": "2026-12-25T19:52:36.948Z",
  "checks": [
   {
    "name": "first screen: nothing covered, cut off, unnamed or too faint",
@@ -13,6 +13,16 @@
    "name": "phone closed: nothing covered, cut off, unnamed or too faint",
    "pass": true,
    "seen": "{\"covered\":[],\"cut\":[],\"weak\":[],\"unnamed\":[],\"small\":[],\"wide\":false}"
+  },
+  {
+   "name": "No part shows through the glass of the closed phone, at twenty zooms from above",
+   "pass": true,
+   "seen": {
+    "quality": "high",
+    "looked": 3176635,
+    "wrong": 0,
+    "where": []
+   }
   },
   {
    "name": "phone from above: nothing covered, cut off, unnamed or too faint",
@@ -203,6 +213,14 @@
    "name": "high contrast: nothing covered, cut off, unnamed or too faint",
    "pass": true,
    "seen": "{\"covered\":[],\"cut\":[],\"weak\":[],\"unnamed\":[],\"small\":[],\"wide\":false}"
+  },
+  {
+   "name": "A message can be closed with a button of at least 24 × 24",
+   "pass": true,
+   "seen": [
+    24,
+    24
+   ]
   },
   {
    "name": "With reduced motion the camera jumps instead of flying",
@@ -609,6 +627,6 @@
    "wide": false
   }
  },
- "seconds": 194.5,
+ "seconds": 231.9,
  "pass": true
 }

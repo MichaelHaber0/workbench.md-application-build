@@ -1,6 +1,6 @@
 {
- "build": "aa8958ef19d7",
- "at": "2026-12-25T07:21:11.707Z",
+ "build": "0b92b3557697",
+ "at": "2026-12-25T19:56:29.367Z",
  "machine": {
   "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
   "cores": 4,
@@ -11,11 +11,11 @@
  "speed": [
   {
    "scene": "Complete phone, 60 s orbit, Low, 1280 × 720 window",
-   "fps": 6,
-   "frames": 359,
-   "medianMs": 166.4,
-   "p95Ms": 200.5,
-   "worstMs": 250.1,
+   "fps": 6.3,
+   "frames": 378,
+   "medianMs": 150.5,
+   "p95Ms": 199.3,
+   "worstMs": 217.6,
    "view": "976 × 641, drawn at 35% while turning",
    "quality": "low",
    "scene3d": "56 parts, 41 draw calls",
@@ -24,11 +24,11 @@
   },
   {
    "scene": "320 parts, Low",
-   "fps": 8.1,
-   "frames": 81,
-   "medianMs": 117.3,
-   "p95Ms": 149.6,
-   "worstMs": 150.8,
+   "fps": 8.9,
+   "frames": 89,
+   "medianMs": 116.2,
+   "p95Ms": 133,
+   "worstMs": 150.7,
    "view": "700 × 436, drawn at 35% while turning",
    "quality": "low",
    "scene3d": "320 parts, 107 draw calls",
@@ -37,11 +37,11 @@
   },
   {
    "scene": "320 parts, High",
-   "fps": 2.7,
-   "frames": 27,
-   "medianMs": 250.3,
-   "p95Ms": 403.6,
-   "worstMs": 1113.3,
+   "fps": 2.5,
+   "frames": 25,
+   "medianMs": 249.7,
+   "p95Ms": 479.7,
+   "worstMs": 1337.1,
    "view": "700 × 436, drawn at 35% while turning",
    "quality": "high",
    "scene3d": "320 parts, 13 draw calls",
@@ -49,43 +49,43 @@
    "seconds": 10
   }
  ],
- "teardownSeconds": 36,
- "warmStartMs": 5072,
+ "teardownSeconds": 34.121,
+ "warmStartMs": 6508,
  "input": {
-  "slowerThan16ms": 1424,
+  "slowerThan16ms": 1425,
   "median": 72,
-  "p95": 144,
-  "worst": 632,
+  "p95": 216,
+  "worst": 568,
   "slowest": [
-   "keydown 632 77942 1 iPhone 15 reference studySave a copyRun0",
-   "keyup 624 77944 0 Settings",
-   "pointerover 624 77945 0 3D bench. Arrow keys turn the camera. Th",
-   "pointerenter 624 77945 0 ",
-   "pointerenter 624 77945 0 "
+   "keydown 568 77654 1 iPhone 15 reference studySave a copyRun0",
+   "keyup 568 77657 0 Settings",
+   "pointerover 552 77667 0 3D bench. Arrow keys turn the camera. Th",
+   "pointerenter 552 77667 0 ",
+   "pointerenter 552 77667 0 "
   ]
  },
  "swaps": [
   {
    "round": 1,
-   "heapMB": 102,
-   "allMB": 1252
+   "heapMB": 101,
+   "allMB": 1223
   },
   {
    "round": 2,
-   "heapMB": 90,
-   "allMB": 1192
+   "heapMB": 92,
+   "allMB": 1175
   },
   {
    "round": 3,
-   "heapMB": 94,
-   "allMB": 1221
+   "heapMB": 93,
+   "allMB": 1180
   }
  ],
  "longRun": {
-  "status": "Slower than asked 34.2 min · 600×",
+  "status": "Slower than asked 33.6 min · 600×",
   "heapMB": [
    93,
-   90
+   92
   ]
  },
  "notTested": "Intel Core i7-2600, 16 GB, GeForce GT 710"

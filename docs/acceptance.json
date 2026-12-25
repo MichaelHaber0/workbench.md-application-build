@@ -1,6 +1,14 @@
 {
- "build": "aa8958ef19d7",
- "at": "2026-12-25T07:35:49.455Z",
+ "build": "0b92b3557697",
+ "at": "2026-12-25T20:17:27.098Z",
+ "updates": {
+  "check": "U01",
+  "evidence": "evidence/release/U01.json",
+  "command": "node tests/gates/run.mjs --target linux --only U01",
+  "result": "pass",
+  "checks": 26,
+  "note": "Runs against a played GitHub with a certificate made for the run."
+ },
  "importEngine": {
   "check": "I01",
   "evidence": "evidence/release/I01.json",
@@ -15,7 +23,7 @@
   "cores": 4,
   "memoryGB": 16
  },
- "result": "pass",
+ "result": "fail",
  "steps": [
   {
    "name": "Types",
@@ -26,7 +34,7 @@
    "name": "Unit tests and numeric fixtures",
    "ok": true,
    "seen": {
-    "passed": 355,
+    "passed": 377,
     "failed": 0,
     "skipped": 0
    }
@@ -74,104 +82,114 @@
    "name": "Package for this machine",
    "ok": true,
    "seen": {
-    "build": "aa8958ef19d7",
-    "files": 76,
-    "MB": 298
+    "build": "0b92b3557697",
+    "files": 83,
+    "MB": 297
    }
   },
   {
    "name": "Package for Windows",
    "ok": true,
    "seen": {
-    "build": "aa8958ef19d7",
-    "files": 77,
+    "build": "0b92b3557697",
+    "files": 84,
     "MB": 340
    }
   },
   {
    "name": "G01",
    "ok": true,
-   "seen": "15 checks in 47.4 s"
+   "seen": "15 checks in 46.2 s"
   },
   {
    "name": "G02",
    "ok": true,
-   "seen": "10 checks in 47.6 s"
+   "seen": "10 checks in 46.1 s"
   },
   {
    "name": "G03",
    "ok": true,
-   "seen": "18 checks in 93.1 s"
+   "seen": "18 checks in 94.7 s"
   },
   {
    "name": "G04",
    "ok": true,
-   "seen": "11 checks in 98.3 s"
+   "seen": "11 checks in 98.8 s"
   },
   {
    "name": "G05",
    "ok": true,
-   "seen": "14 checks in 133.7 s"
+   "seen": "14 checks in 140.2 s"
   },
   {
    "name": "G06",
    "ok": true,
-   "seen": "19 checks in 335.9 s"
+   "seen": "19 checks in 341.4 s"
   },
   {
    "name": "G07",
    "ok": true,
-   "seen": "17 checks in 101.3 s"
+   "seen": "17 checks in 102.9 s"
   },
   {
    "name": "G08",
    "ok": true,
-   "seen": "20 checks in 36.6 s"
+   "seen": "20 checks in 38 s"
   },
   {
    "name": "G09",
    "ok": true,
-   "seen": "96 checks in 650.2 s"
+   "seen": "96 checks in 671.1 s"
   },
   {
    "name": "G10",
    "ok": true,
-   "seen": "16 checks in 107.2 s"
+   "seen": "16 checks in 106.2 s"
   },
   {
    "name": "G11",
    "ok": true,
-   "seen": "29 checks in 103 s"
+   "seen": "29 checks in 99.7 s"
   },
   {
    "name": "G12",
    "ok": true,
-   "seen": "17 checks in 203.1 s"
+   "seen": "17 checks in 198.5 s"
   },
   {
    "name": "G13",
    "ok": true,
-   "seen": "47 checks in 194.5 s"
+   "seen": "49 checks in 231.9 s"
   },
   {
    "name": "G14",
    "ok": true,
-   "seen": "21 checks in 347.1 s"
+   "seen": "21 checks in 345.5 s"
   },
   {
    "name": "G15",
    "ok": true,
-   "seen": "21 checks in 94.5 s"
+   "seen": "21 checks in 98 s"
   },
   {
    "name": "G16",
    "ok": true,
-   "seen": "24 checks in 366.9 s"
+   "seen": "24 checks in 369.4 s"
   },
   {
    "name": "I01",
    "ok": true,
-   "seen": "48 checks in 67.8 s"
+   "seen": "48 checks in 66.1 s"
+  },
+  {
+   "name": "U01",
+   "ok": true,
+   "seen": "26 checks in 237.5 s"
+  },
+  {
+   "name": "U01 with the Windows program",
+   "ok": false,
+   "seen": "The journey ran to its end"
   },
   {
    "name": "Pictures inspected by eye for this build",
@@ -181,7 +199,7 @@
   {
    "name": "The source did not change during the check",
    "ok": true,
-   "seen": "aa8958ef19d7"
+   "seen": "0b92b3557697"
   }
  ],
  "gates": [
@@ -196,7 +214,7 @@
    "checks": 15,
    "failed": [],
    "remaining": "",
-   "build": "aa8958ef19d7"
+   "build": "0b92b3557697"
   },
   {
    "id": "G02",
@@ -209,7 +227,7 @@
    "checks": 10,
    "failed": [],
    "remaining": "",
-   "build": "aa8958ef19d7"
+   "build": "0b92b3557697"
   },
   {
    "id": "G03",
@@ -222,7 +240,7 @@
    "checks": 18,
    "failed": [],
    "remaining": "",
-   "build": "aa8958ef19d7"
+   "build": "0b92b3557697"
   },
   {
    "id": "G04",
@@ -235,7 +253,7 @@
    "checks": 11,
    "failed": [],
    "remaining": "",
-   "build": "aa8958ef19d7"
+   "build": "0b92b3557697"
   },
   {
    "id": "G05",
@@ -248,7 +266,7 @@
    "checks": 14,
    "failed": [],
    "remaining": "",
-   "build": "aa8958ef19d7"
+   "build": "0b92b3557697"
   },
   {
    "id": "G06",
@@ -261,7 +279,7 @@
    "checks": 19,
    "failed": [],
    "remaining": "",
-   "build": "aa8958ef19d7"
+   "build": "0b92b3557697"
   },
   {
    "id": "G07",
@@ -274,7 +292,7 @@
    "checks": 17,
    "failed": [],
    "remaining": "",
-   "build": "aa8958ef19d7"
+   "build": "0b92b3557697"
   },
   {
    "id": "G08",
@@ -287,7 +305,7 @@
    "checks": 20,
    "failed": [],
    "remaining": "",
-   "build": "aa8958ef19d7"
+   "build": "0b92b3557697"
   },
   {
    "id": "G09",
@@ -300,7 +318,7 @@
    "checks": 96,
    "failed": [],
    "remaining": "",
-   "build": "aa8958ef19d7"
+   "build": "0b92b3557697"
   },
   {
    "id": "G10",
@@ -313,7 +331,7 @@
    "checks": 16,
    "failed": [],
    "remaining": "",
-   "build": "aa8958ef19d7"
+   "build": "0b92b3557697"
   },
   {
    "id": "G11",
@@ -326,7 +344,7 @@
    "checks": 29,
    "failed": [],
    "remaining": "",
-   "build": "aa8958ef19d7"
+   "build": "0b92b3557697"
   },
   {
    "id": "G12",
@@ -339,7 +357,7 @@
    "checks": 17,
    "failed": [],
    "remaining": "",
-   "build": "aa8958ef19d7"
+   "build": "0b92b3557697"
   },
   {
    "id": "G13",
@@ -349,10 +367,10 @@
    "evidence": "evidence/release/G13.json",
    "command": "node tests/gates/run.mjs --target linux --only G13",
    "result": "pass",
-   "checks": 47,
+   "checks": 49,
    "failed": [],
    "remaining": "Pictures come from a processor-drawn view. Colours and edges can differ slightly on a graphics card.",
-   "build": "aa8958ef19d7"
+   "build": "0b92b3557697"
   },
   {
    "id": "G14",
@@ -365,7 +383,7 @@
    "checks": 21,
    "failed": [],
    "remaining": "The target computer (i7-2600, GT 710) was not available. Speed there is not known.",
-   "build": "aa8958ef19d7"
+   "build": "0b92b3557697"
   },
   {
    "id": "G15",
@@ -378,7 +396,7 @@
    "checks": 21,
    "failed": [],
    "remaining": "A copy of the Windows program was started through Wine with one line taken out, because Wine cannot run Chromium’s sandbox. It was not started on a real Windows computer. Windows verification is incomplete.",
-   "build": "aa8958ef19d7"
+   "build": "0b92b3557697"
   },
   {
    "id": "G16",
@@ -391,7 +409,7 @@
    "checks": 24,
    "failed": [],
    "remaining": "",
-   "build": "aa8958ef19d7"
+   "build": "0b92b3557697"
   }
  ]
 }

@@ -1,0 +1,113 @@
+{
+ "gate": "U01",
+ "target": "win",
+ "build": "0b92b3557697",
+ "at": "2026-12-25T20:15:08.055Z",
+ "checks": [
+  {
+   "name": "With nothing published yet, the bench opens as before",
+   "pass": true,
+   "seen": "7514 ms"
+  },
+  {
+   "name": "It asked GitHub once and nobody else",
+   "pass": true,
+   "seen": "github.com/MichaelHaber0/workbench.md-application-build/releases/latest/download/update.json"
+  },
+  {
+   "name": "Without internet it opens as well",
+   "pass": true,
+   "seen": "6636 ms"
+  },
+  {
+   "name": "A newer version shows what is happening",
+   "pass": true,
+   "seen": "Updating Workbench Version 1.2.0 replaces 1.1.0. Your projects stay as they are. 4.6 of 14.0 MB Open now"
+  },
+  {
+   "name": "and then opens by itself",
+   "pass": true,
+   "seen": "13357 ms with a download slowed to 5 s"
+  },
+  {
+   "name": "It says so once",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "and lists what is new",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "The projects are still there",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "Only the small part was downloaded",
+   "pass": true,
+   "seen": "github.com/MichaelHaber0/workbench.md-application-build/releases/download/v1.2.0/workbench-1.2.0-app.wbpack, release-assets.githubusercontent.com/files/workbench-1.2.0-app.wbpack"
+  },
+  {
+   "name": "and can be opened",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "Starting it twice still gives one window",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "The next start uses it right away, without another download",
+   "pass": true,
+   "seen": "6644 ms"
+  },
+  {
+   "name": "The program folder was not changed",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "A damaged download is thrown away and the bench opens",
+   "pass": true,
+   "seen": "failed, 1.2.0"
+  },
+  {
+   "name": "“Open now” opens the bench without waiting",
+   "pass": true,
+   "seen": "loading, 9494 ms"
+  },
+  {
+   "name": "The download goes on, and Settings says it is ready",
+   "pass": true,
+   "seen": "Version 1.3.0 is ready. It is used the next time you open Workbench."
+  },
+  {
+   "name": "and the next start uses it",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "A version that cannot start is given up, and the one before opens",
+   "pass": true,
+   "seen": "broken"
+  },
+  {
+   "name": "The journey ran to its end",
+   "pass": false,
+   "seen": "Error: The program did not end after its window was closed.\n    at Object.close (file://(project)/tests/gates/update.mjs:25:423)\n    at async U01 (file://(project)/tests/gates/update.mjs:42:341)\n    at async Object.run (file://(project)/tests/gates/kit.mjs:17:49)\n    at async file://(project)/tests/gates/run.mjs:3:270"
+  }
+ ],
+ "shots": [
+  "evidence/gates/win/shots/U01-1-updating.png",
+  "evidence/gates/win/shots/U01-2-updated.png",
+  "evidence/gates/win/shots/U01-3-settings.png"
+ ],
+ "notes": [
+  "Unpacked copy. Changed for this test: it also trusts the test certificate, and Chromium’s sandbox is off because Wine cannot run it."
+ ],
+ "seconds": 139,
+ "pass": false
+}

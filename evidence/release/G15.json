@@ -1,13 +1,13 @@
 {
  "gate": "G15",
  "target": "linux",
- "build": "aa8958ef19d7",
- "at": "2026-12-25T07:26:59.230Z",
+ "build": "0b92b3557697",
+ "at": "2026-12-25T20:02:15.302Z",
  "checks": [
   {
    "name": "The Windows package is from this source",
    "pass": true,
-   "seen": "aa8958ef19d7 and aa8958ef19d7"
+   "seen": "0b92b3557697 and 0b92b3557697"
   },
   {
    "name": "Folder and ZIP exist",
@@ -22,7 +22,7 @@
   {
    "name": "The extracted copy is complete",
    "pass": true,
-   "seen": "77 files"
+   "seen": "84 files"
   },
   {
    "name": "Workbench.exe is a 64-bit Windows program",
@@ -67,7 +67,7 @@
   {
    "name": "The extracted Windows program opens its window",
    "pass": true,
-   "seen": "7571 ms under Wine, without the sandbox"
+   "seen": "6931 ms under Wine, without the sandbox"
   },
   {
    "name": "The 3D view draws the device",
@@ -124,20 +124,20 @@
   "This machine runs Linux. The Windows program was started through Wine 11, which imitates Windows. Wine cannot run Chromium’s sandbox, so the line that turns it on was taken out of the unpacked copy before the start; every other file is as shipped. The unchanged program has not been started, and nothing has run on a real Windows computer."
  ],
  "package": {
-  "name": "Workbench-1.0.0-win-x64",
-  "build": "aa8958ef19d7",
-  "version": "1.0.0",
+  "name": "Workbench-1.1.0-win-x64",
+  "build": "0b92b3557697",
+  "version": "1.1.0",
   "electron": "45.8.2",
-  "files": 77,
-  "bytes": 356556411,
+  "files": 84,
+  "bytes": 356267045,
   "exe": "Workbench.exe",
-  "exeSha256": "9bda0cb22aa019d069b9aec3c60b20d928a165d0a6bf730e8aeb7d21d2954ae4",
+  "exeSha256": "6870af57c515b1062c5232a4b6a188a25cb43048e54de653409844557407107d",
   "signed": false,
-  "contents": "e9ed3d1804a7008c1c797f1ca6a4251ed80dfba60da76894c76cdadf84760221",
-  "zip": "Workbench-1.0.0-win-x64.zip",
-  "zipBytes": 163736817,
-  "zipSha256": "ce2e78977f376a72dde2d771657d8a2bda26101d64bc2007cf21df2285dd833f"
+  "contents": "901c79116f52ac46ad422df1fcaba17101552783a02bbb4cd9e7e1a6c8a12f54",
+  "zip": "Workbench-1.1.0-win-x64.zip",
+  "zipBytes": 163650975,
+  "zipSha256": "b056ec81bd9cf47c02ddfbc99b0db80fa8d505d824f6142130dc3ddfc4f3cc12"
  },
- "seconds": 94.5,
+ "seconds": 98,
  "pass": true
 }
