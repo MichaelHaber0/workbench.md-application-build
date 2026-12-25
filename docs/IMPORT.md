@@ -9,7 +9,7 @@ Press “Import a real product” (Ctrl+I), type a name, model number or barcode
 1. **Name it.** “Samsung QN65S90DAFXZA” works better than “Samsung TV”. A barcode number or the address of a product page also works. A photo of the label works under “Add a document or picture”.
 2. **Check it is the right one.** Exact matches start by themselves. If a letter is different, you are asked. A similar product is never used in place of yours.
 3. **Read the overview.** Each value shows its status. Click a value to see the source, the page and the words that were read. If sources disagree, both values are shown and you choose.
-4. **Add what you have.** A manual or data sheet (PDF), a photo of the rating label, a parts list (CSV) or a CAD file (STEP, STL, GLB) fills gaps. CAD files are added on the “Sources” page.
+4. **Add what you have.** A manual or data sheet (PDF), a photo of the rating label, a parts list (CSV) or a CAD file (STEP, IGES, STL, OBJ, GLB) fills gaps. CAD files are added on the “Sources” page.
 5. **Build it on the bench.** The model is a normal project. The imported product itself stays untouched, so “Compare” can always show what you changed.
 
 ## What a status means
@@ -122,7 +122,7 @@ Read from the real sites with the finished code, without help by hand. Sites cha
 - A shape worked out from photos. Pictures give text and codes only.
 - Looking up an FCC ID. The FCC site refuses automatic reading. Save the PDFs of the filing and add them.
 - Inner circuits, firmware and chip pinouts of a real product.
-- IGES, OBJ and native CAD formats. Convert them to STEP first.
+- The own formats of CAD programs, such as SLDPRT, IPT or DWG. Save them as STEP first.
 - Recognizing a product from a picture without readable text.
 - Languages other than English on labels. PDF text in other languages is read, but fewer values are recognized.
 - Anything behind a login, payment or robot check. The program never tries to get around these.
