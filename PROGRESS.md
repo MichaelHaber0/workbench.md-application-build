@@ -1,0 +1,26 @@
+# Progress
+
+The state of the build for whoever continues it. Results come from `docs/acceptance.json`, which the release check writes.
+
+## Done
+
+- The bench: taking apart and putting back with real blockers, tools, fasteners, a tray, exploded and section views, measuring, aligning.
+- Simulation of circuits, motion, heat, light, fluid and logic from the parts on the bench. 70 results against hand calculations, 11 against ngspice.
+- 224 parts, 18 devices, 9 lessons, 9 mystery repairs, the part studio, custom behaviour, part packs.
+- Saving with backups, recovery after a crash, moving a profile, export to nine formats.
+- Import of real products: `docs/IMPORT.md` lists what is complete, partial and not supported.
+- Windows folder and ZIP, started through Wine.
+
+## Open
+
+- **Not run on a real Windows computer.** Start the program there, press “Measure” in Settings, and compare with `evidence/release/benchmark.json`.
+- **Not run on the target computer** (i7-2600, GT 710). Its speed is unknown.
+- The program is not signed, so Windows shows a warning at the first start.
+- Drivers and screens: high-DPI scaling, a second screen, and real graphics cards are only covered by settings, not by a run.
+
+## How to continue
+
+1. `npm ci`, then `npm run check`.
+2. One gate alone: `node scripts/package.mjs linux --no-zip`, then `node tests/gates/run.mjs --only G06`. On a machine without a screen put `xvfb-run -a` in front.
+3. The picture review in `evidence/visual/review.json` belongs to one build. After a change to the program, look at new pictures and write it again. The release check refuses an old one.
+4. Real imports by hand: `node scripts/run.mjs scripts/import-live.ts`.
