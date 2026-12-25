@@ -40,7 +40,7 @@ Up to an hour. Leave the mouse and keyboard alone. The launch and package gates 
 node tests/gates/pc-bench.mjs
 ```
 
-About two minutes. Writes `evidence/pc/benchmark.json` and two pictures of the back glass, one of them straight from above. Drawn without a graphics card, dark dots and thin lines from the parts underneath still show through the glass in a few places: dots near the charging port, and thin upright lines when seen from above. If your two pictures have none, a real graphics card does not have this fault. It refuses to count a computer that draws without a graphics card.
+About two minutes. Writes `evidence/pc/benchmark.json` and two pictures of the back glass, one of them straight from above. The glass should be plain in both. Drawn without a graphics card, dark dots and thin lines from the parts underneath used to show through it. That is fixed there and G13 checks it, but nobody has looked at it on a real graphics card yet. It refuses to count a computer that draws without a graphics card.
 
 ## Before you publish results
 
