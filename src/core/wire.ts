@@ -1,13 +1,37 @@
 import type { Conn, Project, V3 } from './types';
 import { add, len, mul, sub, norm } from './math3';
 import { flatten, portAt, portsOf, type Flat } from './flat';
-import { rot } from './math3';
+import { cross, qinv, rot } from './math3';
+import { knownGeo, worldBox, type PartGeo } from './geom';
 /** Centre line of a wire: port, a short straight stub, waypoints, stub, port. `off` holds display offsets, for example while exploded. */
 export function wirePath(p: Project, c: Conn, f: Flat = flatten(p), off?: Map<string, V3>, raw = false): V3[] | null {
   const A = portAt(p, c.a, f), B = portAt(p, c.b, f); if (!A || !B) return null; const oa = off?.get(c.a[0]) ?? [0, 0, 0], ob = off?.get(c.b[0]) ?? [0, 0, 0], a = add(A, oa as V3), b = add(B, ob as V3);
   const stub = (e: Conn['a'], q: V3): V3 | null => { const d = portsOf(p, e[0])?.find(x => x.id === e[1])?.dir, i = p.instances[e[0]]; return d && i ? add(q, mul(rot(i.rot, norm(d)), 4)) : null; };
   const n = c.route?.length ?? 0, mid = (c.route ?? []).map((q, k) => { const t = (k + 1) / (n + 1); return add(q, add(mul(oa as V3, 1 - t), mul(ob as V3, t))); }), sa = stub(c.a, a), sb = stub(c.b, b), pts: V3[] = [a, ...(sa ? [sa] : []), ...mid, ...(sb ? [sb] : []), b];
-  if (!raw && !n && c.style !== 'flex' && c.style !== 'none') { const L = len(sub(b, a)); if (L > 14) { const m = mul(add(a, b), 0.5); pts.splice(sa ? 2 : 1, 0, add(m, [0, 0, -Math.min(9, L * 0.08)])); } } return pts;
+  if (!raw && !n && c.style !== 'flex' && c.style !== 'none') { const L = len(sub(b, a)); if (L > 14) { const free = off ? null : clear(f, a, sa ?? a, sb ?? b, b, L); if (free) return free; const m = mul(add(a, b), 0.5); pts.splice(sa ? 2 : 1, 0, add(m, [0, 0, -Math.min(9, L * 0.08)])); } } return pts;
+}
+/** Vertical lines through one body and where they cross its skin, so that a point can be tested without walking all triangles. */
+interface Cols { n: number; lo: V3; hi: V3; z: Float32Array[] }
+interface Solid { n: number; mid: V3; R: number; low: number; pos: V3; inv: ReturnType<typeof qinv>; mir: boolean; open: boolean; geo: PartGeo }
+const COLS = new WeakMap<Float32Array, Cols>(), SOLIDS = new WeakMap<Flat, Solid[]>(), ONE = new Map<string, Solid>(), PATHS = new Map<string, V3[]>(); let made = 0;
+/** Every placed part as an obstacle. A part that did not move keeps its number, and a wire is planned again only when its ends or the numbers around it change. */
+function solids(f: Flat): Solid[] | null {
+  const h = SOLIDS.get(f); if (h) return h; const out: Solid[] = []; if (ONE.size > 4000) ONE.clear(); for (const x of f.parts) { const g = knownGeo(x.def, x.p); if (!g) return null; const k = `${g.key}|${x.pos.map(v => v.toFixed(3))}|${x.rot.map(v => v.toFixed(5))}|${x.mir}`; let o = ONE.get(k); if (!o || o.geo !== g) { o = { n: ++made, mid: add(x.pos, rot(x.rot, mul(add(g.box.min, g.box.max), 0.5))), R: len(sub(g.box.max, g.box.min)) / 2, low: worldBox({ geo: g, pos: x.pos, rot: x.rot, mir: x.mir }).min[2], pos: x.pos, inv: qinv(x.rot), mir: x.mir, open: g.open, geo: g }; ONE.set(k, o); } out.push(o); } SOLIDS.set(f, out); return out;
+}
+function columns(P: Float32Array): Cols {
+  const h = COLS.get(P); if (h) return h; const n = 44, lo: V3 = [Infinity, Infinity, Infinity], hi: V3 = [-Infinity, -Infinity, -Infinity], L: number[][] = Array.from({ length: n * n }, () => []); for (let i = 0; i < P.length; i++) { const k = i % 3; if (P[i] < lo[k]) lo[k] = P[i]; if (P[i] > hi[k]) hi[k] = P[i]; }
+  const sx = (hi[0] - lo[0]) / n || 1, sy = (hi[1] - lo[1]) / n || 1, at = (v: number, o: number, s: number) => (v - o) / s - 0.5; for (let i = 0; i < P.length; i += 9) { const [ax, ay, az, bx, by, bz, cx, cy, cz] = [P[i], P[i + 1], P[i + 2], P[i + 3], P[i + 4], P[i + 5], P[i + 6], P[i + 7], P[i + 8]], d = (by - cy) * (ax - cx) + (cx - bx) * (ay - cy); if (Math.abs(d) < 1e-9) continue;
+    const x0 = Math.max(0, Math.ceil(at(Math.min(ax, bx, cx), lo[0], sx))), x1 = Math.min(n - 1, Math.floor(at(Math.max(ax, bx, cx), lo[0], sx))), y0 = Math.max(0, Math.ceil(at(Math.min(ay, by, cy), lo[1], sy))), y1 = Math.min(n - 1, Math.floor(at(Math.max(ay, by, cy), lo[1], sy))); for (let u = x0; u <= x1; u++) for (let v = y0; v <= y1; v++) { const x = lo[0] + (u + 0.5003) * sx, y = lo[1] + (v + 0.5007) * sy, p = ((by - cy) * (x - cx) + (cx - bx) * (y - cy)) / d, q = ((cy - ay) * (x - cx) + (ax - cx) * (y - cy)) / d, r = 1 - p - q; if (p >= 0 && q >= 0 && r >= 0) L[u * n + v].push(p * az + q * bz + r * cz); } }
+  const c = { n, lo, hi, z: L.map(l => (l.length % 2 ? new Float32Array(0) : Float32Array.from(l).sort())) }; COLS.set(P, c); return c;
+}
+const within = (c: Cols, q: V3) => { if (q[0] <= c.lo[0] || q[0] >= c.hi[0] || q[1] <= c.lo[1] || q[1] >= c.hi[1] || q[2] <= c.lo[2] || q[2] >= c.hi[2]) return false; const z = c.z[Math.floor(((q[0] - c.lo[0]) / (c.hi[0] - c.lo[0])) * c.n) * c.n + Math.floor(((q[1] - c.lo[1]) / (c.hi[1] - c.lo[1])) * c.n)]; let k = 0; for (const v of z ?? []) if (v > q[2]) k++; return k % 2 === 1; };
+/** A loose wire hangs, arches over what is in between, or goes around it. Of a few such ways this takes the one with the least of its length inside solid parts, then the shortest. Null while a shape is not built yet. */
+function clear(f: Flat, a: V3, sa: V3, sb: V3, b: V3, L: number): V3[] | null {
+  const S = solids(f); if (!S) return null; const m = mul(add(a, b), 0.5), top = Math.max(sa[2], sb[2]), reach = Math.min(60, 12 + L * 0.5), floor = S.reduce((z, o) => Math.min(z, o.low), Infinity), by = S.filter(o => !o.open && len(sub(o.mid, m)) <= o.R + L / 2 + reach), key = `${[a, sa, sb, b].flat().map(v => v.toFixed(3))}|${floor.toFixed(2)}|${by.map(o => o.n)}`, h = PATHS.get(key); if (h) return h;
+  const near = by.flatMap(o => o.geo.meshes.map(e => ({ c: columns(e.pos), pos: o.pos, inv: o.inv, mir: o.mir, mid: o.mid, r2: o.R * o.R })));
+  const u = sub(b, a), w = Math.hypot(u[0], u[1]) > 1 ? norm(cross(u, [0, 0, 1])) : ([1, 0, 0] as V3), up = (q: V3, z: number): V3 => [q[0], q[1], z], lerp = (t: number) => add(mul(a, 1 - t), mul(b, t)), ways: V3[][] = [[add(m, [0, 0, -Math.min(9, L * 0.08)])], ...[3, 8, 15, 26, 42].filter(z => z < reach).flatMap(z => [[up(m, top + z)], [up(lerp(0.2), top + z), up(lerp(0.8), top + z)]]), ...[0.2, -0.2, 0.45, -0.45].flatMap(k => [[add(up(m, Math.max(m[2], top)), mul(w, k * L))], [add(up(m, top + 10), mul(w, k * L))]])];
+  const step = Math.max(2.5, L / 60); let best: { c: number; l: V3[] } | null = null; ways.forEach((mid, k) => { const l = [a, ...(sa === a ? [] : [sa]), ...mid, ...(sb === b ? [] : [sb]), b], s = smooth(l, 5); let c = k * 0.15 + pathLen(s) * 0.06; for (let i = 1; i < s.length && (!best || c < best.c); i++) { const d = sub(s[i], s[i - 1]), D = len(d), n = Math.max(1, Math.ceil(D / step)); for (let j = 0; j < n; j++) { const q = add(s[i - 1], mul(d, (j + 0.5) / n)); if (len(sub(q, a)) < 5 || len(sub(q, b)) < 5) continue; if (near.some(o => { const x = q[0] - o.mid[0], y = q[1] - o.mid[1], z = q[2] - o.mid[2]; if (x * x + y * y + z * z > o.r2) return false; const t = rot(o.inv, sub(q, o.pos)); if (o.mir) t[0] = -t[0]; return within(o.c, t); }) || q[2] < floor) c += (3 * D) / n; } } if (!best || c < best.c) best = { c, l }; });
+  if (PATHS.size > 800) PATHS.clear(); PATHS.set(key, best!.l); return best!.l;
 }
 export const pathLen = (l: V3[]) => l.slice(1).reduce((s, q, i) => s + len(sub(q, l[i])), 0);
 /** Smooth the path into many points for drawing. */

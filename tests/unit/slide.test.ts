@@ -1,0 +1,9 @@
+import { beforeAll, describe, expect, it } from 'vitest';
+import { bestUnit, fmt, parseQuantity, slide } from '../../src/core/units'; import { LIB } from '../../src/content/dsl'; import '../../src/content/presets'; import { initGeom } from '../../src/core/geom'; import type { Dim } from '../../src/core/units';
+beforeAll(async () => { await initGeom(); });
+const all = () => [...LIB.values()].flatMap(d => (d.params ?? []).filter(q => q.min !== undefined && q.max !== undefined && !q.opts && Number.isFinite(q.min) && q.max > q.min).map(q => ({ id: `${d.id}.${q.k}`, q: q as { dim: Dim; unit?: string; v: number; min: number; max: number } })));
+describe('sliders', () => {
+  it('reach both ends, never leave the range, and every step changes the value', () => { expect(all().length).toBeGreaterThan(300); for (const { id, q } of all()) { const s = slide(q); expect(s.val(0), id).toBeCloseTo(q.min, 12); expect(s.val(200), id).toBeCloseTo(q.max, 9); let b = -Infinity; for (let t = 0; t <= 200; t++) { const v = s.val(t); expect(v, `${id} at ${t}`).toBeGreaterThan(b); expect(v).toBeGreaterThanOrEqual(q.min); expect(v).toBeLessThanOrEqual(q.max * (1 + 1e-9)); b = v; } } });
+  it('one step from the usual value is a small change', () => { for (const { id, q } of all()) { if (q.v <= 0 || q.min < 0) continue; const s = slide(q), t = s.pos(q.v), n = s.val(Math.min(200, t + 1)); expect(n, id).toBeLessThan(q.v * 1.45); } const r = all().find(x => x.id === 'resistor.R')!.q, s = slide(r); expect(s.val(s.pos(47) + 1)).toBeLessThan(60); });
+  it('large and small figures use a fitting unit instead of a power of ten', () => { expect(fmt(5e6, 'resistance', 'Ω')).toBe('5 MΩ'); expect(fmt(330, 'resistance', 'Ω')).toBe('330 Ω'); expect(bestUnit(5e6, 'resistance', 'Ω')).toBe('MΩ'); expect(bestUnit(0, 'current', 'A')).toBe('A'); expect(parseQuantity('230 µA', 'current').si).toBeCloseTo(230e-6, 12); });
+});

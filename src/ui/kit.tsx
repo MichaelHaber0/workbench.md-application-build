@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode, type CSSProperties } from 'react';
 import type { Dim } from '../core/units';
-import { fmt, parseQuantity, unitsOf, fromSI, sig, prefUnit } from '../core/units';
+import { bestUnit, fmt, parseQuantity, unitsOf, fromSI, sig, prefUnit } from '../core/units';
 import type { EvKind, PartDef } from '../core/types';
 import { params, buildPart } from '../core/geom';
 import { app, useS } from './store';
@@ -16,8 +16,8 @@ export function Tabs<T extends string>({ v, set, opts, label }: { v: T; set: (v:
 export function Pick<T extends string | number>({ v, set, opts, label, w }: { v: T; set: (v: T) => void; opts: [T, string][]; label: string; w?: number }) { return <select aria-label={label} title={label} style={w ? { width: w } : undefined} value={String(v)} onChange={e => { const o = opts.find(x => String(x[0]) === e.target.value); if (o) set(o[0]); }}>{opts.map(([k, t]) => <option key={String(k)} value={String(k)}>{t}</option>)}</select>; }
 /** A number with a unit. Accepts “4.7 k”, “1/4 in” or another unit of the same kind and says so when it cannot. */
 export function Qty({ si, dim, unit, set, label, disabled, small, digits = 6 }: { si: number; dim: Dim; unit?: string; set: (v: number) => void; label: string; disabled?: boolean; small?: boolean; digits?: number }) {
-  const u = unit ?? prefUnit(dim), show = () => `${sig(fromSI(si, u, dim), digits)}${u ? ' ' + u : ''}`, [t, setT] = useState(show()), [err, setErr] = useState(''), ed = useRef(false); useEffect(() => { if (!ed.current) { setT(show()); setErr(''); } }, [si, unit, dim]); // eslint-disable-line
-  const go = () => { ed.current = false; if (t.trim() === show()) { setErr(''); return; } try { const r = parseQuantity(t, dim, u); setErr(''); set(r.si); setT(`${sig(fromSI(r.si, u, dim), digits)}${u ? ' ' + u : ''}`); } catch (e) { setErr((e as Error).message); } };
+  const u = bestUnit(si, dim, unit ?? prefUnit(dim)), show = () => `${sig(fromSI(si, u, dim), digits)}${u ? ' ' + u : ''}`, [t, setT] = useState(show()), [err, setErr] = useState(''), ed = useRef(false); useEffect(() => { if (!ed.current) { setT(show()); setErr(''); } }, [si, unit, dim]); // eslint-disable-line
+  const go = () => { ed.current = false; if (t.trim() === show()) { setErr(''); return; } try { const r = parseQuantity(t, dim, u); setErr(''); set(r.si); const w = bestUnit(r.si, dim, unit ?? prefUnit(dim)); setT(`${sig(fromSI(r.si, w, dim), digits)}${w ? ' ' + w : ''}`); } catch (e) { setErr((e as Error).message); } };
   const nudge = (d: number) => { const v = fromSI(si, u, dim), st = 10 ** Math.floor(Math.log10(Math.abs(v) || 1) - 0.001); set(parseQuantity(sig(v + d * st * (Math.abs(v) >= 2 * st || !v ? 1 : 0.1), digits), dim, u).si); };
   return <span className={`qty ${err ? 'bad' : ''} ${small ? 'sm' : ''}`}><input type="text" aria-label={`${label}${unitsOf(dim).filter(Boolean).length ? `, in ${unitsOf(dim).filter(Boolean).join(', ')}` : ''}`} aria-invalid={!!err} value={t} disabled={disabled} onFocus={e => { ed.current = true; e.target.select(); }} onChange={e => setT(e.target.value)} onBlur={go} onKeyDown={e => { if (e.key === 'Enter') { go(); (e.target as HTMLInputElement).select(); ed.current = true; } else if (e.key === 'Escape') { ed.current = false; setT(show()); setErr(''); (e.target as HTMLInputElement).blur(); e.stopPropagation(); } else if (e.key === 'ArrowUp') { e.preventDefault(); ed.current = false; nudge(1); } else if (e.key === 'ArrowDown') { e.preventDefault(); ed.current = false; nudge(-1); } }} />{err && <em role="alert">{err}</em>}</span>;
 }

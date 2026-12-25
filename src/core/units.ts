@@ -62,7 +62,7 @@ export function parseQuantity(text: string, dim: Dim, unit = prefUnit(dim)): { s
   const m = /^\s*([-+−]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?)\s*(.*?)\s*$/i.exec(text.replace(',', '.'));
   if (!m) throw new Error(`Enter a number, for example "${dim === 'none' ? '3' : '3 ' + unit}".`);
   let u = m[2] || unit;
-  const names = unitsOf(dim);
+  const names = unitsOf(dim); if (!names.includes(u)) u = u.replace(/^[µμ]/, 'u');
   if (!names.includes(u)) {
     const alias = ({ k: 'kΩ', ohms: 'Ω', R: 'Ω', M: 'MΩ', c: '°C', C: '°C', '"': 'in', inch: 'in', inches: 'in', l: 'L', '°': 'deg', F: '°F' } as Record<string, string>)[u];
     u = alias && names.includes(alias) ? alias : names.find(n => n.toLowerCase() === u.toLowerCase()) ?? u;
@@ -81,11 +81,20 @@ const AUTO: Partial<Record<Dim, string[]>> = {
   current: ['A', 'mA', 'uA', 'nA'], voltage: ['V', 'mV'], power: ['W', 'mW', 'uW'], resistance: ['MΩ', 'kΩ', 'Ω', 'mΩ'], capacitance: ['F', 'mF', 'uF', 'nF', 'pF'],
   time: ['day', 'h', 'min', 's', 'ms', 'us'], torque: ['N·m', 'mN·m'], length: ['m', 'mm', 'um'], mass: ['kg', 'g', 'mg'], energy: ['Wh', 'mWh', 'J'], frequency: ['MHz', 'kHz', 'Hz'], volume: ['L', 'mL'], inductance: ['H', 'mH', 'uH'],
 };
+/** True when a figure in this unit would need a power of ten although a better unit exists. */
+const odd = (si: number, u: string, dim: Dim) => { const x = Math.abs(fromSI(si, u, dim)); return !!AUTO[dim]?.includes(u) && x > 0 && (x >= 1e6 || x < 1e-3); };
+/** The unit a figure reads best in: the usual one, unless that would need a power of ten. */
+export const bestUnit = (si: number, dim: Dim, u = prefUnit(dim)): string => { if (!Number.isFinite(si) || !odd(si, u, dim)) return u; const a = Math.abs(si), L = AUTO[dim]!; return L.find(x => a >= (DIMS[dim].u as U)[x][0] * 0.9999999) ?? L[L.length - 1]; };
+/** How a slider maps its 200 steps to a setting. Where the usual value is tiny beside the highest one, every step changes the value by the same ratio, so that both ends can be set. */
+export function slide(q: { dim: Dim; unit?: string; v: number; min: number; max: number }): { log: boolean; pos: (v: number) => number; val: (t: number) => number } {
+  const { min, max, v: d } = q, log = min >= 0 && d > 0 && (d < 0.05 * max || (min > 0 && max / min >= 1000)); if (!log) { const w = max - min; return { log, pos: v => Math.round(((v - min) / w) * 200), val: t => min + (w * t) / 200 }; }
+  const lo = min > 0 ? min : 10 ** Math.floor(Math.log10(d / 1000)), k = Math.log(max / lo); return { log, pos: v => (v < lo ? 0 : Math.max(min > 0 ? 0 : 1, Math.min(200, Math.round((Math.log(v / lo) / k) * 200)))), val: t => { if (t <= 0) return min; if (t >= 200) return max; const u = bestUnit(lo * Math.exp((k * t) / 200), q.dim, q.unit), r = toSI(Number(fromSI(lo * Math.exp((k * t) / 200), u, q.dim).toPrecision(3)), u, q.dim); return Math.min(max, Math.max(min, r)); } };
+}
 /** Human display. Unknown values say so instead of showing a made-up zero. */
 export function fmt(si: number | null | undefined, dim: Dim, unit?: string, digits = 4): string {
   if (si === null || si === undefined || !Number.isFinite(si)) return 'unavailable';
   if (dim === 'bool') return si ? 'on' : 'off';
-  let u = unit;
+  let u = unit; if (u && odd(si, u, dim)) u = undefined;
   if (!u) {
     const list = AUTO[dim];
     if (list) { const a = Math.abs(si); u = list.find(x => a >= (DIMS[dim].u as U)[x][0] * 0.9999999) ?? (a === 0 ? prefUnit(dim) : list[list.length - 1]); if (dim === 'time' && a === 0) u = 's'; } else u = prefUnit(dim);

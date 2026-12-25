@@ -2,7 +2,7 @@
 
 A local, offline 3D engineering studio for Windows. Take devices apart and put them back together, build circuits and mechanisms from real parts, measure them, find faults, invent your own parts, and import real products from open sources. Built with Electron, React and Three.js. No account, key, subscription or telemetry.
 
-![The phone study on the bench](docs/pictures/phone-open.png)
+![The phone study on the bench](docs/pictures/phone-open.jpg)
 
 ## Use it on Windows
 
@@ -10,7 +10,7 @@ Build the program (see below), then open `release/Workbench-1.0.0-win-x64/Workbe
 
 The program works offline. Only “Import a real product” uses the internet, and only when you start an import.
 
-**Status.** The program is tested on Linux without a graphics card, and the Windows version is started there through Wine. It has not been run on a real Windows computer yet. [docs/acceptance.json](docs/acceptance.json) holds the result of every release check, and what is still open.
+**Status.** The program is tested on Linux without a graphics card, and the Windows version is started there through Wine. It has not been run on a real Windows computer yet. [Checking on Windows](docs/WINDOWS_CHECK.md) says how to do that. [docs/acceptance.json](docs/acceptance.json) holds the result of every release check, and what is still open.
 
 ## Build it from source
 
