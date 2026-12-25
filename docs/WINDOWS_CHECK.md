@@ -40,7 +40,7 @@ About 25 minutes. Leave the mouse and keyboard alone. The launch and package gat
 node tests/gates/pc-bench.mjs
 ```
 
-Writes `evidence/pc/benchmark.json` and two close pictures of the back glass. It refuses to count a computer that draws without a graphics card.
+About two minutes. Writes `evidence/pc/benchmark.json` and two pictures of the back glass, one of them straight from above. Drawn without a graphics card, dark dots and thin lines from the parts underneath show through the glass, most clearly the ring of the charging coil. If your two pictures have none, a real graphics card does not have this fault. It refuses to count a computer that draws without a graphics card.
 
 ## Before you publish results
 
