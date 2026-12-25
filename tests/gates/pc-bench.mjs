@@ -1,0 +1,19 @@
+// Drawing speed on this computer's own graphics card. On Windows:  node scripts/package.mjs win   and then   node tests/gates/pc-bench.mjs
+// Writes evidence/pc/benchmark.json and a close look at the back glass. Only measured numbers are written. Without a real graphics card the result goes to evidence/tmp/ and does not count.
+import { execFileSync } from 'node:child_process'; import { mkdirSync, writeFileSync } from 'node:fs'; import os from 'node:os'; import path from 'node:path';
+import { ROOT, WIN, profile, scrub, wait } from './kit.mjs'; import { audit } from './ui3.mjs'; import { quality, speed } from './ui6.mjs'; import { buildId } from '../../scripts/build-id.mjs'; import { launch } from '../e2e/launch.mjs'; import { ui } from '../e2e/ui.mjs';
+const LOW = 'Low, for old graphics cards', sec = 10, rx = s => new RegExp(s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), big = audit().presets.reduce((a, b) => (b.parts > a.parts ? b : a)), g = { R: {} }, a = await launch({ target: WIN ? 'win' : 'linux', user: profile('bench'), size: [1280, 720] }), u = ui(a.page), rows = [];
+const cards = () => { try { return JSON.parse(execFileSync('powershell.exe', ['-NoProfile', '-Command', 'ConvertTo-Json @(Get-CimInstance Win32_VideoController | Select-Object Name, DriverVersion)'], { encoding: 'utf8' })).map(c => `${c.Name}, driver ${c.DriverVersion}`); } catch { return []; } };
+try {
+  await u.ready(120000); const screen = await a.page.evaluate(() => `${Math.round(window.screen.width * devicePixelRatio)} × ${Math.round(window.screen.height * devicePixelRatio)}`);
+  for (const [name, re, run] of [['iPhone 15 study, closed', /iPhone 15/, false], ['Studio Phone, running', /Studio Phone/, true], [`${big.name}, the largest preset (${big.parts} parts)`, rx(big.name), false]]) {
+    await u.key('Escape'); await u.rail('Projects'); await u.left.getByRole('button', { name: re }).first().click(); await u.ready(); await wait(1200); if (run) { await u.click('Run'); await wait(1500); }
+    for (const q of [LOW, 'High']) { await quality(u, q); if (run && !(await u.page.getByRole('button', { name: 'Pause' }).count())) await u.click('Run'); const r = await speed(u, sec, name, g); rows.push(r); console.log(`${name}, ${r.quality}: median ${r.medianMs} ms, 95 of 100 under ${r.p95Ms} ms`); }
+    if (run) await u.click('Pause').catch(() => {});
+  }
+  const gpu = rows[0].graphics, real = !/SwiftShader|Basic Render|llvmpipe|Software/i.test(gpu), dir = path.join(ROOT, 'evidence', real ? 'pc' : 'tmp'); mkdirSync(dir, { recursive: true });
+  await u.key('Escape'); await u.rail('Projects'); await u.left.getByRole('button', { name: /iPhone 15/ }).first().click(); await u.ready(); await u.rail('This project'); await u.pick('Back glass'); await u.page.locator('.cubev button', { hasText: 'Top' }).click(); await wait(900); await u.key('f'); await wait(1500); await u.key('Escape'); const b = await u.page.locator('.vp canvas').first().boundingBox(); await u.page.mouse.move(b.x + b.width * 0.6, b.y + b.height / 2);
+  for (const n of [1, 2]) { await u.shot(path.join(dir, `back-glass-${n}.png`)); await u.page.mouse.wheel(0, -500); await wait(1200); }
+  const out = { build: buildId(), at: new Date().toISOString(), machine: { graphics: gpu, cards: cards(), processor: os.cpus()[0].model.trim(), cores: os.cpus().length, memoryGB: Math.round(os.totalmem() / 2 ** 30), system: `${os.version()} ${os.release()}`, screen }, window: '1280 × 720', secondsEach: sec, note: 'Frame times are measured while the view turns. A screen that refreshes 60 times a second cannot show less than about 16.7 ms.', results: rows };
+  const f = path.join(dir, real ? 'benchmark.json' : 'pc-benchmark.json'); writeFileSync(f, scrub(JSON.stringify(out, null, 1))); console.log(real ? `Written: evidence/pc/benchmark.json` : `Drawn by ${gpu}. That is not a graphics card, so this is not evidence. Kept in evidence/tmp/.`);
+} finally { await a.close(); }

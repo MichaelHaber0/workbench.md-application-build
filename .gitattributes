@@ -1,0 +1,11 @@
+# The build id is a fingerprint of the source, and the tests compare files byte by byte.
+# Keep the same line ends on every computer, also where Git for Windows would change them.
+* text=auto eol=lf
+*.blend binary
+*.glb binary
+*.hdr binary
+*.ico binary
+*.png binary
+*.pdf binary
+*.stl binary
+*.zip binary
