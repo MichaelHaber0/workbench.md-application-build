@@ -2,7 +2,7 @@
  "gate": "G03",
  "target": "linux",
  "build": "0b92b3557697",
- "at": "2026-12-25T19:21:01.021Z",
+ "at": "2026-12-25T20:27:26.392Z",
  "checks": [
   {
    "name": "The rear camera is blocked, with names and reasons",
@@ -105,6 +105,6 @@
   "evidence/gates/linux/shots/G03-7-checks.png"
  ],
  "notes": [],
- "seconds": 94.7,
+ "seconds": 91.8,
  "pass": true
 }

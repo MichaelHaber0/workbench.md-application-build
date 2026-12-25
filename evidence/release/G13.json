@@ -2,7 +2,7 @@
  "gate": "G13",
  "target": "linux",
  "build": "0b92b3557697",
- "at": "2026-12-25T19:52:36.948Z",
+ "at": "2026-12-25T20:58:39.431Z",
  "checks": [
   {
    "name": "first screen: nothing covered, cut off, unnamed or too faint",
@@ -627,6 +627,6 @@
    "wide": false
   }
  },
- "seconds": 231.9,
+ "seconds": 230.4,
  "pass": true
 }

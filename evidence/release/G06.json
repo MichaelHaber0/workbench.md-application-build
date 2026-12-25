@@ -2,7 +2,7 @@
  "gate": "G06",
  "target": "linux",
  "build": "0b92b3557697",
- "at": "2026-12-25T19:26:36.090Z",
+ "at": "2026-12-25T20:32:47.583Z",
  "checks": [
   {
    "name": "The hollow base weighs what its walls weigh",
@@ -119,6 +119,6 @@
   "Driver links: Disconnect aa-alkaline-cell~2.p-motor-driver.p | Disconnect aa-alkaline-cell.n-motor-driver.n | Disconnect controller.q-motor-driver.ctl | Disconnect motor-driver.a-geared-motor.a | Disconnect motor-driver.b-geared-motor.b",
   "The system file picker was answered by the test. Everything else is a click."
  ],
- "seconds": 341.4,
+ "seconds": 335.9,
  "pass": true
 }

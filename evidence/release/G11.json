@@ -2,7 +2,7 @@
  "gate": "G11",
  "target": "linux",
  "build": "0b92b3557697",
- "at": "2026-12-25T19:47:37.902Z",
+ "at": "2026-12-25T20:53:40.287Z",
  "checks": [
   {
    "name": "io: every test passes",
@@ -41,7 +41,7 @@
   {
    "name": "Four imported parts are in the project, with their shapes inside the file",
    "pass": true,
-   "seen": "Lid, Knob, Tray, plate"
+   "seen": "Lid, plate, Knob, Tray"
   },
   {
    "name": "The plate has a port that you gave it",
@@ -106,7 +106,7 @@
   {
    "name": "guide is written",
    "pass": true,
-   "seen": "425937 bytes"
+   "seen": "425961 bytes"
   },
   {
    "name": "png is written",
@@ -151,7 +151,7 @@
   {
    "name": "The guide is one page without scripts or outside links",
    "pass": true,
-   "seen": "425933 characters"
+   "seen": "425957 characters"
   },
   {
    "name": "The picture is 2560 wide",
@@ -223,6 +223,6 @@
    "vol": 32275.33123300621
   }
  },
- "seconds": 99.7,
+ "seconds": 102.5,
  "pass": true
 }

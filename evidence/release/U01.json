@@ -2,12 +2,12 @@
  "gate": "U01",
  "target": "linux",
  "build": "0b92b3557697",
- "at": "2026-12-25T20:11:10.115Z",
+ "at": "2026-12-25T21:17:18.957Z",
  "checks": [
   {
    "name": "With nothing published yet, the bench opens as before",
    "pass": true,
-   "seen": "6443 ms"
+   "seen": "5558 ms"
   },
   {
    "name": "It asked GitHub once and nobody else",
@@ -17,7 +17,7 @@
   {
    "name": "Without internet it opens as well",
    "pass": true,
-   "seen": "6785 ms"
+   "seen": "5253 ms"
   },
   {
    "name": "A newer version shows what is happening",
@@ -27,7 +27,7 @@
   {
    "name": "and then opens by itself",
    "pass": true,
-   "seen": "15904 ms with a download slowed to 5 s"
+   "seen": "14956 ms with a download slowed to 5 s"
   },
   {
    "name": "It says so once",
@@ -36,7 +36,7 @@
   },
   {
    "name": "and lists what is new",
-   "pass": true,
+   "pass": false,
    "seen": ""
   },
   {
@@ -62,7 +62,7 @@
   {
    "name": "The next start uses it right away, without another download",
    "pass": true,
-   "seen": "6707 ms"
+   "seen": "6656 ms"
   },
   {
    "name": "The program folder was not changed",
@@ -77,7 +77,7 @@
   {
    "name": "“Open now” opens the bench without waiting",
    "pass": true,
-   "seen": "loading, 8397 ms"
+   "seen": "loading, 8739 ms"
   },
   {
    "name": "The download goes on, and Settings says it is ready",
@@ -112,7 +112,7 @@
   {
    "name": "A new Electron arrives with its own program file and is used",
    "pass": true,
-   "seen": "13553 ms"
+   "seen": "14955 ms"
   },
   {
    "name": "It really runs from the new folder",
@@ -127,7 +127,7 @@
   {
    "name": "and the old program file leads to it from then on",
    "pass": true,
-   "seen": "6451 ms"
+   "seen": "5554 ms"
   },
   {
    "name": "Turned off, it asks nobody and stays as it is",
@@ -141,6 +141,6 @@
   "evidence/gates/linux/shots/U01-3-settings.png"
  ],
  "notes": [],
- "seconds": 237.5,
- "pass": true
+ "seconds": 248.3,
+ "pass": false
 }

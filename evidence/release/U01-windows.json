@@ -2,12 +2,12 @@
  "gate": "U01",
  "target": "win",
  "build": "0b92b3557697",
- "at": "2026-12-25T20:15:08.055Z",
+ "at": "2026-12-25T21:21:27.730Z",
  "checks": [
   {
    "name": "With nothing published yet, the bench opens as before",
    "pass": true,
-   "seen": "7514 ms"
+   "seen": "7346 ms"
   },
   {
    "name": "It asked GitHub once and nobody else",
@@ -17,7 +17,7 @@
   {
    "name": "Without internet it opens as well",
    "pass": true,
-   "seen": "6636 ms"
+   "seen": "6776 ms"
   },
   {
    "name": "A newer version shows what is happening",
@@ -27,7 +27,7 @@
   {
    "name": "and then opens by itself",
    "pass": true,
-   "seen": "13357 ms with a download slowed to 5 s"
+   "seen": "13391 ms with a download slowed to 5 s"
   },
   {
    "name": "It says so once",
@@ -62,7 +62,7 @@
   {
    "name": "The next start uses it right away, without another download",
    "pass": true,
-   "seen": "6644 ms"
+   "seen": "6726 ms"
   },
   {
    "name": "The program folder was not changed",
@@ -77,7 +77,7 @@
   {
    "name": "“Open now” opens the bench without waiting",
    "pass": true,
-   "seen": "loading, 9494 ms"
+   "seen": "loading, 10024 ms"
   },
   {
    "name": "The download goes on, and Settings says it is ready",
@@ -95,9 +95,39 @@
    "seen": "broken"
   },
   {
-   "name": "The journey ran to its end",
-   "pass": false,
-   "seen": "Error: The program did not end after its window was closed.\n    at Object.close (file://(project)/tests/gates/update.mjs:25:423)\n    at async U01 (file://(project)/tests/gates/update.mjs:42:341)\n    at async Object.run (file://(project)/tests/gates/kit.mjs:17:49)\n    at async file://(project)/tests/gates/run.mjs:3:270"
+   "name": "It is not downloaded again",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "A version with an empty window is tried three times",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "and then the last good one is back",
+   "pass": true,
+   "seen": "broken"
+  },
+  {
+   "name": "A new Electron arrives with its own program file and is used",
+   "pass": true,
+   "seen": "22119 ms"
+  },
+  {
+   "name": "Old versions are cleared away",
+   "pass": true,
+   "seen": "1.5.0,1.6.0"
+  },
+  {
+   "name": "and the old program file leads to it from then on",
+   "pass": true,
+   "seen": "8298 ms"
+  },
+  {
+   "name": "Turned off, it asks nobody and stays as it is",
+   "pass": true,
+   "seen": "0 requests"
   }
  ],
  "shots": [
@@ -106,8 +136,10 @@
   "evidence/gates/win/shots/U01-3-settings.png"
  ],
  "notes": [
-  "Unpacked copy. Changed for this test: it also trusts the test certificate, and Chromium’s sandbox is off because Wine cannot run it."
+  "Unpacked copy. Changed for this test: it also trusts the test certificate, and Chromium’s sandbox is off because Wine cannot run it.",
+  "Wine did not let the program end: it waited for a graphics process that was already gone. Looked at, recognized and stopped. Windows has no such wait.",
+  "Wine did not let the program end: it waited for a graphics process that was already gone. Looked at, recognized and stopped. Windows has no such wait."
  ],
- "seconds": 139,
- "pass": false
+ "seconds": 268.5,
+ "pass": true
 }
