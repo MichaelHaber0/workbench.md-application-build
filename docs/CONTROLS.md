@@ -138,6 +138,7 @@ Every action is also in the search box at the top (Ctrl+K).
 | Lessons and mystery repairs | Shift+3 |
 | Invent: goals and comparison | Shift+4 |
 | Part studio: draw your own part | Shift+5 |
+| Import Technology: bring in a real product | Ctrl+I |
 | Inspector | Shift+6 |
 | Tray | Shift+7 |
 | Graph | Shift+8 |

@@ -1,0 +1,1307 @@
+{
+ "note": "Real products read from the real sites on the date of each entry. Run by hand with: node scripts/run.mjs scripts/import-live.ts. Sites change, so this is not part of the release check.",
+ "runs": [
+  {
+   "product": "Samsung QN65S90DAFXZA",
+   "at": "2026-12-25T02:49:49.701Z",
+   "found": true,
+   "title": "Samsung S90D QN65S90DAFXZA TV 165.1 cm (65\") 4K Ultra HD Smart TV Wi-Fi Black",
+   "why": "",
+   "near": [],
+   "sources": [
+    {
+     "publisher": "Open Icecat",
+     "rank": "catalog",
+     "url": "https://icecat.biz/en/p/x/x/x-118594690.html"
+    },
+    {
+     "publisher": "ENERGY STAR",
+     "rank": "registry",
+     "url": "https://data.energystar.gov/resource/pd96-rr3d.json?pd_id=3354311"
+    },
+    {
+     "publisher": "Samsung",
+     "rank": "maker",
+     "url": "https://objects.icecat.biz/objects/mmo_118594690_1716385207_1771_30.pdf"
+    }
+   ],
+   "fields": 38,
+   "status": {
+    "VERIFIED": 9,
+    "CORROBORATED": 0,
+    "INFERRED": 29,
+    "APPROXIMATED": 0,
+    "UNKNOWN": 1,
+    "CONFLICTING": 0
+   },
+   "coverage": [
+    {
+     "section": "Identity",
+     "have": 5,
+     "of": 6
+    },
+    {
+     "section": "Published data",
+     "have": 5,
+     "of": 5
+    },
+    {
+     "section": "Outer size and mass",
+     "have": 8,
+     "of": 8
+    },
+    {
+     "section": "Electrical data",
+     "have": 5,
+     "of": 5
+    },
+    {
+     "section": "Function",
+     "have": 0,
+     "of": 0,
+     "words": "No fixed list for this kind of product."
+    },
+    {
+     "section": "Named components",
+     "have": 4,
+     "of": 4,
+     "words": "6 listed, 0 of them seen in a guide or parts list. How many exist in total is unknown."
+    },
+    {
+     "section": "Assembly",
+     "have": 0,
+     "of": 0,
+     "words": "No guide or parts list was found, so the inside is unknown."
+    }
+   ],
+   "unknown": [
+    "Revision"
+   ],
+   "parts": 6,
+   "steps": 0,
+   "model": {
+    "level": 4,
+    "note": "Built from known sizes (outside). 2 approximate. 5 placeholders.",
+    "blocks": 8,
+    "orderRules": 5,
+    "triangles": 2644,
+    "broken": []
+   },
+   "calculations": [
+    {
+     "name": "Electrical load",
+     "status": "APPROXIMATED"
+    },
+    {
+     "name": "Warmth of the case",
+     "status": "APPROXIMATED"
+    }
+   ],
+   "valid": true,
+   "seconds": 14
+  },
+  {
+   "product": "Dell U2723QE",
+   "at": "2026-12-25T02:50:31.807Z",
+   "found": true,
+   "title": "DELL UltraSharp 27 4K USB-C Hub Monitor - U2723QE",
+   "why": "",
+   "near": [],
+   "sources": [
+    {
+     "publisher": "Open Icecat",
+     "rank": "catalog",
+     "url": "https://icecat.biz/en/p/x/x/x-108835996.html"
+    },
+    {
+     "publisher": "ENERGY STAR",
+     "rank": "registry",
+     "url": "https://data.energystar.gov/resource/qbg3-d468.json?pd_id=2392997"
+    },
+    {
+     "publisher": "Wikidata",
+     "rank": "community",
+     "url": "https://www.wikidata.org/wiki/Q136404829"
+    },
+    {
+     "publisher": "DELL",
+     "rank": "maker",
+     "url": "https://objects.icecat.biz/objects/mmo_108835996_1701957237_0054_57.pdf"
+    },
+    {
+     "publisher": "DELL",
+     "rank": "maker",
+     "url": "https://objects.icecat.biz/objects/mmo_108835996_1701957236_9523_57.pdf"
+    },
+    {
+     "publisher": "DELL",
+     "rank": "maker",
+     "url": "https://objects.icecat.biz/objects/mmo_108835996_1701957236_9732_57.pdf"
+    },
+    {
+     "publisher": "EU product register",
+     "rank": "registry",
+     "url": "https://objects.icecat.biz/objects/mmo_108835996_1713773974_0176_3245939.pdf"
+    },
+    {
+     "publisher": "DELL",
+     "rank": "maker",
+     "url": "https://objects.icecat.biz/objects/mmo_108835996_1701957237_0199_57.pdf"
+    }
+   ],
+   "fields": 35,
+   "status": {
+    "VERIFIED": 14,
+    "CORROBORATED": 1,
+    "INFERRED": 17,
+    "APPROXIMATED": 0,
+    "UNKNOWN": 3,
+    "CONFLICTING": 3
+   },
+   "coverage": [
+    {
+     "section": "Identity",
+     "have": 4,
+     "of": 6
+    },
+    {
+     "section": "Published data",
+     "have": 6,
+     "of": 6
+    },
+    {
+     "section": "Outer size and mass",
+     "have": 9,
+     "of": 9
+    },
+    {
+     "section": "Electrical data",
+     "have": 4,
+     "of": 5
+    },
+    {
+     "section": "Function",
+     "have": 0,
+     "of": 0,
+     "words": "No fixed list for this kind of product."
+    },
+    {
+     "section": "Named components",
+     "have": 0,
+     "of": 0,
+     "words": "16 listed, 15 of them seen in a guide or parts list. How many exist in total is unknown."
+    },
+    {
+     "section": "Assembly",
+     "have": 15,
+     "of": 15
+    }
+   ],
+   "unknown": [
+    "Barcode number",
+    "Revision",
+    "Supply frequency"
+   ],
+   "parts": 16,
+   "steps": 19,
+   "model": {
+    "level": 4,
+    "note": "Built from known sizes (outside). 2 approximate. 14 placeholders.",
+    "blocks": 17,
+    "orderRules": 26,
+    "triangles": 3984,
+    "broken": []
+   },
+   "calculations": [
+    {
+     "name": "Electrical load",
+     "status": "CONFLICTING"
+    },
+    {
+     "name": "Warmth of the case",
+     "status": "CONFLICTING"
+    }
+   ],
+   "valid": true,
+   "seconds": 42.1
+  },
+  {
+   "product": "Samsung SM-S921BZKDEUB",
+   "at": "2026-12-25T02:50:33.738Z",
+   "found": true,
+   "title": "Samsung Galaxy S24 15.8 cm (6.2\") Dual SIM Android 14 5G USB Type-C 8 GB 128 GB 4000 mAh Black",
+   "why": "",
+   "near": [],
+   "sources": [
+    {
+     "publisher": "Open Icecat",
+     "rank": "catalog",
+     "url": "https://icecat.biz/en/p/x/x/x-118055399.html"
+    },
+    {
+     "publisher": "EU product register",
+     "rank": "registry",
+     "url": "https://objects.icecat.biz/objects/mmo_118055399_1792702958_0725_318173.pdf"
+    }
+   ],
+   "fields": 33,
+   "status": {
+    "VERIFIED": 4,
+    "CORROBORATED": 0,
+    "INFERRED": 29,
+    "APPROXIMATED": 0,
+    "UNKNOWN": 5,
+    "CONFLICTING": 0
+   },
+   "coverage": [
+    {
+     "section": "Identity",
+     "have": 3,
+     "of": 6
+    },
+    {
+     "section": "Published data",
+     "have": 6,
+     "of": 6
+    },
+    {
+     "section": "Outer size and mass",
+     "have": 5,
+     "of": 5
+    },
+    {
+     "section": "Electrical data",
+     "have": 2,
+     "of": 4
+    },
+    {
+     "section": "Function",
+     "have": 0,
+     "of": 0,
+     "words": "No fixed list for this kind of product."
+    },
+    {
+     "section": "Named components",
+     "have": 6,
+     "of": 6,
+     "words": "7 listed, 0 of them seen in a guide or parts list. How many exist in total is unknown."
+    },
+    {
+     "section": "Assembly",
+     "have": 0,
+     "of": 0,
+     "words": "No guide or parts list was found, so the inside is unknown."
+    }
+   ],
+   "unknown": [
+    "On the market since",
+    "Region",
+    "Revision",
+    "Battery energy",
+    "Battery voltage"
+   ],
+   "parts": 7,
+   "steps": 0,
+   "model": {
+    "level": 4,
+    "note": "Built from known sizes (outside). 6 placeholders.",
+    "blocks": 8,
+    "orderRules": 6,
+    "triangles": 1536,
+    "broken": []
+   },
+   "calculations": [],
+   "valid": true,
+   "seconds": 1.9
+  },
+  {
+   "product": "PlayStation 5",
+   "at": "2026-12-25T02:50:37.612Z",
+   "found": true,
+   "title": "PlayStation 5",
+   "why": "",
+   "near": [],
+   "sources": [
+    {
+     "publisher": "iFixit",
+     "rank": "community",
+     "url": "https://www.ifixit.com/Device/PlayStation_5"
+    },
+    {
+     "publisher": "Wikidata",
+     "rank": "community",
+     "url": "https://www.wikidata.org/wiki/Q63184502"
+    }
+   ],
+   "fields": 10,
+   "status": {
+    "VERIFIED": 0,
+    "CORROBORATED": 1,
+    "INFERRED": 9,
+    "APPROXIMATED": 0,
+    "UNKNOWN": 12,
+    "CONFLICTING": 0
+   },
+   "coverage": [
+    {
+     "section": "Identity",
+     "have": 2,
+     "of": 6
+    },
+    {
+     "section": "Published data",
+     "have": 1,
+     "of": 2
+    },
+    {
+     "section": "Outer size and mass",
+     "have": 4,
+     "of": 4
+    },
+    {
+     "section": "Electrical data",
+     "have": 0,
+     "of": 3
+    },
+    {
+     "section": "Function",
+     "have": 0,
+     "of": 0,
+     "words": "No fixed list for this kind of product."
+    },
+    {
+     "section": "Named components",
+     "have": 2,
+     "of": 6,
+     "words": "26 listed, 24 of them seen in a guide or parts list. How many exist in total is unknown."
+    },
+    {
+     "section": "Assembly",
+     "have": 20,
+     "of": 24
+    }
+   ],
+   "unknown": [
+    "Model",
+    "Barcode number",
+    "Region",
+    "Revision",
+    "Resolution",
+    "Supply voltage",
+    "Highest power",
+    "Power in use",
+    "Memory",
+    "Storage",
+    "Wi-Fi",
+    "Bluetooth"
+   ],
+   "parts": 26,
+   "steps": 65,
+   "model": {
+    "level": 4,
+    "note": "Built from known sizes (outside). 1 approximate. 24 placeholders.",
+    "blocks": 26,
+    "orderRules": 40,
+    "triangles": 3656,
+    "broken": []
+   },
+   "calculations": [],
+   "valid": true,
+   "seconds": 3.9
+  },
+  {
+   "product": "Intel Core i7-2600",
+   "at": "2026-12-25T02:50:38.859Z",
+   "found": true,
+   "title": "Intel Core i7-2600",
+   "why": "",
+   "near": [],
+   "sources": [
+    {
+     "publisher": "Intel",
+     "rank": "maker",
+     "url": "https://www.intel.com/content/www/us/en/products/sku/52213/intel-core-i72600-processor-8m-cache-up-to-3-80-ghz/specifications.html"
+    }
+   ],
+   "fields": 13,
+   "status": {
+    "VERIFIED": 13,
+    "CORROBORATED": 0,
+    "INFERRED": 0,
+    "APPROXIMATED": 0,
+    "UNKNOWN": 6,
+    "CONFLICTING": 0
+   },
+   "coverage": [
+    {
+     "section": "Identity",
+     "have": 2,
+     "of": 6
+    },
+    {
+     "section": "Published data",
+     "have": 7,
+     "of": 8
+    },
+    {
+     "section": "Outer size and mass",
+     "have": 2,
+     "of": 3
+    },
+    {
+     "section": "Electrical data",
+     "have": 1,
+     "of": 1
+    },
+    {
+     "section": "Function",
+     "have": 0,
+     "of": 0,
+     "words": "No fixed list for this kind of product."
+    },
+    {
+     "section": "Named components",
+     "have": 0,
+     "of": 0,
+     "words": "None documented."
+    },
+    {
+     "section": "Assembly",
+     "have": 0,
+     "of": 0,
+     "words": "No guide or parts list was found, so the inside is unknown."
+    }
+   ],
+   "unknown": [
+    "Barcode number",
+    "On the market since",
+    "Region",
+    "Revision",
+    "Highest working temperature",
+    "Depth"
+   ],
+   "parts": 0,
+   "steps": 0,
+   "model": {
+    "level": 5,
+    "note": "Approximate shape (outside). 2 approximate.",
+    "blocks": 2,
+    "orderRules": 0,
+    "triangles": 708,
+    "broken": []
+   },
+   "calculations": [
+    {
+     "name": "Cooling",
+     "status": "APPROXIMATED"
+    }
+   ],
+   "valid": true,
+   "seconds": 1.2
+  },
+  {
+   "product": "ASUS ROG-STRIX-RTX4090-O24G-GAMING",
+   "at": "2026-12-25T02:50:39.837Z",
+   "found": true,
+   "title": "ASUS ROG GeForce RTX 4090 OC Edition 24GB NVIDIA GDDR6X",
+   "why": "",
+   "near": [],
+   "sources": [
+    {
+     "publisher": "Open Icecat",
+     "rank": "catalog",
+     "url": "https://icecat.biz/en/p/x/x/x-102191356.html"
+    }
+   ],
+   "fields": 20,
+   "status": {
+    "VERIFIED": 0,
+    "CORROBORATED": 0,
+    "INFERRED": 20,
+    "APPROXIMATED": 0,
+    "UNKNOWN": 5,
+    "CONFLICTING": 0
+   },
+   "coverage": [
+    {
+     "section": "Identity",
+     "have": 3,
+     "of": 6
+    },
+    {
+     "section": "Published data",
+     "have": 5,
+     "of": 5
+    },
+    {
+     "section": "Outer size and mass",
+     "have": 4,
+     "of": 5
+    },
+    {
+     "section": "Electrical data",
+     "have": 2,
+     "of": 3
+    },
+    {
+     "section": "Function",
+     "have": 0,
+     "of": 0,
+     "words": "No fixed list for this kind of product."
+    },
+    {
+     "section": "Named components",
+     "have": 3,
+     "of": 3,
+     "words": "4 listed, 0 of them seen in a guide or parts list. How many exist in total is unknown."
+    },
+    {
+     "section": "Assembly",
+     "have": 0,
+     "of": 0,
+     "words": "No guide or parts list was found, so the inside is unknown."
+    }
+   ],
+   "unknown": [
+    "On the market since",
+    "Region",
+    "Revision",
+    "Mass",
+    "Heat design power"
+   ],
+   "parts": 4,
+   "steps": 0,
+   "model": {
+    "level": 5,
+    "note": "Approximate shape (outside). 5 approximate.",
+    "blocks": 6,
+    "orderRules": 0,
+    "triangles": 3788,
+    "broken": []
+   },
+   "calculations": [
+    {
+     "name": "System power check",
+     "status": "INFERRED"
+    }
+   ],
+   "valid": true,
+   "seconds": 1
+  },
+  {
+   "product": "ASUS PRIME B650-PLUS",
+   "at": "2026-12-25T02:50:48.393Z",
+   "found": true,
+   "title": "ASUS PRIME B650-PLUS AMD B650 Socket AM5 ATX",
+   "why": "",
+   "near": [],
+   "sources": [
+    {
+     "publisher": "Open Icecat",
+     "rank": "catalog",
+     "url": "https://icecat.biz/en/p/x/x/x-101955735.html"
+    },
+    {
+     "publisher": "ASUS",
+     "rank": "maker",
+     "url": "https://objects.icecat.biz/objects/mmo_101955735_1665486994_631_26743.pdf"
+    }
+   ],
+   "fields": 21,
+   "status": {
+    "VERIFIED": 0,
+    "CORROBORATED": 0,
+    "INFERRED": 21,
+    "APPROXIMATED": 0,
+    "UNKNOWN": 4,
+    "CONFLICTING": 0
+   },
+   "coverage": [
+    {
+     "section": "Identity",
+     "have": 3,
+     "of": 6
+    },
+    {
+     "section": "Published data",
+     "have": 8,
+     "of": 8
+    },
+    {
+     "section": "Outer size and mass",
+     "have": 3,
+     "of": 3
+    },
+    {
+     "section": "Electrical data",
+     "have": 0,
+     "of": 1
+    },
+    {
+     "section": "Function",
+     "have": 0,
+     "of": 0,
+     "words": "No fixed list for this kind of product."
+    },
+    {
+     "section": "Named components",
+     "have": 1,
+     "of": 1,
+     "words": "5 listed, 0 of them seen in a guide or parts list. How many exist in total is unknown."
+    },
+    {
+     "section": "Assembly",
+     "have": 0,
+     "of": 0,
+     "words": "No guide or parts list was found, so the inside is unknown."
+    }
+   ],
+   "unknown": [
+    "On the market since",
+    "Region",
+    "Revision",
+    "Power connector"
+   ],
+   "parts": 5,
+   "steps": 0,
+   "model": {
+    "level": 4,
+    "note": "Built from known sizes (outside). 6 approximate.",
+    "blocks": 7,
+    "orderRules": 0,
+    "triangles": 224,
+    "broken": []
+   },
+   "calculations": [],
+   "valid": true,
+   "seconds": 8.6
+  },
+  {
+   "product": "Pololu 4750",
+   "at": "2026-12-25T02:50:50.089Z",
+   "found": true,
+   "title": "Pololu 4750",
+   "why": "",
+   "near": [],
+   "sources": [
+    {
+     "publisher": "Pololu",
+     "rank": "maker",
+     "url": "https://www.pololu.com/product/4750/specs"
+    }
+   ],
+   "fields": 12,
+   "status": {
+    "VERIFIED": 11,
+    "CORROBORATED": 0,
+    "INFERRED": 1,
+    "APPROXIMATED": 0,
+    "UNKNOWN": 10,
+    "CONFLICTING": 0
+   },
+   "coverage": [
+    {
+     "section": "Identity",
+     "have": 2,
+     "of": 6
+    },
+    {
+     "section": "Published data",
+     "have": 0,
+     "of": 2
+    },
+    {
+     "section": "Outer size and mass",
+     "have": 3,
+     "of": 4
+    },
+    {
+     "section": "Electrical data",
+     "have": 1,
+     "of": 2
+    },
+    {
+     "section": "Function",
+     "have": 5,
+     "of": 7
+    },
+    {
+     "section": "Named components",
+     "have": 0,
+     "of": 0,
+     "words": "1 listed, 0 of them seen in a guide or parts list. How many exist in total is unknown."
+    },
+    {
+     "section": "Assembly",
+     "have": 0,
+     "of": 0,
+     "words": "No guide or parts list was found, so the inside is unknown."
+    }
+   ],
+   "unknown": [
+    "Barcode number",
+    "On the market since",
+    "Region",
+    "Revision",
+    "Protection class",
+    "Highest working temperature",
+    "Shaft diameter",
+    "Efficiency",
+    "Rated speed",
+    "Rated torque"
+   ],
+   "parts": 1,
+   "steps": 0,
+   "model": {
+    "level": 4,
+    "note": "Built from known sizes (outside).",
+    "blocks": 1,
+    "orderRules": 0,
+    "triangles": 1476,
+    "broken": []
+   },
+   "calculations": [
+    {
+     "name": "Motor curve",
+     "status": "APPROXIMATED"
+    }
+   ],
+   "valid": true,
+   "seconds": 1.7
+  },
+  {
+   "product": "Mean Well LRS-350-24",
+   "at": "2026-12-25T02:51:00.059Z",
+   "found": false,
+   "title": "Mean Well LRS-350-24",
+   "why": "Nothing found in the open sources. Add the address of the maker’s page, or a manual or label.",
+   "near": [],
+   "sources": [
+    {
+     "publisher": "Mean Well",
+     "rank": "maker",
+     "url": "https://www.meanwell.com/Upload/PDF/LRS-350/LRS-350-SPEC.PDF"
+    }
+   ],
+   "fields": 11,
+   "status": {
+    "VERIFIED": 11,
+    "CORROBORATED": 0,
+    "INFERRED": 0,
+    "APPROXIMATED": 0,
+    "UNKNOWN": 9,
+    "CONFLICTING": 0
+   },
+   "coverage": [
+    {
+     "section": "Identity",
+     "have": 2,
+     "of": 6
+    },
+    {
+     "section": "Published data",
+     "have": 1,
+     "of": 3
+    },
+    {
+     "section": "Outer size and mass",
+     "have": 3,
+     "of": 4
+    },
+    {
+     "section": "Electrical data",
+     "have": 5,
+     "of": 7
+    },
+    {
+     "section": "Function",
+     "have": 0,
+     "of": 0,
+     "words": "No fixed list for this kind of product."
+    },
+    {
+     "section": "Named components",
+     "have": 0,
+     "of": 0,
+     "words": "1 listed, 0 of them seen in a guide or parts list. How many exist in total is unknown."
+    },
+    {
+     "section": "Assembly",
+     "have": 0,
+     "of": 0,
+     "words": "No guide or parts list was found, so the inside is unknown."
+    }
+   ],
+   "unknown": [
+    "Barcode number",
+    "On the market since",
+    "Region",
+    "Revision",
+    "Form factor",
+    "Efficiency class",
+    "Mass",
+    "Supply voltage",
+    "Input current"
+   ],
+   "parts": 1,
+   "steps": 0,
+   "model": {
+    "level": 4,
+    "note": "Built from known sizes (outside). 1 approximate. 1 placeholders.",
+    "blocks": 3,
+    "orderRules": 1,
+    "triangles": 576,
+    "broken": []
+   },
+   "calculations": [
+    {
+     "name": "Output limit",
+     "status": "APPROXIMATED"
+    }
+   ],
+   "valid": true,
+   "seconds": 10
+  },
+  {
+   "product": "Pololu 2828 gearmotor",
+   "at": "2026-12-25T02:51:01.992Z",
+   "found": true,
+   "title": "Pololu 2828 gearmotor",
+   "why": "",
+   "near": [],
+   "sources": [
+    {
+     "publisher": "Pololu",
+     "rank": "maker",
+     "url": "https://www.pololu.com/product/2828/specs"
+    }
+   ],
+   "fields": 13,
+   "status": {
+    "VERIFIED": 12,
+    "CORROBORATED": 0,
+    "INFERRED": 1,
+    "APPROXIMATED": 0,
+    "UNKNOWN": 9,
+    "CONFLICTING": 0
+   },
+   "coverage": [
+    {
+     "section": "Identity",
+     "have": 2,
+     "of": 6
+    },
+    {
+     "section": "Published data",
+     "have": 0,
+     "of": 2
+    },
+    {
+     "section": "Outer size and mass",
+     "have": 4,
+     "of": 4
+    },
+    {
+     "section": "Electrical data",
+     "have": 1,
+     "of": 2
+    },
+    {
+     "section": "Function",
+     "have": 5,
+     "of": 7
+    },
+    {
+     "section": "Named components",
+     "have": 0,
+     "of": 0,
+     "words": "2 listed, 0 of them seen in a guide or parts list. How many exist in total is unknown."
+    },
+    {
+     "section": "Assembly",
+     "have": 0,
+     "of": 0,
+     "words": "No guide or parts list was found, so the inside is unknown."
+    }
+   ],
+   "unknown": [
+    "Barcode number",
+    "On the market since",
+    "Region",
+    "Revision",
+    "Protection class",
+    "Highest working temperature",
+    "Efficiency",
+    "Rated speed",
+    "Rated torque"
+   ],
+   "parts": 2,
+   "steps": 0,
+   "model": {
+    "level": 4,
+    "note": "Built from known sizes (outside).",
+    "blocks": 1,
+    "orderRules": 0,
+    "triangles": 2892,
+    "broken": []
+   },
+   "calculations": [
+    {
+     "name": "Motor curve",
+     "status": "APPROXIMATED"
+    },
+    {
+     "name": "Gear ratio",
+     "status": "APPROXIMATED"
+    }
+   ],
+   "valid": true,
+   "seconds": 1.9
+  },
+  {
+   "product": "Whirlpool WRF535SWHZ",
+   "at": "2026-12-25T02:51:06.574Z",
+   "found": true,
+   "title": "Whirlpool WRF535SWHZ side-by-side refrigerator Freestanding Stainless steel",
+   "why": "",
+   "near": [],
+   "sources": [
+    {
+     "publisher": "Open Icecat",
+     "rank": "catalog",
+     "url": "https://icecat.biz/en/p/x/x/x-130886451.html"
+    }
+   ],
+   "fields": 7,
+   "status": {
+    "VERIFIED": 0,
+    "CORROBORATED": 0,
+    "INFERRED": 7,
+    "APPROXIMATED": 0,
+    "UNKNOWN": 8,
+    "CONFLICTING": 0
+   },
+   "coverage": [
+    {
+     "section": "Identity",
+     "have": 2,
+     "of": 6
+    },
+    {
+     "section": "Published data",
+     "have": 1,
+     "of": 1
+    },
+    {
+     "section": "Outer size and mass",
+     "have": 3,
+     "of": 4
+    },
+    {
+     "section": "Electrical data",
+     "have": 1,
+     "of": 2
+    },
+    {
+     "section": "Function",
+     "have": 0,
+     "of": 2
+    },
+    {
+     "section": "Named components",
+     "have": 0,
+     "of": 0,
+     "words": "None documented."
+    },
+    {
+     "section": "Assembly",
+     "have": 0,
+     "of": 0,
+     "words": "No guide or parts list was found, so the inside is unknown."
+    }
+   ],
+   "unknown": [
+    "Barcode number",
+    "On the market since",
+    "Region",
+    "Revision",
+    "Mass",
+    "Energy per year",
+    "Capacity",
+    "Water per year"
+   ],
+   "parts": 0,
+   "steps": 0,
+   "model": {
+    "level": 4,
+    "note": "Built from known sizes (outside). 1 approximate.",
+    "blocks": 2,
+    "orderRules": 0,
+    "triangles": 376,
+    "broken": []
+   },
+   "calculations": [],
+   "valid": true,
+   "seconds": 4.6
+  },
+  {
+   "product": "ABB 1SBL136001R2110 contactor",
+   "at": "2026-12-25T02:51:08.703Z",
+   "found": true,
+   "title": "ABB 1SBL136001R2110 contactor",
+   "why": "",
+   "near": [],
+   "sources": [
+    {
+     "publisher": "ABB",
+     "rank": "maker",
+     "url": "https://new.abb.com/products/1SBL136001R2110/af09z-30-10-21"
+    }
+   ],
+   "fields": 6,
+   "status": {
+    "VERIFIED": 6,
+    "CORROBORATED": 0,
+    "INFERRED": 0,
+    "APPROXIMATED": 0,
+    "UNKNOWN": 10,
+    "CONFLICTING": 0
+   },
+   "coverage": [
+    {
+     "section": "Identity",
+     "have": 2,
+     "of": 6
+    },
+    {
+     "section": "Published data",
+     "have": 0,
+     "of": 3
+    },
+    {
+     "section": "Outer size and mass",
+     "have": 4,
+     "of": 4
+    },
+    {
+     "section": "Electrical data",
+     "have": 0,
+     "of": 3
+    },
+    {
+     "section": "Function",
+     "have": 0,
+     "of": 0,
+     "words": "No fixed list for this kind of product."
+    },
+    {
+     "section": "Named components",
+     "have": 0,
+     "of": 0,
+     "words": "None documented."
+    },
+    {
+     "section": "Assembly",
+     "have": 0,
+     "of": 0,
+     "words": "No guide or parts list was found, so the inside is unknown."
+    }
+   ],
+   "unknown": [
+    "Barcode number",
+    "On the market since",
+    "Region",
+    "Revision",
+    "Protection class",
+    "Material",
+    "Highest working temperature",
+    "Supply voltage",
+    "Highest power",
+    "Output current"
+   ],
+   "parts": 0,
+   "steps": 0,
+   "model": {
+    "level": 4,
+    "note": "Built from known sizes (outside). 1 approximate.",
+    "blocks": 2,
+    "orderRules": 0,
+    "triangles": 436,
+    "broken": []
+   },
+   "calculations": [],
+   "valid": true,
+   "seconds": 2.1
+  },
+  {
+   "product": "Dell U2723QZ",
+   "at": "2026-12-25T02:51:13.916Z",
+   "found": false,
+   "title": "Dell U2723QZ",
+   "why": "Nothing found in the open sources. Add the address of the maker’s page, or a manual or label.",
+   "near": [],
+   "sources": [],
+   "fields": 0,
+   "status": {
+    "VERIFIED": 0,
+    "CORROBORATED": 0,
+    "INFERRED": 0,
+    "APPROXIMATED": 0,
+    "UNKNOWN": 10,
+    "CONFLICTING": 0
+   },
+   "coverage": [
+    {
+     "section": "Identity",
+     "have": 0,
+     "of": 6
+    },
+    {
+     "section": "Published data",
+     "have": 0,
+     "of": 0,
+     "words": "No fixed list for this kind of product."
+    },
+    {
+     "section": "Outer size and mass",
+     "have": 0,
+     "of": 4
+    },
+    {
+     "section": "Electrical data",
+     "have": 0,
+     "of": 0,
+     "words": "No fixed list for this kind of product."
+    },
+    {
+     "section": "Function",
+     "have": 0,
+     "of": 0,
+     "words": "No fixed list for this kind of product."
+    },
+    {
+     "section": "Named components",
+     "have": 0,
+     "of": 0,
+     "words": "None documented."
+    },
+    {
+     "section": "Assembly",
+     "have": 0,
+     "of": 0,
+     "words": "No guide or parts list was found, so the inside is unknown."
+    }
+   ],
+   "unknown": [
+    "Brand",
+    "Model",
+    "Barcode number",
+    "On the market since",
+    "Region",
+    "Revision",
+    "Width",
+    "Height",
+    "Depth",
+    "Mass"
+   ],
+   "parts": 0,
+   "steps": 0,
+   "model": {
+    "level": 6,
+    "note": "Placeholder. The shape is unknown (outside). 1 approximate.",
+    "blocks": 2,
+    "orderRules": 0,
+    "triangles": 296,
+    "broken": []
+   },
+   "calculations": [],
+   "valid": true,
+   "seconds": 5.2
+  },
+  {
+   "product": "Testwerk TW-350-24 power supply",
+   "at": "2026-12-25T02:51:14.726Z",
+   "found": false,
+   "title": "Testwerk TW-350-24 power supply",
+   "why": "Nothing found in the open sources. Add the address of the maker’s page, or a manual or label.",
+   "near": [],
+   "sources": [],
+   "fields": 0,
+   "status": {
+    "VERIFIED": 0,
+    "CORROBORATED": 0,
+    "INFERRED": 0,
+    "APPROXIMATED": 0,
+    "UNKNOWN": 10,
+    "CONFLICTING": 0
+   },
+   "coverage": [
+    {
+     "section": "Identity",
+     "have": 0,
+     "of": 6
+    },
+    {
+     "section": "Published data",
+     "have": 0,
+     "of": 0,
+     "words": "No fixed list for this kind of product."
+    },
+    {
+     "section": "Outer size and mass",
+     "have": 0,
+     "of": 4
+    },
+    {
+     "section": "Electrical data",
+     "have": 0,
+     "of": 0,
+     "words": "No fixed list for this kind of product."
+    },
+    {
+     "section": "Function",
+     "have": 0,
+     "of": 0,
+     "words": "No fixed list for this kind of product."
+    },
+    {
+     "section": "Named components",
+     "have": 0,
+     "of": 0,
+     "words": "None documented."
+    },
+    {
+     "section": "Assembly",
+     "have": 0,
+     "of": 0,
+     "words": "No guide or parts list was found, so the inside is unknown."
+    }
+   ],
+   "unknown": [
+    "Brand",
+    "Model",
+    "Barcode number",
+    "On the market since",
+    "Region",
+    "Revision",
+    "Width",
+    "Height",
+    "Depth",
+    "Mass"
+   ],
+   "parts": 0,
+   "steps": 0,
+   "model": {
+    "level": 6,
+    "note": "Placeholder. The shape is unknown (outside). 1 approximate.",
+    "blocks": 2,
+    "orderRules": 0,
+    "triangles": 296,
+    "broken": []
+   },
+   "calculations": [],
+   "valid": true,
+   "seconds": 0.8
+  }
+ ]
+}

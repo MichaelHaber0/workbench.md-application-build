@@ -10,6 +10,8 @@
 2. **Find out why a light is dark.** Open “Learn” and start “The dark flashlight”. Measure, find the cause, repair it.
 3. **Build a circuit.** Press “Build from scratch”. Add a cell, a switch, a resistor and an LED from “Parts”. Press C and click two ports to connect them. Press Space to run it.
 
+**Import a real product.** Press “Import a real product”, type a name or model number and press “Import”. This is the only thing that uses the internet, and only when you ask for it. Every value shows its source. After that it works offline. `docs/IMPORT.md` tells more.
+
 **Your work saves itself** in your Windows user folder, with up to five older versions of each project. “Export” writes files for other programs.
 
 **If it is slow**, open Settings and choose “Low, for old graphics cards”. “Measure” shows how fast your computer draws it. Calculations give the same results at every level.
