@@ -85,6 +85,6 @@ Outer size and mass are published by the maker. The model weighs 156.2 g against
 
 ## Tested on
 
-- The program was built and tested on a Linux machine without a graphics card. The Windows version was started there through Wine, which imitates Windows. It has **not** been started on a real Windows computer by its maker.
+- The program was built and tested on a Linux machine without a graphics card. A copy of the Windows version was started there through Wine, which imitates Windows, with Chromium’s sandbox switched off because Wine cannot run it. It has **not** been started on a real Windows computer by its maker.
 - The target computer (Intel Core i7-2600, 16 GB, GeForce GT 710) was not available. Its speed is unknown. “Measure” in Settings shows it.
 - The program is not signed.

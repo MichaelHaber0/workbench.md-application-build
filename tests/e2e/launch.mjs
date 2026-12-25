@@ -9,12 +9,15 @@ const root = process.getuid?.() === 0; export const WIN = process.platform === '
 const TMP = WIN ? path.join(process.env.PUBLIC ?? os.tmpdir(), 'Workbench tests') : os.tmpdir(); if (WIN) mkdirSync(TMP, { recursive: true });
 export const profile = (tag = 'p') => { const d = mkdtempSync(path.join(TMP, `wb ${tag} ü `)); if (root) chownSync(d, 1500, 1500); return d; };
 const SOFT = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'], GL = process.env.WB_GL?.split(' ').filter(Boolean) ?? (WIN ? [] : SOFT); // The build machine has no graphics card. A Windows computer uses its own. The shipped app never sets these.
-const WINE = path.join(ROOT, '.wbtools/wine/opt/wine-stable/bin'), wineEnv = () => { if (!existsSync(WINE)) throw new Error('Wine is not here.'); const e = { ...process.env, WINEPREFIX: path.join(ROOT, '.wbtools/prefix'), WINEDEBUG: '-all', WINEDLLOVERRIDES: 'mscoree,mshtml=' }; delete e.NODE_OPTIONS; return e; }, winPath = p => (WIN ? p : 'Z:' + p.replaceAll('/', '\\'));
+const WINE = path.join(ROOT, '.wbtools/wine/opt/wine-stable/bin'), wineEnv = () => { if (!existsSync(WINE)) throw new Error('Wine is not here.'); const e = { ...process.env, WINEPREFIX: path.join(ROOT, '.wbtools/prefix'), WINEDEBUG: '-all', /* without a UTF-8 locale Wine cannot open folders with letters such as ü */ LC_ALL: 'C.UTF-8', WINEDLLOVERRIDES: 'mscoree,mshtml=' }; delete e.NODE_OPTIONS; return e; }, winPath = p => (WIN ? p : 'Z:' + p.replaceAll('/', '\\'));
 /** A copy of the Windows program that a test can talk to. Made once per build. */
 function testCopy() {
   const src = dirOf('win'), info = JSON.parse(readFileSync(`${src}.json`, 'utf8')), to = path.join(ROOT, '.wbtools', 'win-test', info.contents.slice(0, 16)); if (existsSync(to)) return to; const part = `${to}.${process.pid}`; rmSync(part, { recursive: true, force: true }); cpSync(src, part, { recursive: true });
   const f = path.join(part, 'Workbench.exe'), b = readFileSync(f), m = b.indexOf('dL7pKGdnNz796PbbjQWNKmHXBZaB9tsX'), at = m + 34 + 3; if (m < 0 || b[at] !== 0x30) throw new Error('The debugging switch is not where it should be.'); b[at] = 0x31; writeFileSync(f, b); try { renameSync(part, to); } catch (e) { if (!existsSync(to)) throw e; rmSync(part, { recursive: true, force: true }); } return to;
 }
+
+/** Wine 11 has no complete Windows access tokens, and Chromium's sandbox crashes on them at the start. So in an unpacked copy, never in the release, the one line that turns the sandbox on is taken out. A real Windows computer runs the program unchanged. */
+export function forWine(dir) { if (WIN) return; if (path.resolve(dir).startsWith(path.join(ROOT, 'release'))) throw new Error('Never change the release.'); const f = path.join(dir, 'resources/app/electron/main.cjs'), t = readFileSync(f, 'utf8'), l = '\napp.enableSandbox();\n'; if (t.split(l).length !== 2) throw new Error('The sandbox line is not where it should be.'); writeFileSync(f, t.replace(l, '\n')); }
 
 const freePort = () => new Promise(ok => { const s = net.createServer().listen(0, '127.0.0.1', () => { const p = s.address().port; s.close(() => ok(p)); }); });
 export async function launch({ target = 'linux', dir, shipped = !!dir, user, size = [1366, 768], gl = true, args = [], query } = {}) {

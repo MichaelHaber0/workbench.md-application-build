@@ -10,7 +10,7 @@ Build the program (see below), then open `release/Workbench-1.0.0-win-x64/Workbe
 
 The program works offline. Only “Import a real product” uses the internet, and only when you start an import.
 
-**Status.** The program is tested on Linux without a graphics card, and the Windows version is started there through Wine. It has not been run on a real Windows computer yet. [Checking on Windows](docs/WINDOWS_CHECK.md) says how to do that. [docs/acceptance.json](docs/acceptance.json) holds the result of every release check, and what is still open.
+**Status.** The program is tested on Linux without a graphics card, and a copy of the Windows version is started there through Wine, without Chromium’s sandbox, which Wine cannot run. It has not been run on a real Windows computer yet. [Checking on Windows](docs/WINDOWS_CHECK.md) says how to do that. [docs/acceptance.json](docs/acceptance.json) holds the result of every release check, and what is still open.
 
 ## Build it from source
 

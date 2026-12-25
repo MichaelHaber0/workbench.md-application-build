@@ -9,7 +9,7 @@ The state of the build for whoever continues it. Results come from `docs/accepta
 - 224 parts, 18 devices, 9 lessons, 9 mystery repairs, the part studio, custom behaviour, part packs.
 - Saving with backups, recovery after a crash, moving a profile, export to nine formats.
 - Import of real products: `docs/IMPORT.md` lists what is complete, partial and not supported.
-- Windows folder and ZIP, started through Wine.
+- Windows folder and ZIP. A copy without the sandbox line runs through Wine; the unchanged program needs a real Windows computer.
 
 ## Open
 

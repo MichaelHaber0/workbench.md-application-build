@@ -1,0 +1,399 @@
+{
+ "build": "aa8958ef19d7",
+ "at": "2026-12-25T06:21:21.341Z",
+ "importEngine": {
+  "check": "I01",
+  "evidence": "evidence/release/I01.json",
+  "command": "node tests/gates/run.mjs --target linux --only I01",
+  "result": "pass",
+  "checks": 48,
+  "note": "Runs against an invented product and a played web. Runs against real sites are in evidence/import/ and are not repeated here, because sites change."
+ },
+ "machine": {
+  "system": "Linux 6.18.44-fc-v5705",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "cores": 4,
+  "memoryGB": 16
+ },
+ "result": "fail",
+ "steps": [
+  {
+   "name": "Types",
+   "ok": true,
+   "seen": "no errors"
+  },
+  {
+   "name": "Unit tests and numeric fixtures",
+   "ok": true,
+   "seen": {
+    "passed": 355,
+    "failed": 0,
+    "skipped": 0
+   }
+  },
+  {
+   "name": "Content audit ran",
+   "ok": true,
+   "seen": "fresh"
+  },
+  {
+   "name": "Fixture groups",
+   "ok": true,
+   "seen": "70 of 70 in 14 groups"
+  },
+  {
+   "name": "Agreement with ngspice",
+   "ok": true,
+   "seen": "11 of 11"
+  },
+  {
+   "name": "Library",
+   "ok": true,
+   "seen": {
+    "definitions": 224,
+    "families": 19,
+    "calculated": 146,
+    "physical": 78,
+    "visualOnly": 0,
+    "duplicates": 0,
+    "errors": 0,
+    "presets": 18
+   }
+  },
+  {
+   "name": "Sources",
+   "ok": true,
+   "seen": "35 entries"
+  },
+  {
+   "name": "Documents written from the program’s data",
+   "ok": true,
+   "seen": "docs/"
+  },
+  {
+   "name": "Package for this machine",
+   "ok": true,
+   "seen": {
+    "build": "aa8958ef19d7",
+    "files": 76,
+    "MB": 298
+   }
+  },
+  {
+   "name": "Package for Windows",
+   "ok": true,
+   "seen": {
+    "build": "aa8958ef19d7",
+    "files": 77,
+    "MB": 340
+   }
+  },
+  {
+   "name": "G01",
+   "ok": true,
+   "seen": "15 checks in 43.5 s"
+  },
+  {
+   "name": "G02",
+   "ok": true,
+   "seen": "10 checks in 45.3 s"
+  },
+  {
+   "name": "G03",
+   "ok": true,
+   "seen": "18 checks in 90 s"
+  },
+  {
+   "name": "G04",
+   "ok": true,
+   "seen": "11 checks in 96.7 s"
+  },
+  {
+   "name": "G05",
+   "ok": true,
+   "seen": "14 checks in 127.9 s"
+  },
+  {
+   "name": "G06",
+   "ok": true,
+   "seen": "19 checks in 327.9 s"
+  },
+  {
+   "name": "G07",
+   "ok": true,
+   "seen": "17 checks in 97.4 s"
+  },
+  {
+   "name": "G08",
+   "ok": true,
+   "seen": "20 checks in 36.1 s"
+  },
+  {
+   "name": "G09",
+   "ok": true,
+   "seen": "96 checks in 631.1 s"
+  },
+  {
+   "name": "G10",
+   "ok": true,
+   "seen": "16 checks in 97.1 s"
+  },
+  {
+   "name": "G11",
+   "ok": true,
+   "seen": "29 checks in 92.2 s"
+  },
+  {
+   "name": "G12",
+   "ok": true,
+   "seen": "17 checks in 192.2 s"
+  },
+  {
+   "name": "G13",
+   "ok": true,
+   "seen": "47 checks in 181.8 s"
+  },
+  {
+   "name": "G14",
+   "ok": true,
+   "seen": "21 checks in 338.2 s"
+  },
+  {
+   "name": "G15",
+   "ok": false,
+   "seen": "The journey ran to its end"
+  },
+  {
+   "name": "G16",
+   "ok": true,
+   "seen": "24 checks in 362.3 s"
+  },
+  {
+   "name": "I01",
+   "ok": true,
+   "seen": "48 checks in 62.7 s"
+  },
+  {
+   "name": "Pictures inspected by eye for this build",
+   "ok": true,
+   "seen": "11 pictures"
+  },
+  {
+   "name": "The source did not change during the check",
+   "ok": true,
+   "seen": "aa8958ef19d7"
+  }
+ ],
+ "gates": [
+  {
+   "id": "G01",
+   "name": "Launch",
+   "scenario": "Open the packaged application in a clean local profile with no dev server or internet. Confirm the actual 3D phone renders and responds to selection. Create, save, close and reopen a project.",
+   "passCondition": "At least 8 checks, all true, on this build",
+   "evidence": "evidence/release/G01.json",
+   "command": "node tests/gates/run.mjs --target linux --only G01",
+   "result": "pass",
+   "checks": 15,
+   "failed": [],
+   "remaining": "",
+   "build": "aa8958ef19d7"
+  },
+  {
+   "id": "G02",
+   "name": "Reference integrity",
+   "scenario": "Validate product revision, external measurements, at least five service paths, camera dependencies, variant logic, fastener policy and source register. Inspect front, side, back, internal and exploded views. Report every approximation.",
+   "passCondition": "At least 10 checks, all true, on this build",
+   "evidence": "evidence/release/G02.json",
+   "command": "node tests/gates/run.mjs --target linux --only G02",
+   "result": "pass",
+   "checks": 10,
+   "failed": [],
+   "remaining": "",
+   "build": "aa8958ef19d7"
+  },
+  {
+   "id": "G03",
+   "name": "Real teardown",
+   "scenario": "Attempt a blocked removal and verify the named reason. Remove valid prerequisites, keep a tether attached, demonstrate the movement limit, release it, store the part, undo, redo, reassemble correctly and complete checks. Explode, hide and reveal must leave the physical graph unchanged.",
+   "passCondition": "At least 14 checks, all true, on this build",
+   "evidence": "evidence/release/G03.json",
+   "command": "node tests/gates/run.mjs --target linux --only G03",
+   "result": "pass",
+   "checks": 18,
+   "failed": [],
+   "remaining": "",
+   "build": "aa8958ef19d7"
+  },
+  {
+   "id": "G04",
+   "name": "Functional phone",
+   "scenario": "From a working state interrupt camera data while retaining its power. Verify the failed preview and live diagnostic trace. Restore it. Change screen demand and verify the correct direction of input power and runtime change. Demonstrate the phone assembled from separate modules.",
+   "passCondition": "At least 8 checks, all true, on this build",
+   "evidence": "evidence/release/G04.json",
+   "command": "node tests/gates/run.mjs --target linux --only G04",
+   "result": "pass",
+   "checks": 11,
+   "failed": [],
+   "remaining": "",
+   "build": "aa8958ef19d7"
+  },
+  {
+   "id": "G05",
+   "name": "Empty bench",
+   "scenario": "Through public UI controls build a working flashlight from an empty document without importing a preset. Wire it, meter it, vary resistance, reverse polarity, repair it, create a dimensioned enclosure, save as a preset and reopen it for disassembly.",
+   "passCondition": "At least 14 checks, all true, on this build",
+   "evidence": "evidence/release/G05.json",
+   "command": "node tests/gates/run.mjs --target linux --only G05",
+   "result": "pass",
+   "checks": 14,
+   "failed": [],
+   "remaining": "",
+   "build": "aa8958ef19d7"
+  },
+  {
+   "id": "G06",
+   "name": "Original invention",
+   "scenario": "Create a device absent from the shipping preset catalog using the public editor. One possible challenge is a light-sensitive rotating display stand with a custom hollow base, geared motor, sensor, controller, manual override and status indicator. Show that ambient light changes motion, a disconnected driver prevents it, the override works within its designed limits and an oversized replacement interferes. Export it, reopen it in a clean profile, take it apart and rebuild it. Use no device-specific code or private test shortcut.",
+   "passCondition": "At least 19 checks, all true, on this build",
+   "evidence": "evidence/release/G06.json",
+   "command": "node tests/gates/run.mjs --target linux --only G06",
+   "result": "pass",
+   "checks": 19,
+   "failed": [],
+   "remaining": "",
+   "build": "aa8958ef19d7"
+  },
+  {
+   "id": "G07",
+   "name": "Geometry and interfaces",
+   "scenario": "Regenerate a custom housing after editing a dimension. Verify its holes, wall thickness, seating, clearance and bounds. Try a wrong-key plug, reversed connector and mechanically fitting but electrically incompatible module. Confirm precise feedback and reversible edits.",
+   "passCondition": "At least 16 checks, all true, on this build",
+   "evidence": "evidence/release/G07.json",
+   "command": "node tests/gates/run.mjs --target linux --only G07",
+   "result": "pass",
+   "checks": 17,
+   "failed": [],
+   "remaining": "",
+   "build": "aa8958ef19d7"
+  },
+  {
+   "id": "G08",
+   "name": "Calculation integrity",
+   "scenario": "Run all fourteen numerical fixture groups, the additional invariants and independent comparisons. Print observed values and errors. Verify changing rendering quality does not change a result.",
+   "passCondition": "At least 20 checks, all true, on this build",
+   "evidence": "evidence/release/G08.json",
+   "command": "node tests/gates/run.mjs --target linux --only G08",
+   "result": "pass",
+   "checks": 20,
+   "failed": [],
+   "remaining": "",
+   "build": "aa8958ef19d7"
+  },
+  {
+   "id": "G09",
+   "name": "Library",
+   "scenario": "Load and validate every shipped part and preset. Report unique useful definitions, family coverage, tested behaviors, physical constraints and visual-only entries separately. Enforce the 120, 12, 50 and 16 minimums. Run at least one meaningful experiment, teardown and restoration per required preset. No duplicate filler.",
+   "passCondition": "At least 60 checks, all true, on this build",
+   "evidence": "evidence/release/G09.json",
+   "command": "node tests/gates/run.mjs --target linux --only G09",
+   "result": "pass",
+   "checks": 96,
+   "failed": [],
+   "remaining": "",
+   "build": "aa8958ef19d7"
+  },
+  {
+   "id": "G10",
+   "name": "Instruments and learning",
+   "scenario": "Complete at least one full lesson and mystery through the interface. Test all lesson and repair state paths. Verify probes read the selected nodes. Hide the true fault in mystery mode. Check progress persistence and an unfamiliar transfer exercise.",
+   "passCondition": "At least 15 checks, all true, on this build",
+   "evidence": "evidence/release/G10.json",
+   "command": "node tests/gates/run.mjs --target linux --only G10",
+   "result": "pass",
+   "checks": 16,
+   "failed": [],
+   "remaining": "",
+   "build": "aa8958ef19d7"
+  },
+  {
+   "id": "G11",
+   "name": "Interoperability",
+   "scenario": "Import a multi-part GLB and a unitless STL, inspect scale, assign a port and reuse a subassembly. Load the example data pack without editing source. Export the native project, GLB, STL, BOM, guide and screenshot. Reopen exported geometry independently and compare dimensions. Reject a malformed or unsafe pack cleanly.",
+   "passCondition": "At least 18 checks, all true, on this build",
+   "evidence": "evidence/release/G11.json",
+   "command": "node tests/gates/run.mjs --target linux --only G11",
+   "result": "pass",
+   "checks": 29,
+   "failed": [],
+   "remaining": "",
+   "build": "aa8958ef19d7"
+  },
+  {
+   "id": "G12",
+   "name": "Preservation",
+   "scenario": "Exercise at least 100 mixed reversible document edits and compare normalized state before and after undo/redo. Test interrupted saves, backup recovery, missing assets, schema migration, unsupported future version, Unicode paths, spaces, copy to a new location and switching between unsaved projects.",
+   "passCondition": "At least 10 checks, all true, on this build",
+   "evidence": "evidence/release/G12.json",
+   "command": "node tests/gates/run.mjs --target linux --only G12",
+   "result": "pass",
+   "checks": 17,
+   "failed": [],
+   "remaining": "",
+   "build": "aa8958ef19d7"
+  },
+  {
+   "id": "G13",
+   "name": "Usability and visuals",
+   "scenario": "Use normal mouse and keyboard flows. Capture and inspect the intact phone, opened phone, close-up, exploded view, blank bench, custom part, working circuit, fault trace, lesson, invention and narrow layout. Fix clipping, unreadable labels, focus loss, overlapping hit areas, broken camera pivots, z-fighting and unrealistic scale. Check reduced motion and high contrast.",
+   "passCondition": "At least 44 checks, all true, on this build",
+   "evidence": "evidence/release/G13.json",
+   "command": "node tests/gates/run.mjs --target linux --only G13",
+   "result": "pass",
+   "checks": 47,
+   "failed": [],
+   "remaining": "Pictures come from a processor-drawn view. Colours and edges can differ slightly on a graphics card.",
+   "build": "aa8958ef19d7"
+  },
+  {
+   "id": "G14",
+   "name": "Performance and resilience",
+   "scenario": "Run the benchmark scenarios, record actual hardware and results, test low graphics and fallback modes, fix serious stalls and crashes, and disclose any target hardware that remains untested. No invented performance figures.",
+   "passCondition": "At least 20 checks, all true, on this build",
+   "evidence": "evidence/release/G14.json",
+   "command": "node tests/gates/run.mjs --target linux --only G14",
+   "result": "pass",
+   "checks": 21,
+   "failed": [],
+   "remaining": "The target computer (i7-2600, GT 710) was not available. Speed there is not known.",
+   "build": "aa8958ef19d7"
+  },
+  {
+   "id": "G15",
+   "name": "Distribution",
+   "scenario": "Produce a Windows x64 portable folder with the executable and complete runtime files, plus a ZIP when possible. Test the extracted distribution from a new path. Confirm no secrets, absolute developer paths, external runtime services, missing licenses, debug panels or unwanted outbound requests. State signing status. If Windows execution is unavailable, preserve the build scripts and any usable artifacts, mark Windows verification incomplete and never claim a tested executable.",
+   "passCondition": "At least 20 checks, all true, on this build",
+   "evidence": "evidence/release/G15.json",
+   "command": "node tests/gates/run.mjs --target linux --only G15",
+   "result": "fail",
+   "checks": 13,
+   "failed": [
+    "The journey ran to its end"
+   ],
+   "remaining": "The journey ran to its end The Windows program was started through Wine, not on a real Windows computer. Windows verification is incomplete.",
+   "build": "aa8958ef19d7"
+  },
+  {
+   "id": "G16",
+   "name": "Independent final pass",
+   "scenario": "Act as a first-time user starting with an empty profile. Repeat the main journeys without fixtures that prepopulate the desired end state. Change values, part names, insertion order and instance IDs. Confirm the same underlying rules still work. Review errors, screenshots and output artifacts. Repair remaining release blockers, rerun the full check against the final build and print a concise gate-by-gate result in the conversation.",
+   "passCondition": "At least 18 checks, all true, on this build",
+   "evidence": "evidence/release/G16.json",
+   "command": "node tests/gates/run.mjs --target linux --only G16",
+   "result": "pass",
+   "checks": 24,
+   "failed": [],
+   "remaining": "",
+   "build": "aa8958ef19d7"
+  }
+ ]
+}
