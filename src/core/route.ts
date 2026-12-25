@@ -1,0 +1,35 @@
+/** Wires for the circuit drawing. Every net gets horizontal and vertical lines. Two nets never lie on the same line, and no wire runs through a symbol or over the pin of another net, wherever another way exists. */
+export type Seg = [number, number, number, number];
+export interface End { x: number; y: number; side: number }
+export interface Box { x0: number; y0: number; x1: number; y1: number; soft?: boolean }
+const NEAR = 3, SHARE = 500, PIN = 900, BODY = 300, TEXT = 40, CROSS = 5, BEND = 7, LEN = 0.12;
+const over = (a0: number, a1: number, b0: number, b1: number) => Math.min(Math.max(a0, a1), Math.max(b0, b1)) - Math.max(Math.min(a0, a1), Math.min(b0, b1));
+/** What one line costs: its length, the symbols and names it hides, foreign pins it touches and foreign wires it covers or meets. */
+function cost(g: Seg, wires: Seg[], pins: End[], boxes: Box[]): number {
+  const H = g[1] === g[3], c = H ? g[1] : g[0], a = H ? g[0] : g[1], b = H ? g[2] : g[3], L = Math.abs(b - a); if (L < 1e-9) return 0; const lo = Math.min(a, b), hi = Math.max(a, b); let s = L * LEN;
+  for (const w of wires) { const h = w[1] === w[3]; if (h === H) { if (Math.abs((H ? w[1] : w[0]) - c) < NEAR && over(a, b, H ? w[0] : w[1], H ? w[2] : w[3]) > -NEAR) s += SHARE; } else { const at = H ? w[0] : w[1], q0 = H ? w[1] : w[0], q1 = H ? w[3] : w[2]; if (at > lo - NEAR && at < hi + NEAR && over(c, c, q0, q1) > -NEAR) s += at - lo < NEAR || hi - at < NEAR || Math.abs(c - q0) < NEAR || Math.abs(c - q1) < NEAR ? SHARE : CROSS; } }
+  for (const p of pins) if (Math.abs((H ? p.y : p.x) - c) < 5 && (H ? p.x : p.y) > lo - 5 && (H ? p.x : p.y) < hi + 5) s += PIN;
+  for (const q of boxes) if (over(a, b, H ? q.x0 : q.y0, H ? q.x1 : q.y1) > 0.5 && c > (H ? q.y0 : q.x0) && c < (H ? q.y1 : q.x1)) s += q.soft ? TEXT : BODY; return s;
+}
+/** One net: a shared vertical line, and an arm to it from every pin. */
+function net(P: End[], wires: Seg[], pins: End[], boxes: Box[], k: number): Seg[] {
+  const C = (g: Seg) => cost(g, wires, pins, boxes), tx = new Map<number, number>(), put = (x: number, bias: number) => { const r = Math.round(x * 2) / 2; if (!tx.has(r) || tx.get(r)! > bias) tx.set(r, bias); }, xs = P.map(q => q.x + q.side * 12).sort((a, b) => a - b); for (const x of xs) for (let d = -4; d <= 4; d++) put(x + d * 6, Math.abs(d) * 0.4); for (let i = 1; i < xs.length; i++) for (let d = -3; d <= 3; d++) put((xs[i - 1] + xs[i]) / 2 + (d + (k % 3) - 1) * 6, Math.abs(d) * 0.2);
+  const memo = P.map(() => new Map<string, number>()), top = Math.min(...boxes.map(b => b.y0), ...P.map(q => q.y)), low = Math.max(...boxes.map(b => b.y1), ...P.map(q => q.y)); const rows = P.map(q => { const L: number[] = []; for (let n = 1; n <= 60; n++) for (const y of [q.y + n * 6, q.y - n * 6]) if (y > top - 50 && y < low + 50) L.push(y); return L; });
+  const arm = (i: number, x: number, limit: number): { c: number; g: Seg[] } | null => { const q = P[i]; let best: { c: number; g: Seg[] } | null = null; const d = C([q.x, q.y, x, q.y]); if (d < limit) best = { c: d, g: [[q.x, q.y, x, q.y]] }; if (best && d < Math.abs(x - q.x) * LEN + BEND * 2) return best;
+    for (const o of [12, 6, 18, 24, 30]) { const sx = q.x + q.side * o, ka = `a${o}`; let a = memo[i].get(ka); if (a === undefined) memo[i].set(ka, (a = C([q.x, q.y, sx, q.y]))); if (a > SHARE) continue; for (const y of rows[i]) { const base = a + BEND * 2 + (Math.abs(y - q.y) + Math.abs(x - sx)) * LEN; if (base >= Math.min(limit, best?.c ?? Infinity)) break; const kb = `${o}|${y}`; let b = memo[i].get(kb); if (b === undefined) memo[i].set(kb, (b = C([sx, q.y, sx, y]))); if (a + b + BEND * 2 >= Math.min(limit, best?.c ?? Infinity)) continue; const c = a + b + BEND * 2 + C([sx, y, x, y]); if (c < Math.min(limit, best?.c ?? Infinity)) best = { c, g: [[q.x, q.y, sx, q.y], [sx, q.y, sx, y], [sx, y, x, y]] }; } } return best; };
+  let best = Infinity, out: Seg[] = P.slice(1).flatMap((q, i) => [[P[i].x, P[i].y, q.x, P[i].y], [q.x, P[i].y, q.x, q.y]] as Seg[]); const order = [...tx].sort((a, b) => a[1] + P.reduce((s, q) => s + Math.abs(q.x - a[0]), 0) * LEN - (b[1] + P.reduce((s, q) => s + Math.abs(q.x - b[0]), 0) * LEN)); let tried = 0;
+  for (const [x, bias] of order) { if (best < SHARE && ++tried > 24) break; let c = bias; const g: Seg[] = [], ys: number[] = []; for (let i = 0; i < P.length && c < best; i++) { const a = arm(i, x, best - c); if (!a) { c = Infinity; break; } c += a.c; g.push(...a.g); ys.push(a.g[a.g.length - 1][3]); } if (c >= best) continue; const v: Seg = [x, Math.min(...ys), x, Math.max(...ys)]; c += C(v); if (c < best) { best = c; out = [...g, v]; } }
+  return out.filter(g => g[0] !== g[2] || g[1] !== g[3]);
+}
+const kept = new Map<string, Seg[][]>();
+/** Nets are drawn shortest first, then each once more with all others in place, so an early wire can make way. The same layout is answered from memory, so changing a value costs nothing. */
+export function routeAll(N: End[][], boxes: Box[]): Seg[][] {
+  const key = JSON.stringify([N.map(P => P.map(q => [q.x, q.y, q.side])), boxes.map(b => [b.x0, b.y0, b.x1, b.y1])]), old = kept.get(key); if (old) return old;
+  const span = (P: End[]) => Math.max(...P.map(q => q.x)) - Math.min(...P.map(q => q.x)) + Math.max(...P.map(q => q.y)) - Math.min(...P.map(q => q.y)), order = N.map((_, i) => i).sort((a, b) => span(N[a]) - span(N[b])), out: Seg[][] = N.map(() => []), pins = N.map((_, i) => N.flatMap((q, j) => (j === i ? [] : q))); for (let pass = 0; pass < 2; pass++) for (const i of order) { const w = out.flatMap((g, j) => (j === i ? [] : g)); if (pass && out[i].reduce((s, g) => s + cost(g, w, pins[i], boxes), 0) < SHARE) continue; out[i] = net(N[i], w, pins[i], boxes, i); } if (kept.size > 7) kept.delete(kept.keys().next().value!); kept.set(key, out); return out;
+}
+/** Points where three or more lines of one net meet. */
+export function joints(g: Seg[]): [number, number][] {
+  const out: [number, number][] = [], seen = new Set<string>(); for (const s of g) for (const [x, y] of [[s[0], s[1]], [s[2], s[3]]]) { const k = `${x},${y}`; if (seen.has(k)) continue; seen.add(k); const d = new Set<string>(); for (const w of g) { if (w[1] === w[3] && Math.abs(w[1] - y) < 0.01) { if (Math.min(w[0], w[2]) < x - 0.01 && Math.max(w[0], w[2]) >= x - 0.01) d.add('l'); if (Math.max(w[0], w[2]) > x + 0.01 && Math.min(w[0], w[2]) <= x + 0.01) d.add('r'); } if (w[0] === w[2] && Math.abs(w[0] - x) < 0.01) { if (Math.min(w[1], w[3]) < y - 0.01 && Math.max(w[1], w[3]) >= y - 0.01) d.add('u'); if (Math.max(w[1], w[3]) > y + 0.01 && Math.min(w[1], w[3]) <= y + 0.01) d.add('d'); } } if (d.size > 2) out.push([x, y]); } return out;
+}
+/** Lines of two nets that lie on each other. For tests. */
+export function shared(a: Seg[], b: Seg[]): number { let n = 0; for (const g of a) for (const w of b) { const H = g[1] === g[3], h = w[1] === w[3]; if (H === h && Math.abs((H ? w[1] : w[0]) - (H ? g[1] : g[0])) < 1.5 && over(H ? g[0] : g[1], H ? g[2] : g[3], H ? w[0] : w[1], H ? w[2] : w[3]) > 1) n++; } return n; }

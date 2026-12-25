@@ -10,6 +10,8 @@ export type NEl =
 export interface Sol { v: (number | null)[]; i: Record<string, number | null>; p: Record<string, number | null>; comp: number[]; ref: number[]; errors: { ids: string[]; msg: string }[]; mode: Record<string, string>; iters: number; kcl: number; balance: number; ok: boolean }
 export const GMIN = 1e-9;
 const CAP = 120;
+/** Voltages count from a ground terminal. With cells in a row that is the minus side at the bottom, not one that is also the next cell's plus side. */
+const zero = (nodes: number[], es: NEl[], gnd: Set<number>) => { const V = es.filter(e => e.k === 'V'), up = new Set(V.map(e => e.a)); return nodes.find(x => gnd.has(x) && !up.has(x)) ?? V.find(e => !up.has(e.b))?.b ?? nodes.find(x => gnd.has(x)) ?? nodes[0]; };
 export function solve(n: number, els: NEl[], gnd: Set<number>, dt: number | null, mode0: Record<string, string> = {}, names: (id: string) => string = s => s): Sol {
   // Conductive islands. Each gets its own reference, so nodes in different islands have no voltage between them.
   const up = Array.from({ length: n }, (_, i) => i), find = (x: number): number => { while (up[x] !== x) x = up[x] = up[up[x]]; return x; }, un = (a: number, b: number) => { up[find(a)] = find(b); };
@@ -17,7 +19,7 @@ export function solve(n: number, els: NEl[], gnd: Set<number>, dt: number | null
   const sol: Sol = { v: new Array(n).fill(null), i: {}, p: {}, comp: up.map((_, i) => find(i)), ref: [], errors: [], mode: {}, iters: 0, kcl: 0, balance: 0, ok: true };
   const groups = new Map<number, number[]>(); for (let i = 0; i < n; i++) { const r = find(i); (groups.get(r) ?? groups.set(r, []).get(r)!).push(i); }
   const byc = new Map<number, NEl[]>(); for (const e of els) { const r = find(e.a); (byc.get(r) ?? byc.set(r, []).get(r)!).push(e); }
-  for (const [r, nodes] of groups) { const es = byc.get(r) ?? []; const ref = nodes.find(x => gnd.has(x)) ?? nodes[0]; sol.ref.push(ref); if (nodes.length === 1 && !es.some(e => e.a === e.b)) { sol.v[nodes[0]] = es.length || gnd.has(nodes[0]) ? 0 : null; continue; } island(nodes, es, ref, dt, mode0, sol, names); }
+  for (const [r, nodes] of groups) { const es = byc.get(r) ?? []; const ref = zero(nodes, es, gnd); sol.ref.push(ref); if (nodes.length === 1 && !es.some(e => e.a === e.b)) { sol.v[nodes[0]] = es.length || gnd.has(nodes[0]) ? 0 : null; continue; } island(nodes, es, ref, dt, mode0, sol, names); }
   sol.ok = !sol.errors.length; return sol;
 }
 function island(nodes: number[], es: NEl[], ref: number, dt: number | null, mode0: Record<string, string>, sol: Sol, nm: (s: string) => string) {
