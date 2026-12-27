@@ -1,8 +1,8 @@
 {
  "gate": "G04",
  "target": "linux",
- "build": "0b92b3557697",
- "at": "2026-12-25T21:41:02.520Z",
+ "build": "2c08bdaba4ff",
+ "at": "2026-12-27T01:40:23.721Z",
  "checks": [
   {
    "name": "The phone is separate modules with separate links",
@@ -47,7 +47,7 @@
   {
    "name": "and shortens the runtime",
    "pass": true,
-   "seen": "3.238 h, 2.299 h"
+   "seen": "3.239 h, 2.3 h"
   },
   {
    "name": "No errors in the app log",
@@ -68,6 +68,6 @@
  "notes": [
   "The closed phone hides the connector, so the link is broken inside instead. The program said: Camera data connector is blocked Camera data connector cannot be reached yet. Battery connector: Disconnect the battery before touching other connectors. Batter"
  ],
- "seconds": 100.7,
+ "seconds": 94.6,
  "pass": true
 }

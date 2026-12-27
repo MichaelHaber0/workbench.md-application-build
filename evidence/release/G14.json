@@ -1,24 +1,24 @@
 {
  "gate": "G14",
  "target": "linux",
- "build": "0b92b3557697",
- "at": "2026-12-25T22:17:04.466Z",
+ "build": "2c08bdaba4ff",
+ "at": "2026-12-27T02:13:31.753Z",
  "checks": [
   {
    "name": "Second start reaches a usable screen",
    "pass": true,
-   "seen": "5916 ms"
+   "seen": "7171 ms"
   },
   {
    "name": "60 s of turning the whole phone without a stall",
    "pass": true,
    "seen": {
     "scene": "Complete phone, 60 s orbit, Low, 1280 × 720 window",
-    "fps": 5.3,
-    "frames": 321,
-    "medianMs": 183.5,
-    "p95Ms": 217.3,
-    "worstMs": 266.6,
+    "fps": 9.6,
+    "frames": 574,
+    "medianMs": 96,
+    "p95Ms": 182,
+    "worstMs": 716,
     "view": "976 × 641, drawn at 35% while turning",
     "quality": "low",
     "scene3d": "56 parts, 41 draw calls",
@@ -30,16 +30,16 @@
    "name": "No press waits longer than a second, even without a graphics card",
    "pass": true,
    "seen": {
-    "slowerThan16ms": 1426,
-    "median": 88,
-    "p95": 224,
-    "worst": 464,
+    "slowerThan16ms": 1397,
+    "median": 96,
+    "p95": 392,
+    "worst": 472,
     "slowest": [
-     "keydown 464 81424 1 SavedRun0.01×0.1×0.5×1×2×10×60×600×Find ",
-     "keyup 456 81428 0 SavedRun0.01×0.1×0.5×1×2×10×60×600×Find ",
-     "pointerout 352 111367 0 Back glass · Phone study (iPhone 15)",
-     "pointerleave 352 111367 0 ",
-     "pointerleave 352 111367 0 "
+     "pointerout 472 100776 0 Enclosure",
+     "pointerleave 472 100776 0 ",
+     "pointerleave 472 100776 0 ",
+     "pointerleave 472 100776 0 ",
+     "pointerleave 472 100776 0 "
     ]
    }
   },
@@ -105,11 +105,11 @@
    "pass": true,
    "seen": {
     "scene": "320 parts, Low",
-    "fps": 7.3,
-    "frames": 73,
-    "medianMs": 133.8,
-    "p95Ms": 165.7,
-    "worstMs": 166.8,
+    "fps": 14,
+    "frames": 140,
+    "medianMs": 69.7,
+    "p95Ms": 83.9,
+    "worstMs": 100.7,
     "view": "700 × 436, drawn at 35% while turning",
     "quality": "low",
     "scene3d": "320 parts, 107 draw calls",
@@ -123,18 +123,18 @@
    "seen": [
     {
      "round": 1,
-     "heapMB": 95,
-     "allMB": 1202
+     "heapMB": 112,
+     "allMB": 1303
     },
     {
      "round": 2,
-     "heapMB": 93,
-     "allMB": 1172
+     "heapMB": 91,
+     "allMB": 1238
     },
     {
      "round": 3,
-     "heapMB": 92,
-     "allMB": 1173
+     "heapMB": 94,
+     "allMB": 1282
     }
    ]
   },
@@ -142,10 +142,10 @@
    "name": "A long run keeps going and does not grow",
    "pass": true,
    "seen": {
-    "status": "Slower than asked 20.4 min · 600×",
+    "status": "Slower than asked 35.1 min · 600×",
     "heapMB": [
-     92,
-     91
+     94,
+     90
     ]
    }
   },
@@ -157,7 +157,7 @@
   {
    "name": "When the graphics driver gives up, the app says so and keeps running",
    "pass": true,
-   "seen": "5× 1× 2× 10× 60× 600× Import Parts This project Projects Learn Invent This project Parts (11) Base Post Fan Heater Heat sink Temperature sensor Control panel Controller Fan driver 12 V supply 5 V regulator Fasteners (2) Saved viewpoints (3) X Y Z Front Back Left Right Top Bottom Fit Flat The graphics driver restarted."
+   "seen": "5× 1× 2× 10× 60× 600× Easy view Import Parts This project Projects Learn Invent This project Parts (11) Base Post Fan Heater Heat sink Temperature sensor Control panel Controller Fan driver 12 V supply 5 V regulator Fasteners (2) Saved viewpoints (3) X Y Z Front Back Left Right Top Bottom Fit Flat Flip over The graphics driver restarted."
   },
   {
    "name": "No errors in the app log",
@@ -172,7 +172,7 @@
   {
    "name": "Without 3D graphics the app starts and explains itself",
    "pass": true,
-   "seen": "iPhone 15 reference study Save a copy Run 0.01× 0.1× 0.5× 1× 2× 10× 60× 600× Find any action Ctrl K Import Parts This project Projects Learn Invent Flat drawing"
+   "seen": "iPhone 15 reference study Save a copy Run 0.01× 0.1× 0.5× 1× 2× 10× 60× 600× Easy view Find any action Ctrl K Import Parts This project Projects Learn Invent Fl"
   },
   {
    "name": "The phone is a drawing with a part list",
@@ -226,9 +226,9 @@
  ],
  "notes": [
   "This machine has no graphics card, so every picture is computed by the processor. The target computer (i7-2600, GT 710) was not available and is not tested.",
-  "Longest wait of a press while the program opened the phone and changed its picture quality: 2504 ms",
-  "Input answered while taking the phone apart: {\"slowerThan16ms\":1426,\"median\":88,\"p95\":224,\"worst\":464,\"slowest\":[\"keydown 464 81424 1 SavedRun0.01×0.1×0.5×1×2×10×60×600×Find \",\"keyup 456 81428 0 SavedRun0.01×0.1×0.5×1×2×10×60×600×Find \",\"pointerout 352 111367 0 Back glass · Phone study (iPhone 15)\",\"pointerleave 352 111367 0 \",\"pointerleave 352 111367 0 \"]}",
-  "High: 299.3 ms per picture"
+  "Longest wait of a press while the program opened the phone and changed its picture quality: 784 ms",
+  "Input answered while taking the phone apart: {\"slowerThan16ms\":1397,\"median\":96,\"p95\":392,\"worst\":472,\"slowest\":[\"pointerout 472 100776 0 Enclosure\",\"pointerleave 472 100776 0 \",\"pointerleave 472 100776 0 \",\"pointerleave 472 100776 0 \",\"pointerleave 472 100776 0 \"]}",
+  "High: 199.8 ms per picture"
  ],
  "machine": {
   "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
@@ -237,15 +237,15 @@
   "system": "Linux 6.18.44-fc-v5705",
   "graphics": "none, drawn by the processor (SwiftShader)"
  },
- "warmStartMs": 5916,
+ "warmStartMs": 7171,
  "speed": [
   {
    "scene": "Complete phone, 60 s orbit, Low, 1280 × 720 window",
-   "fps": 5.3,
-   "frames": 321,
-   "medianMs": 183.5,
-   "p95Ms": 217.3,
-   "worstMs": 266.6,
+   "fps": 9.6,
+   "frames": 574,
+   "medianMs": 96,
+   "p95Ms": 182,
+   "worstMs": 716,
    "view": "976 × 641, drawn at 35% while turning",
    "quality": "low",
    "scene3d": "56 parts, 41 draw calls",
@@ -254,11 +254,11 @@
   },
   {
    "scene": "320 parts, Low",
-   "fps": 7.3,
-   "frames": 73,
-   "medianMs": 133.8,
-   "p95Ms": 165.7,
-   "worstMs": 166.8,
+   "fps": 14,
+   "frames": 140,
+   "medianMs": 69.7,
+   "p95Ms": 83.9,
+   "worstMs": 100.7,
    "view": "700 × 436, drawn at 35% while turning",
    "quality": "low",
    "scene3d": "320 parts, 107 draw calls",
@@ -267,11 +267,11 @@
   },
   {
    "scene": "320 parts, High",
-   "fps": 1.8,
-   "frames": 18,
-   "medianMs": 299.3,
-   "p95Ms": 1442.5,
-   "worstMs": 1442.5,
+   "fps": 4.3,
+   "frames": 43,
+   "medianMs": 199.8,
+   "p95Ms": 234.1,
+   "worstMs": 1358.5,
    "view": "700 × 436, drawn at 35% while turning",
    "quality": "high",
    "scene3d": "320 parts, 13 draw calls",
@@ -281,20 +281,20 @@
  ],
  "loading": {
   "note": "Longest wait of a press while the program opened the phone and changed its picture quality",
-  "worstMs": 2504
+  "worstMs": 784
  },
- "teardownSeconds": 39.336,
+ "teardownSeconds": 35.883,
  "input": {
-  "slowerThan16ms": 1426,
-  "median": 88,
-  "p95": 224,
-  "worst": 464,
+  "slowerThan16ms": 1397,
+  "median": 96,
+  "p95": 392,
+  "worst": 472,
   "slowest": [
-   "keydown 464 81424 1 SavedRun0.01×0.1×0.5×1×2×10×60×600×Find ",
-   "keyup 456 81428 0 SavedRun0.01×0.1×0.5×1×2×10×60×600×Find ",
-   "pointerout 352 111367 0 Back glass · Phone study (iPhone 15)",
-   "pointerleave 352 111367 0 ",
-   "pointerleave 352 111367 0 "
+   "pointerout 472 100776 0 Enclosure",
+   "pointerleave 472 100776 0 ",
+   "pointerleave 472 100776 0 ",
+   "pointerleave 472 100776 0 ",
+   "pointerleave 472 100776 0 "
   ]
  },
  "hiddenInside": {
@@ -348,28 +348,28 @@
  "swaps": [
   {
    "round": 1,
-   "heapMB": 95,
-   "allMB": 1202
+   "heapMB": 112,
+   "allMB": 1303
   },
   {
    "round": 2,
-   "heapMB": 93,
-   "allMB": 1172
+   "heapMB": 91,
+   "allMB": 1238
   },
   {
    "round": 3,
-   "heapMB": 92,
-   "allMB": 1173
+   "heapMB": 94,
+   "allMB": 1282
   }
  ],
  "longRun": {
-  "status": "Slower than asked 20.4 min · 600×",
+  "status": "Slower than asked 35.1 min · 600×",
   "heapMB": [
-   92,
-   91
+   94,
+   90
   ]
  },
  "coloursAfterRestore": 1,
- "seconds": 378.3,
+ "seconds": 334.6,
  "pass": true
 }

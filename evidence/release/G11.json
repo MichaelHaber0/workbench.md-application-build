@@ -1,8 +1,8 @@
 {
  "gate": "G11",
  "target": "linux",
- "build": "0b92b3557697",
- "at": "2026-12-25T22:07:51.243Z",
+ "build": "2c08bdaba4ff",
+ "at": "2026-12-27T02:04:45.703Z",
  "checks": [
   {
    "name": "io: every test passes",
@@ -41,7 +41,7 @@
   {
    "name": "Four imported parts are in the project, with their shapes inside the file",
    "pass": true,
-   "seen": "Knob, plate, Tray, Lid"
+   "seen": "Lid, Tray, plate, Knob"
   },
   {
    "name": "The plate has a port that you gave it",
@@ -106,12 +106,12 @@
   {
    "name": "guide is written",
    "pass": true,
-   "seen": "425873 bytes"
+   "seen": "416029 bytes"
   },
   {
    "name": "png is written",
    "pass": true,
-   "seen": "8362088 bytes"
+   "seen": "9417940 bytes"
   },
   {
    "name": "A separate reader finds the same size in the GLB and the STL",
@@ -151,7 +151,7 @@
   {
    "name": "The guide is one page without scripts or outside links",
    "pass": true,
-   "seen": "425869 characters"
+   "seen": "416025 characters"
   },
   {
    "name": "The picture is 2560 wide",
@@ -223,6 +223,6 @@
    "vol": 32275.33123300621
   }
  },
- "seconds": 109.8,
+ "seconds": 101.4,
  "pass": true
 }

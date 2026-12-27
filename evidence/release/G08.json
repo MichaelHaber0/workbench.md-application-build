@@ -1,8 +1,8 @@
 {
  "gate": "G08",
  "target": "linux",
- "build": "0b92b3557697",
- "at": "2026-12-25T21:52:43.386Z",
+ "build": "2c08bdaba4ff",
+ "at": "2026-12-27T01:50:58.304Z",
  "checks": [
   {
    "name": "All fourteen groups ran",
@@ -1084,6 +1084,6 @@
   "conservation in coupled models mesh detail does not change a calculated result",
   "ngspice agrees on five circuits"
  ],
- "seconds": 49.2,
+ "seconds": 38.6,
  "pass": true
 }

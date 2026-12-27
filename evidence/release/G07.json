@@ -1,8 +1,8 @@
 {
  "gate": "G07",
  "target": "linux",
- "build": "0b92b3557697",
- "at": "2026-12-25T21:50:55.773Z",
+ "build": "2c08bdaba4ff",
+ "at": "2026-12-27T01:49:23.030Z",
  "checks": [
   {
    "name": "enclosure, connect, geometry: every test passes",
@@ -133,7 +133,7 @@
   {
    "name": "A reversed connector is named as a polarity mistake",
    "pass": true,
-   "seen": "The keys differ: A on Keyed power plug p, B on Keyed power socket, key B p. The plug will not seat. | Polarity: Keyed power plug p and Keyed power socket, key B n would meet only with the plug the wrong way round. Its key stops that. Join + to +. Polarity: thi"
+   "seen": "The keys differ: A on Keyed power plug p, B on Keyed power socket, key B p. The plug will not seat. | Drawing detail was lowered to keep movement smooth. The model is unchanged. You can set it in Settings. | Polarity: Keyed power plug p and Keyed power socket,"
   },
   {
    "name": "A battery that fits but is too strong is explained with both ranges",
@@ -230,6 +230,6 @@
    "errors": []
   }
  },
- "seconds": 107.1,
+ "seconds": 94.9,
  "pass": true
 }

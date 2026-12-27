@@ -1,0 +1,200 @@
+{
+ "gate": "L01",
+ "target": "linux",
+ "build": "2c08bdaba4ff",
+ "at": "2026-12-27T02:32:10.646Z",
+ "checks": [
+  {
+   "name": "The first screen offers learning with one button",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "It opens the first lesson at once, with one sentence",
+   "pass": true,
+   "seen": "44 words: 1 of 7: Understand A path out and back Electricity only flows when it has a complete path out of the battery and back again. Show me I know this already What is"
+  },
+  {
+   "name": "The bench keeps most of the screen, and menus are gone",
+   "pass": true,
+   "seen": "73%"
+  },
+  {
+   "name": "Lesson: nothing covered, cut off, unnamed or too faint",
+   "pass": true,
+   "seen": "{\"covered\":[],\"cut\":[],\"weak\":[],\"unnamed\":[],\"small\":[],\"wide\":false}"
+  },
+  {
+   "name": "A demonstration runs on the real bench",
+   "pass": true,
+   "seen": "2 of 7: Observe A path out and back The switch is off. There is a gap in the path, so the bulb is dark. Current through the bulb 0 mA Next Play again Play freely with this bench"
+  },
+  {
+   "name": "A guess is compared with the measurement and explained",
+   "pass": true,
+   "seen": "3 of 7: Predict A path out and back The bulb is lit. You take off only the wire that leads back to the battery. What does the bulb do? It stays lit. + is still connected It gets dimmer It goes out Current through the bulb 0 mA It is easy to think that the curr"
+  },
+  {
+   "name": "Trying it out needs an action, not a click on “Next”",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "The action itself completes the task",
+   "pass": true,
+   "seen": "4 of 7: Experiment A path out and back Switch the bulb on. Switch Off On Current through the bulb 155 mA Right. Next Play freely with this bench"
+  },
+  {
+   "name": "A wire can be picked on the bench",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "Hints grow stronger and the first one gives nothing away",
+   "pass": true,
+   "seen": "5 of 7: Solve A path out and back Connect the parts so that the switch turns the bulb on and off. Switch Off On Current through the bulb 0 mA Click a dot, then the dot it should join. Switch on: the bulb is lit (not yet) Switch off: the bulb is dark (not yet) The switch belongs in the path, so that it can open a gap. Another hin"
+  },
+  {
+   "name": "Half a circuit: it says what is missing",
+   "pass": true,
+   "seen": "The light bulb needs a way in and a way out. Its “contact 2” contact has no wire yet."
+  },
+  {
+   "name": "A short circuit is named and explained",
+   "pass": true,
+   "seen": "The current runs straight from + to − of the battery, without doing any work on the way. That is a short circuit."
+  },
+  {
+   "name": "Undo works inside a lesson",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "The right circuit works, and the lamp is really on",
+   "pass": true,
+   "seen": "5 of 7: Solve A path out and back Connect the parts so that the switch turns the bulb on and off. Switch Off On Current through the bulb 155 mA It works, and the model confirms it. Next Play freely with this bench"
+  },
+  {
+   "name": "The step about mistakes starts with the learner’s own",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "It can be repaired step by step",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "The last problem is a different one",
+   "pass": true,
+   "seen": "7 of 7: Master A path out and back A new problem. This time on your own. The fan may run only while the button is pressed. Connect it. Push button Let go Press Fan: speed 0 rpm Click a dot, then the d"
+  },
+  {
+   "name": "A wrong answer is not accepted and not solved for you",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "Solved alone, so it is mastered",
+   "pass": true,
+   "seen": "7 of 7: Master A path out and back You solved a new problem on your own. You have mastered this. Push button Let go Press Fan: speed 2560 rpm No complete path, no current. It does not matter where the"
+  },
+  {
+   "name": "The overview shows it and names what comes next",
+   "pass": true,
+   "seen": "Learn Start: Voltage is the push About five minutes, on the bench 1 of 15 ideas mastered. 1 of 1 problems solved without help. Your path Electrical engineering (1 of 6) Electronics (1 of 6) Mechanical"
+  },
+  {
+   "name": "Learning overview: nothing covered, cut off, unnamed or too faint",
+   "pass": true,
+   "seen": "{\"covered\":[],\"cut\":[],\"weak\":[],\"unnamed\":[],\"small\":[],\"wide\":false}"
+  },
+  {
+   "name": "The device from before is back, untouched",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "A lesson can be left at any time",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "No errors in the app log",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "No request left the program",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "After a restart the first screen offers to go on",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "It goes on at the same step",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "Lesson in a small window: nothing covered, cut off, unnamed or too faint",
+   "pass": true,
+   "seen": "{\"covered\":[],\"cut\":[],\"weak\":[],\"unnamed\":[],\"small\":[],\"wide\":false}"
+  },
+  {
+   "name": "Mastery was kept",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "No errors in the app log",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "No request left the program",
+   "pass": true,
+   "seen": ""
+  }
+ ],
+ "shots": [
+  "evidence/gates/linux/shots/L01-1-understand.png",
+  "evidence/gates/linux/shots/L01-2-predict.png",
+  "evidence/gates/linux/shots/L01-3-why.png",
+  "evidence/gates/linux/shots/L01-4-solved.png",
+  "evidence/gates/linux/shots/L01-5-mastered.png",
+  "evidence/gates/linux/shots/L01-6-overview.png"
+ ],
+ "notes": [],
+ "looks": {
+  "Lesson": {
+   "covered": [],
+   "cut": [],
+   "weak": [],
+   "unnamed": [],
+   "small": [],
+   "wide": false
+  },
+  "Learning overview": {
+   "covered": [],
+   "cut": [],
+   "weak": [],
+   "unnamed": [],
+   "small": [],
+   "wide": false
+  },
+  "Lesson in a small window": {
+   "covered": [],
+   "cut": [],
+   "weak": [],
+   "unnamed": [],
+   "small": [],
+   "wide": false
+  }
+ },
+ "seconds": 117.8,
+ "pass": true
+}

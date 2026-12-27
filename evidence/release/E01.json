@@ -1,0 +1,154 @@
+{
+ "gate": "E01",
+ "target": "linux",
+ "build": "2c08bdaba4ff",
+ "at": "2026-12-27T02:27:17.288Z",
+ "checks": [
+  {
+   "name": "A new user starts with five named buttons",
+   "pass": true,
+   "seen": "Undo, Take out next part, Put back, Look inside, Run"
+  },
+  {
+   "name": "Easy view: nothing covered, cut off, unnamed or too faint",
+   "pass": true,
+   "seen": "{\"covered\":[],\"cut\":[],\"weak\":[],\"unnamed\":[],\"small\":[],\"wide\":false}"
+  },
+  {
+   "name": "Easy view in a small window: nothing covered, cut off, unnamed or too faint",
+   "pass": true,
+   "seen": "{\"covered\":[],\"cut\":[],\"weak\":[],\"unnamed\":[],\"small\":[],\"wide\":false}"
+  },
+  {
+   "name": "Scrolling zooms in, and out again",
+   "pass": true,
+   "seen": "0.58×, then 1.72×"
+  },
+  {
+   "name": "and so do the two buttons",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "Scrolling still works after the drawing detail changed",
+   "pass": true,
+   "seen": "0.58×"
+  },
+  {
+   "name": "Pointing at parts never makes the picture less sharp",
+   "pass": true,
+   "seen": "5 pictures, sharpness 1"
+  },
+  {
+   "name": "“Flip over” shows the other side of the phone",
+   "pass": true,
+   "seen": "Back glass, then Display"
+  },
+  {
+   "name": "and changes nothing in the project",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "The key U turns it back",
+   "pass": true,
+   "seen": "Back glass"
+  },
+  {
+   "name": "The next part is the back glass, shown step by step",
+   "pass": true,
+   "seen": "Demonstration: Back glass Next 2 of 11: take out Security screw 923-09817 (right). Tool: Security driver (five-lobe). Pause One step Undo it all Keep it this way"
+  },
+  {
+   "name": "Pressing on takes it out",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "“Put back” says how many parts wait",
+   "pass": true,
+   "seen": 8
+  },
+  {
+   "name": "and brings every one back",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "“Look inside” spreads the parts apart",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "Every action can still be found by name",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "Escape closes the search, wherever the cursor is",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "“All tools” brings back the full screen",
+   "pass": true,
+   "seen": "30 controls in the easy view, 73 with all tools"
+  },
+  {
+   "name": "No errors in the app log",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "No request left the program",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "The choice is remembered",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "and one click returns to the easy view",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "No errors in the app log",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "No request left the program",
+   "pass": true,
+   "seen": ""
+  }
+ ],
+ "shots": [
+  "evidence/gates/linux/shots/E01-1-easy.png",
+  "evidence/gates/linux/shots/E01-2-flipped.png",
+  "evidence/gates/linux/shots/E01-3-one part out.png"
+ ],
+ "notes": [],
+ "looks": {
+  "Easy view": {
+   "covered": [],
+   "cut": [],
+   "weak": [],
+   "unnamed": [],
+   "small": [],
+   "wide": false
+  },
+  "Easy view in a small window": {
+   "covered": [],
+   "cut": [],
+   "weak": [],
+   "unnamed": [],
+   "small": [],
+   "wide": false
+  }
+ },
+ "seconds": 225.7,
+ "pass": true
+}

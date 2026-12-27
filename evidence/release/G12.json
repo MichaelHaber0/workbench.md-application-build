@@ -1,8 +1,8 @@
 {
  "gate": "G12",
  "target": "linux",
- "build": "0b92b3557697",
- "at": "2026-12-25T22:09:41.585Z",
+ "build": "2c08bdaba4ff",
+ "at": "2026-12-27T02:06:27.492Z",
  "checks": [
   {
    "name": "preserve, files: every test passes",
@@ -52,7 +52,7 @@
   {
    "name": "A damaged file opens from its backup and says so",
    "pass": true,
-   "seen": " This is the backup from 12/25/2026, 10:10:56 PM."
+   "seen": " This is the backup from 12/27/2026, 2:07:43 AM."
   },
   {
    "name": "A newer format is refused, naming both versions",
@@ -95,7 +95,7 @@
   "evidence/gates/linux/shots/G12-2-placeholder.png"
  ],
  "notes": [
-  "Profile folder: wb g12 Проект 机器 ü vdlNLh",
+  "Profile folder: wb g12 Проект 机器 ü QiFwDx",
   "111 rows in the history list after 111 edits",
   "The program was killed right after an edit."
  ],
@@ -124,6 +124,6 @@
   "older, newer and damaged files damage is named, not guessed at",
   "teardown and return through the planner leaves the same device"
  ],
- "seconds": 203.3,
+ "seconds": 195.6,
  "pass": true
 }

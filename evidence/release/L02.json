@@ -1,0 +1,151 @@
+{
+ "gate": "L02",
+ "target": "linux",
+ "build": "2c08bdaba4ff",
+ "at": "2026-12-27T02:34:08.901Z",
+ "checks": [
+  {
+   "name": "“I know this already” asks for proof, not for a click",
+   "pass": true,
+   "seen": "7 of 7: Master A path out and back A new problem. This time on your own. The fan may run only while the button is pressed. Connect it. Push button Let go Press Fan: speed 0 rpm Cli"
+  },
+  {
+   "name": "Solved with a hint counts as practice, not as mastery",
+   "pass": true,
+   "seen": "7 of 7: Master A path out and back It works. You had some help, so this counts as practice. Push button Let go Press Fan: speed 2560 rpm No complete path, no cu"
+  },
+  {
+   "name": "The next problem is another one",
+   "pass": true,
+   "seen": "7 of 7: Master A path out and back A new problem. This time on your own. This bulb never goes out, whatever the switch does. Make the switch work. Switch Off On Light bulb: current 155 mA Click a wire on the bench, then "
+  },
+  {
+   "name": "The overview wants more practice",
+   "pass": true,
+   "seen": "Learn Continue: A path out and back Step 7 of 7 0 of 15 ideas mastered. 0 of 1 problems solved without help. Your path Electrical engineering (0 of 6) Electroni"
+  },
+  {
+   "name": "Wires can also be chosen from a list, without the mouse",
+   "pass": true,
+   "seen": "1 lists"
+  },
+  {
+   "name": "and the change is really made",
+   "pass": true,
+   "seen": "1"
+  },
+  {
+   "name": "The bench can be kept for free play, with all menus",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "No errors in the app log",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "No request left the program",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "Progress is a plain file on this computer",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "A short review comes first when it is due",
+   "pass": true,
+   "seen": "7 of 7: Master A path out and back A new problem. This time on your own. This bulb never goes out, whatever the switch does. Make the switch work. Switch Off On Light bulb: current 155 mA Click a wire"
+  },
+  {
+   "name": "A mistake that keeps coming back is named, with practice for it",
+   "pass": true,
+   "seen": "One mistake keeps coming back: joining + and − directly."
+  },
+  {
+   "name": "A lesson shows the bench and one task, even with all tools on",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "A repair tells what is wrong, not why",
+   "pass": true,
+   "seen": "Learn The phone that will not charge The cable is plugged in, but the battery does not fill up. Measure. Open “Instruments”, or read values on the right. Every measurement is written down here. Decide which part or connection is at fault. C"
+  },
+  {
+   "name": "Part explanations do not give the fault away",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "Measuring leads to one cause",
+   "pass": true,
+   "seen": "USB-C connector is open"
+  },
+  {
+   "name": "A suspicion is compared with the measurements, and not confirmed",
+   "pass": true,
+   "seen": "Your 2 measurements would fit. Can you measure something that would rule it out?"
+  },
+  {
+   "name": "Suspecting alone repairs nothing",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "Replacing the cause makes it charge again",
+   "pass": true,
+   "seen": "ery is charging The phone runs Charging is a chain: socket, charger, protection, battery. Voltage before a gap and none behind it shows where the chain is broken. 2 measurements, 3 hints. Close Same device, another fault"
+  },
+  {
+   "name": "A click on a part offers “Learn about this”",
+   "pass": true,
+   "seen": "Front cell"
+  },
+  {
+   "name": "“Learn about this” answers what, how, why and what if",
+   "pass": true,
+   "seen": "What is it? Stores chemical energy and pushes current through a circuit. Why is it needed here? Without it: LED stops working. Slide switch stops working. Resistor stops working. What if it fails? Flat battery. LED stops working. Slide switch stops working. High internal resistance. You would not notice it here right away. Broken terminal. LED stops working. Slide switch stops working. Try it now Lesson: A path out a"
+  },
+  {
+   "name": "It can be tried at once, and the model shows what changes",
+   "pass": true,
+   "seen": "Front cell Change one thing and watch what happens. Nominal voltage 1.5 V Capacity 2400 mAh Starting charge 100% Break it on purpose Healthy Flat battery High internal resistance Broken terminal Terminal voltage 1 mV Current out 0 mA Slide switch 0 mA Resistor"
+  },
+  {
+   "name": "The device is back as it was",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "Practice is made from the open project",
+   "pass": true,
+   "seen": "Rewire Pocket flashlight One wire is missing. Make everything work again. LED: power 0 W Slide switch: current 0 mA Click a dot, then the dot it should join. LED works as before (not yet) Slide switch"
+  },
+  {
+   "name": "and it can be solved",
+   "pass": true,
+   "seen": "Rewire Pocket flashlight It works. You had some help, so this counts as practice. LED: power 48.6 mW Slide switch: current 24.3 mA Another problem Done"
+  },
+  {
+   "name": "No errors in the app log",
+   "pass": true,
+   "seen": ""
+  },
+  {
+   "name": "No request left the program",
+   "pass": true,
+   "seen": ""
+  }
+ ],
+ "shots": [
+  "evidence/gates/linux/shots/L02-1-repair.png",
+  "evidence/gates/linux/shots/L02-2-about.png",
+  "evidence/gates/linux/shots/L02-3-try.png"
+ ],
+ "notes": [],
+ "seconds": 116.3,
+ "pass": true
+}

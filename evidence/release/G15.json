@@ -1,13 +1,13 @@
 {
  "gate": "G15",
  "target": "linux",
- "build": "0b92b3557697",
- "at": "2026-12-25T22:23:23.355Z",
+ "build": "2c08bdaba4ff",
+ "at": "2026-12-27T02:19:06.795Z",
  "checks": [
   {
    "name": "The Windows package is from this source",
    "pass": true,
-   "seen": "0b92b3557697 and 0b92b3557697"
+   "seen": "2c08bdaba4ff and 2c08bdaba4ff"
   },
   {
    "name": "Folder and ZIP exist",
@@ -22,7 +22,7 @@
   {
    "name": "The extracted copy is complete",
    "pass": true,
-   "seen": "84 files"
+   "seen": "85 files"
   },
   {
    "name": "Workbench.exe is a 64-bit Windows program",
@@ -62,12 +62,12 @@
   {
    "name": "Documents are in the folder",
    "pass": true,
-   "seen": "Getting Started.md, docs/CAPABILITIES.md, docs/CONTROLS.md, docs/CREDITS.md, docs/IMPORT.md, docs/LIMITATIONS.md, docs/PACK_FORMAT.md, docs/SOURCES.md, docs/VALIDATION.md"
+   "seen": "Getting Started.md, docs/CAPABILITIES.md, docs/CONTROLS.md, docs/CREDITS.md, docs/IMPORT.md, docs/LEARNING.md, docs/LIMITATIONS.md, docs/PACK_FORMAT.md, docs/SOURCES.md, docs/VALIDATION.md"
   },
   {
    "name": "The extracted Windows program opens its window",
    "pass": true,
-   "seen": "8990 ms under Wine, without the sandbox"
+   "seen": "9842 ms under Wine, without the sandbox"
   },
   {
    "name": "The 3D view draws the device",
@@ -124,20 +124,20 @@
   "This machine runs Linux. The Windows program was started through Wine 11, which imitates Windows. Wine cannot run Chromium’s sandbox, so the line that turns it on was taken out of the unpacked copy before the start; every other file is as shipped. The unchanged program has not been started, and nothing has run on a real Windows computer."
  ],
  "package": {
-  "name": "Workbench-1.1.0-win-x64",
-  "build": "0b92b3557697",
-  "version": "1.1.0",
+  "name": "Workbench-1.2.0-win-x64",
+  "build": "2c08bdaba4ff",
+  "version": "1.2.0",
   "electron": "45.8.2",
-  "files": 84,
-  "bytes": 356267045,
+  "files": 85,
+  "bytes": 356480189,
   "exe": "Workbench.exe",
-  "exeSha256": "6870af57c515b1062c5232a4b6a188a25cb43048e54de653409844557407107d",
+  "exeSha256": "b8941b50c44f76ba919dfc92563e5b81f0c0bea1ada579260e86571778823acb",
   "signed": false,
-  "contents": "901c79116f52ac46ad422df1fcaba17101552783a02bbb4cd9e7e1a6c8a12f54",
-  "zip": "Workbench-1.1.0-win-x64.zip",
-  "zipBytes": 163650975,
-  "zipSha256": "172cd72efc9dadec940c4464a526e9b8b9319aed811054dcf403a85615f10a9e"
+  "contents": "15ec2cc3d126a5bd8356656965e333d67248e9aa1062f4bff994927866e51b76",
+  "zip": "Workbench-1.2.0-win-x64.zip",
+  "zipBytes": 163723786,
+  "zipSha256": "ba12356e7b67344d111e2539e367bbd13c3cec005eb139a8c38dc76138412dc9"
  },
- "seconds": 111.5,
+ "seconds": 103,
  "pass": true
 }

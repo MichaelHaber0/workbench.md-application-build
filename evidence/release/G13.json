@@ -1,8 +1,8 @@
 {
  "gate": "G13",
  "target": "linux",
- "build": "0b92b3557697",
- "at": "2026-12-25T22:13:05.430Z",
+ "build": "2c08bdaba4ff",
+ "at": "2026-12-27T02:09:43.465Z",
  "checks": [
   {
    "name": "first screen: nothing covered, cut off, unnamed or too faint",
@@ -61,6 +61,11 @@
   },
   {
    "name": "trace: nothing covered, cut off, unnamed or too faint",
+   "pass": true,
+   "seen": "{\"covered\":[],\"cut\":[],\"weak\":[],\"unnamed\":[],\"small\":[],\"wide\":false}"
+  },
+  {
+   "name": "learn: nothing covered, cut off, unnamed or too faint",
    "pass": true,
    "seen": "{\"covered\":[],\"cut\":[],\"weak\":[],\"unnamed\":[],\"small\":[],\"wide\":false}"
   },
@@ -273,6 +278,7 @@
   "evidence/gates/linux/shots/G13-08-custom part.png",
   "evidence/gates/linux/shots/G13-09-working circuit.png",
   "evidence/gates/linux/shots/G13-10-trace.png",
+  "evidence/gates/linux/shots/G13-11-learn.png",
   "evidence/gates/linux/shots/G13-11-lesson.png",
   "evidence/gates/linux/shots/G13-12-invent.png",
   "evidence/gates/linux/shots/G13-13-checks.png",
@@ -379,6 +385,14 @@
    "wide": false
   },
   "trace": {
+   "covered": [],
+   "cut": [],
+   "weak": [],
+   "unnamed": [],
+   "small": [],
+   "wide": false
+  },
+  "learn": {
    "covered": [],
    "cut": [],
    "weak": [],
@@ -627,6 +641,6 @@
    "wide": false
   }
  },
- "seconds": 238.6,
+ "seconds": 227.8,
  "pass": true
 }

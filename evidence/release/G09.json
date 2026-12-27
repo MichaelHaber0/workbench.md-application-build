@@ -1,13 +1,13 @@
 {
  "gate": "G09",
  "target": "linux",
- "build": "0b92b3557697",
- "at": "2026-12-25T21:53:33.139Z",
+ "build": "2c08bdaba4ff",
+ "at": "2026-12-27T01:51:37.254Z",
  "checks": [
   {
    "name": "At least 120 distinct part definitions",
    "pass": true,
-   "seen": "224 parts, 0 duplicates"
+   "seen": "225 parts, 0 duplicates"
   },
   {
    "name": "At least 12 families",
@@ -17,7 +17,7 @@
   {
    "name": "At least 50 with tested behavior",
    "pass": true,
-   "seen": "146 calculate something, 78 are shape, fit and mass, 0 are visual only"
+   "seen": "147 calculate something, 78 are shape, fit and mass, 0 are visual only"
   },
   {
    "name": "Every part loads, builds and runs",
@@ -32,7 +32,7 @@
   {
    "name": "library, presets, putback: every test passes",
    "pass": true,
-   "seen": "92 of 92"
+   "seen": "111 of 111"
   },
   {
    "name": "iPhone 15 reference study: an experiment gives a computed answer",
@@ -507,8 +507,8 @@
  ],
  "notes": [],
  "library": {
-  "all": 224,
-  "listed": 224,
+  "all": 225,
+  "listed": 225,
   "families": 19,
   "fam": {
    "Structure and materials": {
@@ -527,7 +527,7 @@
     "behaves": 17
    },
    "Components": {
-    "behaves": 16
+    "behaves": 17
    },
    "Connections": {
     "physical": 10,
@@ -577,7 +577,7 @@
     "physical": 25
    }
   },
-  "behaves": 146,
+  "behaves": 147,
   "physical": 78,
   "visual": [],
   "errors": [],
@@ -588,7 +588,7 @@
    "Fastening and access": 13,
    "Transmission": 14,
    "Energy": 17,
-   "Components": 16,
+   "Components": 17,
    "Connections": 12,
    "Compute and storage": 12,
    "Sensors": 12,
@@ -697,8 +697,27 @@
   "putting a device back together Logic counter: everything that can come out goes back in valid steps",
   "putting a device back together Compact projector: everything that can come out goes back in valid steps",
   "putting a device back together Small local network: everything that can come out goes back in valid steps",
-  "putting a device back together never reuses a single-use screw or spent adhesive"
+  "putting a device back together never reuses a single-use screw or spent adhesive",
+  "taking a device apart with one button iPhone 15 reference study: every press takes a part out until one is left, and it all goes back",
+  "taking a device apart with one button Studio Phone: every press takes a part out until one is left, and it all goes back",
+  "taking a device apart with one button Pocket flashlight: every press takes a part out until one is left, and it all goes back",
+  "taking a device apart with one button Desktop PC: every press takes a part out until one is left, and it all goes back",
+  "taking a device apart with one button Modular laptop: every press takes a part out until one is left, and it all goes back",
+  "taking a device apart with one button Tabletop speaker: every press takes a part out until one is left, and it all goes back",
+  "taking a device apart with one button Digital camera: every press takes a part out until one is left, and it all goes back",
+  "taking a device apart with one button Temperature-controlled fan: every press takes a part out until one is left, and it all goes back",
+  "taking a device apart with one button Two-stage gearbox: every press takes a part out until one is left, and it all goes back",
+  "taking a device apart with one button Two-wheel rover: every press takes a part out until one is left, and it all goes back",
+  "taking a device apart with one button Servo gripper: every press takes a part out until one is left, and it all goes back",
+  "taking a device apart with one button Solar sensor station: every press takes a part out until one is left, and it all goes back",
+  "taking a device apart with one button Game controller: every press takes a part out until one is left, and it all goes back",
+  "taking a device apart with one button Smart room light: every press takes a part out until one is left, and it all goes back",
+  "taking a device apart with one button Pump and tank: every press takes a part out until one is left, and it all goes back",
+  "taking a device apart with one button Logic counter: every press takes a part out until one is left, and it all goes back",
+  "taking a device apart with one button Compact projector: every press takes a part out until one is left, and it all goes back",
+  "taking a device apart with one button Small local network: every press takes a part out until one is left, and it all goes back",
+  "the phone opens with its back glass, not with a hunt for the camera"
  ],
- "seconds": 741.9,
+ "seconds": 674.5,
  "pass": true
 }
