@@ -99,6 +99,7 @@ Every action is also in the search box at the top (Ctrl+K).
 | Right view | 4 |
 | Top view | 5 |
 | Bottom view | 6 |
+| Flip the item over | U |
 | Angled view | 7 |
 | Perspective or flat projection | O |
 | Reset the view | 0 |

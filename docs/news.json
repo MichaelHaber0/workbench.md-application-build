@@ -1,14 +1,19 @@
 {
- "1.2.0": [
-  "The 3D view no longer switches between blurred and sharp all the time. It stays sharp, and only movement may cost some sharpness on a slow graphics card.",
-  "A new easy view shows only the most used buttons, with their names. “All tools” at the top brings everything back.",
-  "“Take out next part” shows how a device comes apart, one part for each press.",
-  "“Flip over” turns the item upside down on the bench, and back.",
-  "Scrolling zooms in and out reliably. It could stop working before. There are buttons for it too."
- ],
- "1.1.0": [
-  "Workbench updates itself when it opens. You can turn that off in Settings.",
-  "Nothing shows through the back glass of the phone any more.",
-  "The bench itself is slimmer."
- ]
+  "1.2.0": [
+    "New: learn engineering from zero. Press “Start learning”. Fifteen lessons let you connect, measure and repair on the bench, one idea at a time.",
+    "A lesson counts as mastered only when you solve a new problem without help. Later, short reviews keep it fresh.",
+    "Five new repairs: a computer that will not start, a phone that will not charge, a projector that overheats, stuck gears, and a sensor you cannot trust.",
+    "Click any part and choose “Learn about this”. It says what the part is for, and you can break it and watch what happens.",
+    "Practise with your own project: the app hides a fault or takes wires off a copy, and you put it right.",
+    "The 3D view no longer switches between blurred and sharp all the time, and it no longer turns black when drawing detail is lowered.",
+    "A new easy view shows only the most used buttons, with their names. “All tools” at the top brings everything back.",
+    "“Take out next part” shows how a device comes apart, one part for each press.",
+    "Scrolling zooms in and out reliably, and “Flip over” turns the item upside down.",
+    "Water finds its way whichever pipe you connect first, and a battery that goes flat during a run is flat at once."
+  ],
+  "1.1.0": [
+    "Workbench updates itself when it opens. You can turn that off in Settings.",
+    "Nothing shows through the back glass of the phone any more.",
+    "The bench itself is slimmer."
+  ]
 }

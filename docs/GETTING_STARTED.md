@@ -4,7 +4,9 @@
 
 **Look around.** Drag on empty space to turn the view. Use the wheel to zoom. Double-click a part to look at it.
 
-**Try these three first**
+**New to all this?** Press “Start learning”. It begins at zero and shows one thing at a time. `docs/LEARNING.md` tells more.
+
+**Or try these three first**
 
 1. **Take the phone apart.** Press “Take apart”, click a part, then “Take out”. If something is in the way, it is named. “Show first blocker” takes you there. The tray puts everything back.
 2. **Find out why a light is dark.** Open “Learn” and start “The dark flashlight”. Measure, find the cause, repair it.

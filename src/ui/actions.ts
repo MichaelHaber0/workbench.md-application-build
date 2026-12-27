@@ -32,6 +32,6 @@ export function keyName(e: KeyboardEvent): string { let k = e.key === ' ' ? 'Spa
 const byKey = new Map(ACTIONS.filter(a => a.key).map(a => [a.key!, a])); byKey.set('Ctrl+Shift+Z', byKey.get('Ctrl+Y')!);
 export function onKey(e: KeyboardEvent) {
   const t = e.target as HTMLElement, typing = /INPUT|TEXTAREA|SELECT/.test(t.tagName) || t.isContentEditable, k = keyName(e); if (typing && !/^(Ctrl\+(S|K|Shift\+S|O|N|E|I|,)|Escape)$/.test(k)) return; if (k === 'Escape' && typing && !t.closest('.dlg')) { t.blur(); return; } if (app.s.dialog && k !== 'Escape') return; if ((t.tagName === 'BUTTON' || t.getAttribute('role') === 'button' || t.closest('[role=listbox],[role=tree],[role=tablist]')) && /^(Space|Enter|Arrow\w+|Home)$/.test(k)) return; if (app.s.space === 'tech' && !/^(Ctrl\+[SKONI,]|Shift\+\d|Escape|\?)$/.test(k)) return; if (app.s.space !== 'bench' && !/^Ctrl|^Shift\+\d|Escape|\?/.test(k)) return;
-  const a = byKey.get(k); if (!a) return; e.preventDefault(); if (a.id === 'palette' || !app.s.palette) doAct(a);
+  const a = byKey.get(k); if (!a) return; e.preventDefault(); if (a.id === 'palette' || k === 'Escape' || !app.s.palette) doAct(a);
 }
 export const mid = (ids: string[]) => { const b = app.view?.bounds(ids); return b ? center(b) : ([0, 0, 0] as V3); }; export { sub, add };

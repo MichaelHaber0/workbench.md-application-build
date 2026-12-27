@@ -1,12 +1,12 @@
 # WORKBENCH
 
-A local, offline 3D engineering studio for Windows. Take devices apart and put them back together, build circuits and mechanisms from real parts, measure them, find faults, invent your own parts, and import real products from open sources. Built with Electron, React and Three.js. No account, key, subscription or telemetry.
+A local, offline 3D engineering studio for Windows. Take devices apart and put them back together, build circuits and mechanisms from real parts, measure them, find faults, invent your own parts, and import real products from open sources. A learning mode starts at zero: fifteen hands-on lessons on the bench, fourteen repairs, and practice made from your own projects ([how it works](docs/LEARNING.md)). Built with Electron, React and Three.js. No account, key, subscription or telemetry.
 
 ![The phone study on the bench](docs/pictures/phone-open.jpg)
 
 ## Use it on Windows
 
-Build the program (see below), then open `release/Workbench-1.1.0-win-x64/Workbench.exe`. Nothing is installed. The ZIP beside the folder holds the same files for moving it to another computer. [Getting started](docs/GETTING_STARTED.md) is one page.
+Build the program (see below), then open `release/Workbench-1.2.0-win-x64/Workbench.exe`. Nothing is installed. The ZIP beside the folder holds the same files for moving it to another computer. [Getting started](docs/GETTING_STARTED.md) is one page.
 
 The program works offline. It uses the internet for two things: updating itself when it opens, and “Import a real product” when you start an import.
 
