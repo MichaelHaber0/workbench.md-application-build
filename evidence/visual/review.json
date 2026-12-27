@@ -1,84 +1,84 @@
 {
- "build": "0b92b3557697",
- "at": "2026-12-25T19:18:09.035Z",
+ "build": "2c08bdaba4ff",
+ "at": "2026-12-27T01:36:04.386Z",
  "by": "Looked at one by one by the agent that built the program. No outside person has reviewed them.",
  "taken": "tests/e2e/pictures.mjs, packaged Linux program, 2 pixels per point, High drawing quality, processor-drawn",
- "assessment": "Taken again for version 1.1.0, with the slimmer bench and the corrected back glass. All eleven views are clear, sharp and consistent. An earlier look at this set found nine blemishes (an internal wire key in a message, goals split into three boxes, a cut-off heading, a side panel that stayed scrolled, tight spacing, a net name on top of a switch, wires running through a base plate, soft pictures while a trace is open). They were corrected and the pictures taken again. Small things remain: names in the exploded phone stand close together, two wires cross the fan’s display from the front, and the view tabs wrap in a 900-point window. Colours and edges on a real graphics card have not been seen.",
+ "assessment": "Taken again for version 1.2.0, with the easy view button, the flip button and the new lesson screen. All eleven views are clear, sharp and consistent. In this round the lesson showed view tabs it did not need when all tools were on. They are hidden now and the pictures were taken again. Small things remain: names in the exploded phone stand close together, two wires cross the fan’s display from the front, and the view tabs wrap in a 900-point window. Colours and edges on a real graphics card have not been seen.",
  "shots": [
   {
    "view": "intact phone",
    "file": "evidence/visual/intact-phone.jpg",
-   "sha256": "27ce7b8c926991ee77cc034d7dcdc0b65ed0eba10f8382f0203ea25e31544dc5",
+   "sha256": "32f4f2e874d23e42043e40d3af92e31dbab8bd262e36bc2ddb4b1bc51602289b",
    "verdict": "good",
    "notes": "Reads as a phone at once: rounded frame, two lenses, buttons, port and speaker holes. The back is one clean colour without a logo. No specks at full size."
   },
   {
    "view": "opened phone",
    "file": "evidence/visual/opened-phone.jpg",
-   "sha256": "ef5ff642670e2d44adbfda8de78d0be32914319fb9ae71df3359bdf0c45e1fcd",
+   "sha256": "36491b0b286c8df4b99186f07f6f860d82a4f785ecc30ea82a980de778547caf",
    "verdict": "good",
    "notes": "Battery, board, camera frame, cowlings and speaker sit where the public repair pictures show them. Brushed metal and copper are told apart easily. Tray count and next step are shown."
   },
   {
    "view": "close-up",
    "file": "evidence/visual/close-up.jpg",
-   "sha256": "3ec3fb68c4b11a458c80ed7c5cafbbce0b828b9f0da19bc95ac46973138254a0",
+   "sha256": "a2e24487ba89f1d60cfe25dc69b7b0c5dc12576ad0998391ac2f021815d8e106",
    "verdict": "good",
    "notes": "Sharp at full size. Lens rings, the frame’s screws, both flex connectors and the outline of the picked part are clear."
   },
   {
    "view": "exploded view",
    "file": "evidence/visual/exploded-view.jpg",
-   "sha256": "b2eda15ff514ffdb0a1137db03899cf3876197cd940e6f7d290536bd1c89be62",
+   "sha256": "48034d0f02594b4de02c121aa13bb8db2657a378648b491b15b18e5cb3181b72",
    "verdict": "good",
    "notes": "Parts part along their own removal directions. Every name is readable, but on the right side seven names stand close together and some thin lines and faint shadows of the parts above lie on the back glass."
   },
   {
    "view": "blank bench",
    "file": "evidence/visual/blank-bench.jpg",
-   "sha256": "363e9c6cae8a64266cf3356c8d5f47fda618527cce36da2631d06350e9f1b78f",
+   "sha256": "1ef62fb33eb3fa78c8d56e32aac70aa9183681a9e32f52e6102f3af62de82be1",
    "verdict": "good",
    "notes": "Empty grid, part list with real thumbnails, three short first steps. Nothing distracts."
   },
   {
    "view": "custom part",
    "file": "evidence/visual/custom-part.jpg",
-   "sha256": "29f34ff5e1defbc751022e4415e846ebbf0fcd46c3c86d5a155b4ae4f0e86f63",
+   "sha256": "652c43786781c334fb26a7cdbb05ca6a4d969bc11b335bb81b07402af6dc8b24",
    "verdict": "good",
    "notes": "A 60 × 40 × 14 mm block with a 16 mm hole. Edges, hole wall and shading agree with the sizes shown."
   },
   {
    "view": "working circuit",
    "file": "evidence/visual/working-circuit.jpg",
-   "sha256": "1fc62589792f314b1f9ae6aa8ded1f57317a79cf96342506ef3375a6f980e214",
+   "sha256": "b540a234b3d3c5698c7b5682510a02f7dc3306f989837b267fb428d51d9c96f6",
    "verdict": "good",
    "notes": "Symbols, names, values and live net voltages do not overlap. The run state and the readings of the picked LED are visible."
   },
   {
    "view": "fault trace",
    "file": "evidence/visual/fault-trace.jpg",
-   "sha256": "e7e0949b3d0500e5cd0780bd509a3c0a567924ee089cfc0760046617934d22d0",
+   "sha256": "ef228a802d70bdd15a326a2d3fb66f2dfb7667760f433a84fdfe750580e431f5",
    "verdict": "good",
    "notes": "Follows supply, switch and the broken wire, names the break and the last good point in words as well as colour. The message names the wire."
   },
   {
    "view": "lesson",
    "file": "evidence/visual/lesson.jpg",
-   "sha256": "4d3496ab81fa2247ce4abd038df6fc221aa1678c512e1450fc86e9f5017b99b2",
+   "sha256": "b0c59514ae01ebe7bb068875b224de163c937e26ed06d81084a4001987190634",
    "verdict": "good",
-   "notes": "One short text, seven stages, one main button. The device next to it is the one the lesson speaks of."
+   "notes": "One sentence, one reading and the bench. Battery, switch and bulb are named, the stage is shown as 2 of 7, and nothing else asks for attention."
   },
   {
    "view": "invention",
    "file": "evidence/visual/invention.jpg",
-   "sha256": "ea0ce3581dd9b9a4c8352f4f71ee9daa277b1f564b9af2a50667afb457e69e5b",
+   "sha256": "baaeb020ceede00e538afaae83458fa491b11f0d57c62ffa1bc91c26856436e9",
    "verdict": "good",
    "notes": "Each goal is one card with its limit and the calculated figure. Wires arch over the heat sink, but two of them pass in front of the small display from this side."
   },
   {
    "view": "narrow layout",
    "file": "evidence/visual/narrow-layout.jpg",
-   "sha256": "d9307a7f15870557661f730a078bd4b0c0d76cdf6a312c84d3998d7f0600bdea",
+   "sha256": "d3181182886deeeeeafa7940d9a567fce8a107540b29324d7c7c47818ac7b055",
    "verdict": "good",
    "notes": "At 900 × 700 nothing is cut off and all panels can be reached. The view tabs take two lines and long project names wrap."
   }
