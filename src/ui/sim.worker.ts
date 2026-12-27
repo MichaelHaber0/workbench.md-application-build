@@ -3,9 +3,11 @@ import type { Val } from '../core/expr';
 import { Sim, type Snap } from '../sim/engine';
 import { trace, volts, clampAmps, ohms, measure, type Path, type Reading, type Test } from '../sim/diag';
 export interface Pin { inst: string; r: string }
+import { compare, ownFault, ownWires, roleOf } from '../content/own';
+import { judge, val, type Probes, type Want } from '../sim/coach';
 export type Req = { t: 'load'; p: Project; rev: number; keep: boolean } | { t: 'run'; speed: number } | { t: 'pause' } | { t: 'step'; n: number } | { t: 'reset' } | { t: 'pins'; pins: Pin[] } | { t: 'until'; at: number | null } | { t: 'break'; b: Break | null } | { t: 'q'; id: number; q: Query };
 export interface Break { inst: string; r: string; op: '>' | '<'; v: number }
-export type Query = { k: 'trace'; inst: string; port?: string } | { k: 'volts' | 'ohms'; a: End; b: End } | { k: 'amps'; conn: string } | { k: 'measure'; test: Test } | { k: 'scope'; chs: Chan[]; span: number; trig?: { ch: number; v: number; rise: boolean } } | { k: 'save' };
+export type Query = { k: 'trace'; inst: string; port?: string } | { k: 'volts' | 'ohms'; a: End; b: End } | { k: 'amps'; conn: string } | { k: 'measure'; test: Test } | { k: 'scope'; chs: Chan[]; span: number; trig?: { ch: number; v: number; rise: boolean } } | { k: 'save' } | { k: 'judge'; p: Project; wants: Want[]; probes: Probes } | { k: 'role'; p: Project; id: string } | { k: 'effects'; a: Project; b: Project } | { k: 'fault'; p: Project; seed: number } | { k: 'wires'; p: Project; seed: number; level: number } | { k: 'look'; l: { inst: string; r: string }[] };
 export interface Chan { a: End; b?: End; r?: string }
 export interface Wave { t: number[]; v: Val[][]; note: string[] }
 export type Msg = { t: 'snap'; rev: number; run: number; snap: Snap; amps: Record<string, Val>; rec: [number, Val[]][]; state: 'edit' | 'run' | 'pause'; slow: boolean } | { t: 'a'; id: number; r: unknown } | { t: 'err'; rev: number; msg: string };
@@ -27,7 +29,7 @@ onmessage = (e: MessageEvent<Req>) => {
       case 'step': if (!s || !p) return; if (state === 'edit') { s = new Sim(p); note(); } state = 'pause'; for (let i = 0; i < m.n; i++) { s.step(1, p.sim.dt); note(); } send(); break;
       case 'reset': if (!p) return; s = new Sim(p); state = 'edit'; debt = 0; rec = []; stopAt = null; settle(); break;
       case 'pins': pins = m.pins; rec = []; note(); break; case 'until': stopAt = m.at; break; case 'break': brk = m.b; break;
-      case 'q': { if (!s) return; let r: unknown = null; const q = m.q; if (q.k === 'trace') r = trace(s, q.inst, q.port) satisfies Path[]; else if (q.k === 'volts') r = volts(s, q.a, q.b) satisfies Reading; else if (q.k === 'ohms') r = ohms(s, q.a, q.b); else if (q.k === 'amps') r = clampAmps(s, q.conn); else if (q.k === 'measure') r = measure(s, q.test); else if (q.k === 'save') r = s.save(); else if (q.k === 'scope') r = scope(q.chs, q.span, q.trig); out({ t: 'a', id: m.id, r }); break; }
+      case 'q': { if (!s) return; let r: unknown = null; const q = m.q; if (q.k === 'trace') r = trace(s, q.inst, q.port) satisfies Path[]; else if (q.k === 'volts') r = volts(s, q.a, q.b) satisfies Reading; else if (q.k === 'ohms') r = ohms(s, q.a, q.b); else if (q.k === 'amps') r = clampAmps(s, q.conn); else if (q.k === 'measure') r = measure(s, q.test); else if (q.k === 'save') r = s.save(); else if (q.k === 'judge') r = judge(q.p, q.wants, q.probes); else if (q.k === 'role') r = roleOf(q.p, q.id); else if (q.k === 'effects') r = compare(q.a, q.b); else if (q.k === 'fault') r = ownFault(q.p, q.seed); else if (q.k === 'wires') r = ownWires(q.p, q.seed, q.level); else if (q.k === 'look') { const S = s; r = { t: S.t, v: q.l.map(x => val(S, x)) }; } else if (q.k === 'scope') r = scope(q.chs, q.span, q.trig); out({ t: 'a', id: m.id, r }); break; }
     }
   } catch (x) { if (m.t === 'q') out({ t: 'a', id: m.id, r: { error: (x as Error).message } }); else out({ t: 'err', rev, msg: (x as Error).message }); }
 };

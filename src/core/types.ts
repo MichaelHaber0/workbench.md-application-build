@@ -55,7 +55,7 @@ export interface SimSpec {
   graph?: BGraph; shaft?: Record<string, { J?: Num; b?: Num; T?: Num; w?: Num; lim?: [Num, Num] }>;
   /** Gear ratios inside one part (gearbox): out turns k times in, with efficiency. */
   train?: { a: string; b: string; k: Num; eff: Num }[];
-  th?: { C: Num; P: Num; Ra?: Num }; fl?: { k: 'tank' | 'pump' | 'valve' | 'pipe' | 'sink' | 'source'; q?: Num; open?: Num; cap?: Num; v0?: Num; head?: Num; bore?: Num; qin?: Num; qout?: Num };
+  th?: { C: Num; P: Num; Ra?: Num; /** Resistance through the part itself, from one face to the other. */ R?: Num }; fl?: { k: 'tank' | 'pump' | 'valve' | 'pipe' | 'sink' | 'source'; q?: Num; open?: Num; cap?: Num; v0?: Num; head?: Num; bore?: Num; qin?: Num; qout?: Num };
   net?: { role: 'host' | 'router' | 'sink'; to?: string; rate?: Num; delay?: Num };
   read?: Record<string, { e: Num; dim: Dim; label: string; unit?: string }>; warn?: { if: string; msg: string; level?: 'warn' | 'error' }[];
   scope?: Record<string, { peak: Num; f: Num; clip?: Num }>;

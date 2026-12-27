@@ -121,9 +121,11 @@ export class Sim {
   }
   advance(seconds: number, dt = this.p.sim.dt) { const n = Math.round(seconds / dt); if (n > 5e6) throw new Error('That run needs more than five million steps. Use a larger time step.'); this.step(n, dt); return this; }
   // ---------- heat ----------
+  /** Heat resistance between two touching parts. A pad adds half of its own on each side, so its material and thickness count. */
+  joinR(c: Conn): number { let R = c.p?.R ?? 1; for (const e of [c.a, c.b]) { const r = this.by.get(e[0]), x = r?.f.def.sim?.th?.R; if (r && x !== undefined) R += this.ev(r, x) / 2; } return Math.max(1e-6, R); }
   private thermal(dt: number) {
     const N = this.parts.filter(r => r.f.def.sim?.th); if (!N.length) return; const ix = new Map(N.map((r, i) => [r.id, i])), M = N.map(() => new Float64Array(N.length + 1)), amb = this.en.amb; N.forEach((r, i) => { const h = r.f.def.sim!.th!, C = Math.max(1e-6, this.ev(r, h.C)), P = num(this.evn(r, h.P)); M[i][i] += C / dt; M[i][N.length] += (C / dt) * r.T + P; if (h.Ra !== undefined) { const g = 1 / Math.max(1e-6, this.ev(r, h.Ra)); M[i][i] += g; M[i][N.length] += g * amb; } });
-    for (const c of this.flat.conns) if (c.on && c.kind === 'thermal') { const a = ix.get(c.a[0]), b = ix.get(c.b[0]); if (a === undefined || b === undefined) continue; const g = 1 / Math.max(1e-6, c.p?.R ?? 1); M[a][a] += g; M[b][b] += g; M[a][b] -= g; M[b][a] -= g; } const x = lu(M, N.length); if (x) N.forEach((r, i) => (r.T = x[i]));
+    for (const c of this.flat.conns) if (c.on && c.kind === 'thermal') { const a = ix.get(c.a[0]), b = ix.get(c.b[0]); if (a === undefined || b === undefined) continue; const g = 1 / this.joinR(c); M[a][a] += g; M[b][b] += g; M[a][b] -= g; M[b][a] -= g; } const x = lu(M, N.length); if (x) N.forEach((r, i) => (r.T = x[i]));
   }
   // ---------- fluid mass balance ----------
   private fluids(dt: number) {
