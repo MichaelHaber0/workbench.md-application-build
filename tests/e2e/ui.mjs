@@ -1,11 +1,11 @@
 // What a person can do, and nothing else: buttons, fields, keys and mouse on the finished app. Results are read from the screen or from the saved file.
 import { existsSync, readFileSync, readdirSync } from 'node:fs'; import path from 'node:path'; import { wait } from './launch.mjs';
 const rx = s => (s instanceof RegExp ? s : new RegExp('^\\s*' + s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s*$', 'i'));
-export function ui(page, user) {
+export function ui(page, user, easy = false) {
   page.setDefaultTimeout(9000); const U = {
     page, wait,
     right: page.locator('aside.right'), left: page.locator('aside.left'), bottom: page.locator('.bottom'), dlg: page.locator('.dlg'),
-    async ready(ms = 60000) { await page.waitForSelector('.vp canvas, .flat', { timeout: ms }); await page.waitForFunction(() => !document.querySelector('.busy, .loading'), null, { timeout: ms }); await wait(400); },
+    async ready(ms = 60000) { await page.waitForSelector('.vp canvas, .flat', { timeout: ms }); await page.waitForFunction(() => !document.querySelector('.busy, .loading'), null, { timeout: ms }); await wait(400); /* A new profile starts in the easy view. These checks go through every tool, so they press “All tools” like a person would. */ if (!easy) { const b = page.locator('#a-easy', { hasText: 'All tools' }); if (await b.count()) { await b.click(); await wait(200); } } },
     btn: (name, scope = page) => scope.getByRole('button', { name: typeof name === 'string' ? rx(name) : name }).first(),
     async click(name, scope = page) { const b = U.btn(name, scope); await b.scrollIntoViewIfNeeded({ timeout: 6000 }).catch(() => {}); await b.click({ timeout: 8000 }); await wait(120); },
     async rail(name) { if (!(await page.locator('.rail button.on', { hasText: name }).count())) await page.locator('.rail button', { hasText: name }).click(); await wait(250); },
