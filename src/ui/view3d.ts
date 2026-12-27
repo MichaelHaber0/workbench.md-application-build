@@ -41,6 +41,8 @@ export class View3D {
   private lost = (e: Event) => { e.preventDefault(); this.onLost?.(true); };
   private back = () => { this.mats.clear(); this.scene.environment = studio(this.r); this.light(); this.sig = ''; this.wireSig = ''; if (this.st) this.set(this.st); this.onLost?.(false); this.kick(); };
   dispose() { this.dead = true; cancelAnimationFrame(this.raf); this.el.removeEventListener('webglcontextlost', this.lost); this.el.removeEventListener('webglcontextrestored', this.back); this.tc.dispose(); this.clear(this.root); this.clear(this.wires); this.clear(this.over); this.geos.forEach(g => g.dispose()); this.mats.forEach(m => m.dispose()); this.r.dispose(); }
+  /** Less drawing detail while the picture stays where it is. Nothing is started again, so nothing turns black. Edge smoothing changes at the next start. */
+  lower(q: Quality) { this.quality = q; this.shadowLight.castShadow = q !== 'low'; this.f = null as unknown as Flat; if (this.st) this.set(this.st); this.kick(true); }
   /** Free GPU data that the present project no longer uses. */
   trim() { const use = new Set([...this.parts.values()].map(x => x.g.key)); for (const [k, g] of this.geos) if (!use.has(k.slice(0, k.lastIndexOf('#')))) { g.dispose(); this.geos.delete(k); } }
   info() { return { ...this.r.info.render, geometries: this.r.info.memory.geometries, textures: this.r.info.memory.textures }; }

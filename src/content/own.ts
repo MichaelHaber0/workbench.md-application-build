@@ -19,7 +19,7 @@ export const canPractise = (p: Project) => { try { return Object.keys(p.connecti
 export function ownFault(p0: Project, seed: number): { m: Mystery; p: Project } | null {
   const p = clean(p0), t = span(p), ok = at(p, t), out = outputs(ok); if (!out.length) return null;
   for (const f of mix(candidates(p), seed).slice(0, 12)) { const q = apply(p, { c: 'fault', f: { id: 'mystery', on: f.on, fault: f.fault, hidden: true } }); let e: Change[]; try { e = effects(ok, at(q, t)); } catch { continue; } if (!e.length) continue;
-    const checks = out.filter(o => e.some(x => x.inst === o.inst)).slice(0, 4).map((o, i) => ({ id: `c${i}`, name: `${nameOf(p, o.inst)} works as before`, read: { inst: o.inst, r: o.r }, t, op: '~' as const, v: o.v, tol: Math.max(1e-9, Math.abs(o.v) * 0.12) }));
+    const checks = e.flatMap(x => out.filter(o => o.inst === x.inst)).slice(0, 4).map((o, i) => ({ id: `c${i}`, name: `${nameOf(p, o.inst)} works as before`, read: { inst: o.inst, r: o.r }, t, op: '~' as const, v: o.v, tol: Math.max(1e-9, Math.abs(o.v) * 0.12) }));
     return { p: q, m: { id: 'own', name: `What is wrong with ${p.name}?`, preset: '', story: `${plain(e)} One hidden thing is broken. Find it and repair it.`, t, faults: [{ on: f.on, fault: f.fault }], checks, teaches: 'You found it by measuring, not by guessing. That works on every machine.', free: [`What does ${e[0].name} do now?`] } }; }
   return null;
 }
@@ -27,7 +27,7 @@ export function ownFault(p0: Project, seed: number): { m: Mystery; p: Project } 
 export function ownWires(p0: Project, seed: number, level: number): Task | null {
   const p = clean(p0), t = span(p), ok = at(p, t), out = outputs(ok); if (!out.length) return null; const L: Conn[] = [], n = 1 + level; let q = p;
   for (const c of mix(Object.values(p.connections).filter(x => x.on && !x.plug && ['elec', 'data', 'fluid'].includes(x.kind)), seed).slice(0, 14)) { const r = apply(p, { c: 'disconnect', id: c.id }); try { if (!effects(ok, at(r, t)).length) continue; } catch { continue; } L.push(c); q = apply(q, { c: 'disconnect', id: c.id }); if (L.length >= n) break; }
-  if (!L.length) return null; const hit = effects(ok, at(q, t)), want: Want[] = out.filter(o => hit.some(e => e.inst === o.inst)).slice(0, 3).map(o => { const d = Math.max(1e-9, Math.abs(o.v) * 0.12); return { say: `${nameOf(p, o.inst)} works as before`, read: { inst: o.inst, r: o.r }, t, lo: Math.abs(o.v) - d, hi: Math.abs(o.v) + d }; });
+  if (!L.length) return null; const hit = effects(ok, at(q, t)), want: Want[] = hit.flatMap(e => out.filter(o => o.inst === e.inst)).slice(0, 3).map(o => { const d = Math.max(1e-9, Math.abs(o.v) * 0.12); return { say: `${nameOf(p, o.inst)} works as before`, read: { inst: o.inst, r: o.r }, t, lo: Math.abs(o.v) - d, hi: Math.abs(o.v) + d }; });
   const say = (c: Conn) => `${nameOf(p, c.a[0])} and ${nameOf(p, c.b[0])}`;
   return { make: q, todo: { ask: `${L.length === 1 ? 'One wire is' : `${L.length} wires are`} missing. Make everything work again.`, tool: 'wire', want, lit: [], hints: ['Which part does nothing now? Start there.', 'Follow the path from the source to that part, and look for the gap.', `Look between ${say(L[0])}.`], solve: L.map((c): Cmd => ({ c: 'connect', a: c.a, b: c.b, id: c.id, force: true, x: { style: c.style, color: c.color, kind: c.kind, p: c.p } })) } };
 }
